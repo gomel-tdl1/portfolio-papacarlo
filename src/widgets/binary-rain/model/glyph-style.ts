@@ -26,28 +26,29 @@ interface GlyphInput {
   intensity: number
   /** Proximity to the pointer, 0..1. */
   influence: number
+  /** Strength of a random green flash, 0..1. Applied to the head only. */
+  spark: number
   isHead: boolean
-  accent: boolean
 }
 
 /**
- * Colour of one glyph. Grey by default, green for a random "spark" head, and blended
+ * Colour of one glyph. Grey by default, flashing green on a rare random spark, and blended
  * towards green near the pointer. Only falling glyphs are lit: an empty cell stays empty,
  * so the pointer glow follows the rain instead of painting a blob behind the text.
  */
 export function glyphStyle(
-  { intensity, influence, isHead, accent }: GlyphInput,
+  { intensity, influence, spark, isHead }: GlyphInput,
   palette: RainPalette,
   alpha: RainConfig['alpha'],
 ): string | null {
   if (intensity <= 0) return null
 
-  if (isHead && accent) return toRgba(palette.accent, alpha.accent)
-
+  const flash = isHead ? spark : 0
   const restingAlpha = (isHead ? alpha.head : alpha.trail) * intensity
   const litAlpha = Math.max(restingAlpha, alpha.pointer * intensity)
-  const finalAlpha = restingAlpha + (litAlpha - restingAlpha) * influence
+  const pointerAlpha = restingAlpha + (litAlpha - restingAlpha) * influence
+  const finalAlpha = pointerAlpha + (Math.max(pointerAlpha, alpha.accent) - pointerAlpha) * flash
   if (finalAlpha < 0.01) return null
 
-  return toRgba(mixRgb(palette.base, palette.accent, influence), finalAlpha)
+  return toRgba(mixRgb(palette.base, palette.accent, Math.max(influence, flash)), finalAlpha)
 }

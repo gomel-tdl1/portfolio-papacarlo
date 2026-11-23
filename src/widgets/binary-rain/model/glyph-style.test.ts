@@ -32,7 +32,7 @@ describe('pointerInfluence', () => {
 })
 
 describe('glyphStyle', () => {
-  const resting = { intensity: 1, influence: 0, isHead: false, accent: false }
+  const resting = { intensity: 1, influence: 0, spark: 0, isHead: false }
 
   it('renders nothing outside a falling trail, even under the pointer', () => {
     expect(glyphStyle({ ...resting, intensity: 0, influence: 1 }, palette, alpha)).toBeNull()
@@ -44,9 +44,22 @@ describe('glyphStyle', () => {
     expect(c.a).toBeCloseTo(alpha.trail)
   })
 
-  it('lights a random accent head green', () => {
-    const c = parse(glyphStyle({ ...resting, isHead: true, accent: true }, palette, alpha))
+  it('flashes a sparking head green', () => {
+    const c = parse(glyphStyle({ ...resting, isHead: true, spark: 1 }, palette, alpha))
     expect(c).toMatchObject({ r: 0, g: 255, b: 65 })
+    expect(c.a).toBeCloseTo(alpha.accent)
+  })
+
+  it('fades the spark back to grey', () => {
+    const half = parse(glyphStyle({ ...resting, isHead: true, spark: 0.5 }, palette, alpha))
+    expect(half.g).toBeGreaterThan(154)
+    expect(half.r).toBeLessThan(154)
+    expect(half.a).toBeLessThan(alpha.accent)
+  })
+
+  it('never sparks tail glyphs', () => {
+    const c = parse(glyphStyle({ ...resting, spark: 1 }, palette, alpha))
+    expect(c).toMatchObject({ r: 154, g: 154, b: 154 })
   })
 
   it('turns green and brighter near the pointer', () => {

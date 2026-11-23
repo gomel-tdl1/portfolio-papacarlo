@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { createRainField, stepRainField, trailIntensity } from './rain-field'
+import { createRainField, sparkLevel, stepRainField, trailIntensity } from './rain-field'
 
 const config = {
   cellSize: 10,
   speed: [5, 5] as const,
   trail: [4, 4] as const,
   respawnGap: 1,
-  accentChance: 0,
+  spark: { perSecond: 0, duration: 0.5 },
   flickerPerSecond: 0,
 }
 
@@ -83,5 +83,35 @@ describe('trailIntensity', () => {
   it('is zero outside the tail', () => {
     expect(trailIntensity(-1, 4)).toBe(0)
     expect(trailIntensity(4, 4)).toBe(0)
+  })
+})
+
+describe('sparks', () => {
+  it('start rarely, last the configured duration and then end', () => {
+    const sparky = { ...config, spark: { perSecond: 1000, duration: 0.5 } }
+    const field = createRainField(10, 1000, sparky, seeded())
+    expect(field.drops[0]!.spark).toBe(0)
+
+    stepRainField(field, 0.1, sparky, seeded())
+    expect(field.drops[0]!.spark).toBe(0.5)
+
+    stepRainField(field, 0.3, { ...sparky, spark: { perSecond: 0, duration: 0.5 } }, seeded())
+    expect(field.drops[0]!.spark).toBeCloseTo(0.2)
+
+    stepRainField(field, 0.3, { ...sparky, spark: { perSecond: 0, duration: 0.5 } }, seeded())
+    expect(field.drops[0]!.spark).toBe(0)
+  })
+
+  it('never start when the rate is zero', () => {
+    const field = createRainField(100, 100, config, seeded())
+    for (let i = 0; i < 100; i++) stepRainField(field, 0.1, config, seeded(i + 2))
+    expect(field.drops.every((d) => d.spark === 0)).toBe(true)
+  })
+
+  it('report a level that fades from 1 to 0', () => {
+    expect(sparkLevel({ spark: 0.5 }, 0.5)).toBe(1)
+    expect(sparkLevel({ spark: 0.25 }, 0.5)).toBe(0.5)
+    expect(sparkLevel({ spark: 0 }, 0.5)).toBe(0)
+    expect(sparkLevel({ spark: 1 }, 0)).toBe(0)
   })
 })

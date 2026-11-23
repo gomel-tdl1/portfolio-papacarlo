@@ -2,7 +2,7 @@ import type { RainConfig } from '../config/rain-config'
 import type { Point, RainPalette } from '../model/glyph-style'
 import { glyphStyle, pointerInfluence } from '../model/glyph-style'
 import type { RainField } from '../model/rain-field'
-import { trailIntensity } from '../model/rain-field'
+import { sparkLevel, trailIntensity } from '../model/rain-field'
 
 export interface RenderOptions {
   width: number
@@ -10,7 +10,7 @@ export interface RenderOptions {
   fontFamily: string
   pointer: Point | null
   palette: RainPalette
-  config: Pick<RainConfig, 'cellSize' | 'fontSize' | 'pointerRadius' | 'alpha'>
+  config: Pick<RainConfig, 'cellSize' | 'fontSize' | 'pointerRadius' | 'alpha' | 'spark'>
 }
 
 type Context2D = Pick<
@@ -35,6 +35,7 @@ export function renderRain(ctx: Context2D, field: RainField, options: RenderOpti
 
     const x = column * cellSize + half
     const trail = drop.glyphs.length
+    const spark = sparkLevel(drop, config.spark.duration)
 
     for (let offset = 0; offset < trail; offset++) {
       const y = (drop.head - offset) * cellSize + half
@@ -46,7 +47,7 @@ export function renderRain(ctx: Context2D, field: RainField, options: RenderOpti
           intensity: trailIntensity(offset, trail),
           influence: pointerInfluence(x, y, pointer, config.pointerRadius),
           isHead: offset === 0,
-          accent: drop.accent,
+          spark,
         },
         palette,
         config.alpha,

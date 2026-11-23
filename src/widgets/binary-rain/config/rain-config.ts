@@ -9,8 +9,11 @@ export interface RainConfig {
   trail: readonly [min: number, max: number]
   /** Max idle gap before a column drops again, as a share of the screen height. Lower = denser rain. */
   respawnGap: number
-  /** Chance that a respawned drop gets a green head ("random spark"). */
-  accentChance: number
+  /**
+   * Rare green flashes on a drop's head. `perSecond` is the chance per drop per second;
+   * with ~100 columns this keeps one or two sparks on screen, so green stays a rare signal.
+   */
+  spark: { perSecond: number; duration: number }
   /** Chance per glyph per second to flip 0↔1. */
   flickerPerSecond: number
   /** Radius around the pointer, in CSS pixels, where glyphs turn green. */
@@ -30,7 +33,7 @@ export const RAIN_CONFIG: RainConfig = {
   speed: [4, 9],
   trail: [14, 34],
   respawnGap: 0.15,
-  accentChance: 0.06,
+  spark: { perSecond: 0.04, duration: 0.5 },
   flickerPerSecond: 0.3,
   pointerRadius: 180,
   alpha: {

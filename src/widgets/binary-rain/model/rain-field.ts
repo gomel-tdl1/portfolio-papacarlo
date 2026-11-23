@@ -13,8 +13,8 @@ export interface Drop {
   speed: number
   /** Glyphs from the head (index 0) to the end of the tail. Its length is the trail length. */
   glyphs: Uint8Array
-  /** Whether the leading glyph glows green. */
-  accent: boolean
+  /** Seconds left of the current green flash on the head; 0 when not sparking. */
+  spark: number
 }
 
 export interface RainField {
@@ -24,7 +24,7 @@ export interface RainField {
   drops: Drop[]
 }
 
-type FieldConfig = Pick<RainConfig, 'cellSize' | 'speed' | 'trail' | 'respawnGap' | 'accentChance'>
+type FieldConfig = Pick<RainConfig, 'cellSize' | 'speed' | 'trail' | 'respawnGap' | 'spark'>
 
 const between = ([min, max]: readonly [number, number], random: Random) =>
   min + (max - min) * random()
@@ -39,7 +39,7 @@ function spawnDrop(rows: number, config: FieldConfig, random: Random, initial: b
     head: initial ? random() * (rows + trail) : -random() * rows * config.respawnGap,
     speed: between(config.speed, random),
     glyphs: Uint8Array.from({ length: trail }, () => randomBit(random)),
-    accent: random() < config.accentChance,
+    spark: 0,
   }
 }
 
@@ -75,6 +75,13 @@ export function stepRainField(
       continue
     }
 
+    drop.spark =
+      drop.spark > 0
+        ? Math.max(0, drop.spark - dt)
+        : random() < config.spark.perSecond * dt
+          ? config.spark.duration
+          : 0
+
     // Expected flips this frame, rounded stochastically so slow rates still flicker.
     const expected = drop.glyphs.length * config.flickerPerSecond * dt
     const flips = Math.floor(expected) + (random() < expected % 1 ? 1 : 0)
@@ -83,6 +90,11 @@ export function stepRainField(
       drop.glyphs[index] = drop.glyphs[index] === 1 ? 0 : 1
     }
   }
+}
+
+/** Strength of a drop's green flash, 1 when it starts and fading linearly to 0. */
+export function sparkLevel(drop: Pick<Drop, 'spark'>, duration: number): number {
+  return duration > 0 ? Math.min(1, Math.max(0, drop.spark / duration)) : 0
 }
 
 /** Brightness of the glyph `offset` rows behind the head: 1 at the head, fading towards 0. */

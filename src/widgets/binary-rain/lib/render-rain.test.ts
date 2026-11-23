@@ -26,8 +26,8 @@ const field = (): RainField => ({
   columns: 2,
   rows: 5,
   drops: [
-    { head: 2.5, speed: 1, glyphs: Uint8Array.from([1, 0, 1]), accent: false },
-    { head: 2.5, speed: 1, glyphs: Uint8Array.from([0, 1, 1]), accent: false },
+    { head: 2.5, speed: 1, glyphs: Uint8Array.from([1, 0, 1]), spark: 0 },
+    { head: 2.5, speed: 1, glyphs: Uint8Array.from([0, 1, 1]), spark: 0 },
   ],
 })
 
@@ -55,7 +55,7 @@ describe('renderRain', () => {
   it('skips the part of a tail that is still above the screen', () => {
     const { ctx, glyphs } = fakeContext()
     const f = field()
-    f.drops = [{ head: 0, speed: 1, glyphs: Uint8Array.from([1, 1, 1, 1]), accent: false }]
+    f.drops = [{ head: 0, speed: 1, glyphs: Uint8Array.from([1, 1, 1, 1]), spark: 0 }]
     renderRain(ctx, f, options(null))
     // head at y = 8, the next glyph half-visible at y = -8, the rest fully above the edge
     expect(glyphs.map((g) => g.y)).toEqual([8, -8])
@@ -69,5 +69,18 @@ describe('renderRain', () => {
     const farAway = glyphs.find((g) => g.x === 24 && g.y === 16)
     expect(underPointer?.fill).toMatch(/^rgba\(0,255,65,/)
     expect(farAway?.fill).toMatch(/^rgba\(154,154,154,/)
+  })
+})
+
+describe('renderRain sparks', () => {
+  it('draws a sparking head green and its tail grey', () => {
+    const { ctx, glyphs } = fakeContext()
+    const f = field()
+    f.drops[0]!.spark = RAIN_CONFIG.spark.duration
+    renderRain(ctx, f, options(null))
+
+    const [head, ...tail] = glyphs.filter((g) => g.x === 8)
+    expect(head?.fill).toMatch(/^rgba\(0,255,65,/)
+    expect(tail.every((g) => g.fill.startsWith('rgba(154,154,154'))).toBe(true)
   })
 })
