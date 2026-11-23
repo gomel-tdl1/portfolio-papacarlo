@@ -76,19 +76,20 @@ reordering a section is a one-line change.
 | 06  | `side-projects-section` | L6 · Built for fun        |
 | 07  | `contact-section`       | L7 · Why me & Contact     |
 
-### Assemble (page reveal)
+### Assemble (section reveal)
 
-On the first visit to a page in a session, the page builds itself out of falling 0/1 and a
-green scan line reveals the real DOM (`shared/lib/motion/assemble`, ported from the hero frame
-in the design and extended to the whole page):
+The landing is a stack of full-screen sections that snap one after another. Every block marked
+`data-assemble` (header, each section, footer, case-study blocks) builds itself out of falling
+0/1 the first time it scrolls into view, then a green scan line reveals the real DOM and the
+overlay is removed (`shared/lib/motion/assemble`, ported from the hero frame in the design):
 
 - `cells.ts`: lays the measured content out as glyph cells: solid where there is text or a
   `[data-solid]` shape, letter shapes traced on a fine grid for large text, sparse noise elsewhere
-- `bands.ts`: each strip of the page starts assembling when it first scrolls into view;
-  the scan line may enter it only after it has had time to assemble, so the line catches up
-  when scrolling stops
 - `line.ts`, `appearance.ts`, `render.ts`: pure timing and drawing, unit-tested
-- `session.ts`: an inline boot script hides the pre-rendered page before first paint, so there is
+- `use-page-assemble.ts`: starts each block when 30 % of it (or half the screen) is visible.
+  Visibility is measured from the element box, because browsers apply an element's own
+  `clip-path` to IntersectionObserver entries, so a hidden block would never "intersect".
+- `session.ts`: an inline boot script hides the pre-rendered blocks before first paint, so there is
   no flash of content. Pages that already played are remembered in `sessionStorage`. Without JS,
   or with reduced motion, the page is simply shown.
 

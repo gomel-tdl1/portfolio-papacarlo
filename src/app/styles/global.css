@@ -12,6 +12,33 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-muted) var(--color-ground);
+}
+
+/* Pages made of full-screen sections snap from one to the next. */
+@media (min-width: 900px) and (min-height: 640px) {
+  html:has([data-snap-pages]) {
+    scroll-snap-type: y mandatory;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ground);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border: 2px solid var(--color-ground);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
 }
 
 body {
@@ -72,7 +99,7 @@ canvas {
 }
 
 /* Set by the assemble boot script (shared/lib/motion/assemble/session.ts) until JS takes over. */
-html.assemble-pending [data-assemble-root] {
+html.assemble-pending [data-assemble] {
   clip-path: inset(0 0 100% 0);
 }
 
@@ -105,7 +132,7 @@ html.assemble-pending [data-assemble-root] {
     display: none !important;
   }
 
-  [data-assemble-root] {
+  [data-assemble] {
     clip-path: none !important;
   }
 

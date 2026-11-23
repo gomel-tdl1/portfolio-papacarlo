@@ -1,9 +1,10 @@
 export type { AssembleConfig } from './config'
 export { ASSEMBLE_CONFIG } from './config'
 export {
+  ASSEMBLE_ATTR,
   ASSEMBLE_BOOT_SCRIPT,
   ASSEMBLE_PENDING_CLASS,
-  ASSEMBLE_ROOT_ATTR,
+  ASSEMBLE_PROPS,
   isAssembled,
   markAssembled,
 } from './session'

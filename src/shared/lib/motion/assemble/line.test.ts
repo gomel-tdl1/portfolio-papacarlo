@@ -1,19 +1,24 @@
 import { describe, expect, it } from 'vitest'
 
-import { advanceLine, fadeAboveLine } from './line'
+import { fadeAboveLine, lineAt, lineFinished } from './line'
 
-describe('advanceLine', () => {
-  it('moves towards the target at the given speed', () => {
-    expect(advanceLine(0, 1000, 100, 1)).toBe(100)
+const config = { holdMs: 1500, sweepMs: 1000, fadeAboveLinePx: 100 }
+
+describe('lineAt', () => {
+  it('waits while the glyphs assemble', () => {
+    expect(lineAt(0, 900, config)).toBe(0)
+    expect(lineAt(1500, 900, config)).toBe(0)
   })
 
-  it('stops at the target and waits there — the line catches up, it never overshoots', () => {
-    expect(advanceLine(950, 1000, 100, 1)).toBe(1000)
-    expect(advanceLine(1000, 1000, 100, 1)).toBe(1000)
+  it('sweeps the element and the fade zone in sweepMs', () => {
+    expect(lineAt(2000, 900, config)).toBe(500)
+    expect(lineAt(2500, 900, config)).toBe(1000)
   })
 
-  it('never moves back up', () => {
-    expect(advanceLine(500, 300, 100, 1)).toBe(500)
+  it('stops at the end instead of overshooting', () => {
+    expect(lineAt(9000, 900, config)).toBe(1000)
+    expect(lineFinished(lineAt(9000, 900, config), 900, 100)).toBe(true)
+    expect(lineFinished(lineAt(2400, 900, config), 900, 100)).toBe(false)
   })
 })
 

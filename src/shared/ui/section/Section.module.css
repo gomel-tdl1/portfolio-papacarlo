@@ -1,7 +1,12 @@
 .section {
   position: relative;
-  padding-block: var(--space-section) 0;
-  scroll-margin-top: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: clamp(48px, 9vh, 96px);
+  background: var(--color-veil);
+  scroll-snap-align: start;
 }
 
 .meta {

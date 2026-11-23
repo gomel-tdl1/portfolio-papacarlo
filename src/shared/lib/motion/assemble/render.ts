@@ -1,7 +1,5 @@
 import type { GlyphTone } from './appearance'
 import { glyphAppearance } from './appearance'
-import type { Band } from './bands'
-import { bandAt } from './bands'
 import type { AssembleCells, CellLayer, Random } from './cells'
 import { lowerBound } from './cells'
 import type { AssembleConfig } from './config'
@@ -9,15 +7,16 @@ import { fadeAboveLine } from './line'
 
 export interface AssembleFrame {
   now: number
-  bands: readonly Band[]
+  /** When the element started assembling, ms (performance.now()). */
+  start: number
   lineY: number
-  /** Top of the viewport, px from the page root top. */
+  /** Top of the viewport, px from the element's top. */
   viewTop: number
   viewHeight: number
-  /** Page root size, px. */
+  /** Element size, px. */
   width: number
   height: number
-  /** Horizontal offset of the page root on screen, px. */
+  /** Horizontal offset of the element on screen, px. */
   left: number
 }
 
@@ -34,11 +33,16 @@ type Context2D = Pick<
 const MIN_ALPHA = 0.02
 const OVERSCAN_PX = 20
 
-/** Start time of a cell's glyph: its band's activation + column delay + fall from the wave origin. */
-export function cellStartTime(cells: AssembleCells, column: number, y: number, band: Band): number {
+/** When a cell's glyph lands: start + its column's delay + the fall from the top. */
+export function cellStartTime(
+  cells: AssembleCells,
+  column: number,
+  y: number,
+  start: number,
+): number {
   const delay = cells.delay[column] ?? 0
   const speed = cells.speed[column] ?? 1
-  return band.time + delay + Math.max(0, y - band.origin) / speed
+  return start + delay + Math.max(0, y) / speed
 }
 
 function drawLayer(
@@ -57,12 +61,9 @@ function drawLayer(
     const y = layer.y[i] ?? 0
     if (y > bottom) break
 
-    const band = bandAt(frame.bands, y)
-    if (!band) break // nothing below this has been scrolled into view yet
-
     const column = layer.column[i] ?? 0
     const look = glyphAppearance(
-      frame.now - cellStartTime(cells, column, y, band),
+      frame.now - cellStartTime(cells, column, y, frame.start),
       layer.inside[i] === 1,
       config,
     )

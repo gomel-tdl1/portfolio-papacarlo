@@ -1,6 +1,7 @@
 .header {
   position: relative;
   z-index: var(--z-header);
+  scroll-snap-align: start;
 }
 
 .inner {

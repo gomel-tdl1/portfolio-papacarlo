@@ -1,9 +1,10 @@
 export type { AssembleConfig } from './assemble'
 export {
+  ASSEMBLE_ATTR,
   ASSEMBLE_BOOT_SCRIPT,
   ASSEMBLE_CONFIG,
   ASSEMBLE_PENDING_CLASS,
-  ASSEMBLE_ROOT_ATTR,
+  ASSEMBLE_PROPS,
   isAssembled,
   markAssembled,
   SOLID_ATTR,

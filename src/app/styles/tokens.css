@@ -12,6 +12,8 @@
   --color-accent: #00ff41;
   --color-accent-soft: #b8ffc9;
   --color-accent-deep: #003b10;
+  /* Translucent ground behind content pages: the rain stays visible, but dimmer. */
+  --color-veil: rgb(0 0 0 / 0.8);
 
   /* Font families */
   --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
@@ -43,8 +45,8 @@
   --space-section: clamp(64px, 8vw, 120px);
 
   /* Layout */
-  --layout-max-width: 1440px;
-  --layout-gutter: clamp(16px, 4.5vw, 64px);
+  /* Full-bleed layout: gutters grow with the screen (64 px at 1440, wider on ultrawide). */
+  --layout-gutter: clamp(16px, 4.44vw, 200px);
   --header-height: 88px;
 
   /* Motion */

@@ -42,7 +42,7 @@ const page: AssembleTargets = {
 
 const frame = (overrides: Partial<AssembleFrame>): AssembleFrame => ({
   now: 10_000,
-  bands: [{ from: 0, to: 900, time: 0, origin: 0 }],
+  start: 0,
   lineY: 0,
   viewTop: 0,
   viewHeight: 900,
@@ -53,11 +53,10 @@ const frame = (overrides: Partial<AssembleFrame>): AssembleFrame => ({
 })
 
 describe('cellStartTime', () => {
-  it('adds column delay and the fall from the wave origin to the band time', () => {
+  it('adds column delay and the fall from the top to the start time', () => {
     const cells = buildCells(page, config, () => 0.5)
-    const band = { from: 0, to: 900, time: 1000, origin: 0 }
     const expected = 1000 + cells.delay[0]! + 140 / cells.speed[0]!
-    expect(cellStartTime(cells, 0, 140, band)).toBeCloseTo(expected)
+    expect(cellStartTime(cells, 0, 140, 1000)).toBeCloseTo(expected)
   })
 })
 
@@ -71,9 +70,9 @@ describe('drawAssemble', () => {
     expect(glyphs.every((g) => g.fill === 'white')).toBe(true)
   })
 
-  it('draws nothing below what has been scrolled into view', () => {
+  it('draws only what is inside the viewport', () => {
     const { ctx, glyphs } = fakeContext()
-    drawAssemble(ctx, cells, frame({ viewTop: 1100, lineY: 1000 }), style, config)
+    drawAssemble(ctx, cells, frame({ viewTop: 100, viewHeight: 300 }), style, config)
     expect(glyphs).toHaveLength(0)
   })
 
@@ -95,8 +94,7 @@ describe('drawAssemble', () => {
 
   it('positions glyphs relative to the viewport', () => {
     const { ctx, glyphs } = fakeContext()
-    const bands = [{ from: 0, to: 2000, time: 0, origin: 0 }]
-    drawAssemble(ctx, cells, frame({ bands, viewTop: 1400 }), style, config)
+    drawAssemble(ctx, cells, frame({ viewTop: 1400 }), style, config)
     expect(glyphs.length).toBeGreaterThan(0)
     expect(glyphs.every((g) => g.y > 0 && g.y < 900)).toBe(true)
   })

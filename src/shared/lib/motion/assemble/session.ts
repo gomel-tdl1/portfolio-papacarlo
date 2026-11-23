@@ -1,8 +1,10 @@
 import { MEDIA } from '@/shared/lib/media'
 
-/** Attribute on the element that assembles (the page shell). */
-export const ASSEMBLE_ROOT_ATTR = 'data-assemble-root'
-/** Class the boot script puts on <html> to hide the shell until JS takes over. See global.css. */
+/** Marks an element that assembles on its own when it scrolls in (a section, the header…). */
+export const ASSEMBLE_ATTR = 'data-assemble'
+/** Spread onto an element to make it assemble on its own: `<section {...ASSEMBLE_PROPS}>`. */
+export const ASSEMBLE_PROPS = { [ASSEMBLE_ATTR]: '' } as const
+/** Class the boot script puts on <html> to hide those elements until JS takes over. See global.css. */
 export const ASSEMBLE_PENDING_CLASS = 'assemble-pending'
 /** If the app never starts (script error), the page is shown anyway after this long. */
 export const ASSEMBLE_FAILSAFE_MS = 6000

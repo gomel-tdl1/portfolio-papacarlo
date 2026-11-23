@@ -4,6 +4,7 @@ import { findCaseStudy } from '@/entities/case-study'
 import { findProject, PROJECTS } from '@/entities/project'
 import { anchorHref, ANCHORS, ROUTES } from '@/shared/config'
 import { toBinaryIndex } from '@/shared/lib/binary'
+import { ASSEMBLE_PROPS } from '@/shared/lib/motion'
 import { Container, Hairline, Label, PagePlaceholder } from '@/shared/ui'
 
 import { neighbours, resolveCase } from '../model/resolve-case'
@@ -31,7 +32,7 @@ export function CaseStudyPage() {
   const nextBlock = () => ++block
 
   return (
-    <Container>
+    <Container className={styles.page}>
       <nav className={styles.crumbs} aria-label="Case navigation">
         <span>
           <Link to={anchorHref(ANCHORS.highlights)}>← work</Link> /{' '}
@@ -40,7 +41,7 @@ export function CaseStudyPage() {
         {next ? <Link to={ROUTES.caseStudy(next.slug)}>next: {next.slug} →</Link> : null}
       </nav>
 
-      <header className={styles.hero}>
+      <header className={styles.hero} {...ASSEMBLE_PROPS}>
         <Label as="p">
           case {toBinaryIndex(index + 1)} · {study.period}
         </Label>
@@ -204,7 +205,7 @@ export function CaseStudyPage() {
         </CaseBlock>
       ) : null}
 
-      <nav className={styles.pager} aria-label="More cases">
+      <nav className={styles.pager} aria-label="More cases" {...ASSEMBLE_PROPS}>
         <Hairline />
         {previous ? (
           <Link to={ROUTES.caseStudy(previous.slug)} className={styles.pagerLink}>

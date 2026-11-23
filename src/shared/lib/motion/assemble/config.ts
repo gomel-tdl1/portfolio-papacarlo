@@ -1,7 +1,7 @@
 /**
- * "Assemble": the page builds itself out of falling 0/1 and a green scan line reveals the
+ * "Assemble": a section builds itself out of falling 0/1 and a green scan line reveals the
  * real DOM. Values are ported from `assemble()` in the hero frame on the Doop canvas
- * (L1 · 912C34HZrN) and extended from one section to a whole, scroll-driven page.
+ * (L1 · 912C34HZrN). Each `[data-assemble]` element plays it once, when it scrolls in.
  */
 export interface AssembleConfig {
   /** Coarse grid for regular text and solid shapes, px. */
@@ -26,15 +26,15 @@ export interface AssembleConfig {
   ink: { from: number; max: number; rampMs: number }
   /** Noise glyphs fade from `from` alpha to zero over `fadeMs`. */
   noise: { from: number; fadeMs: number }
-  /** Time a newly visible band gets to assemble before the line may reveal it, ms. */
-  revealDelayMs: number
-  /** Scan line speed, px per ms. */
-  lineSpeed: number
+  /** How long the glyphs assemble before the scan line starts, ms. */
+  holdMs: number
+  /** How long the scan line takes to sweep the whole element, ms. */
+  sweepMs: number
+  /** Share of an element that must be on screen before it starts assembling. */
+  triggerThreshold: number
   /** Glyphs fade out over this distance above the scan line, px. */
   fadeAboveLinePx: number
   lineAlpha: number
-  /** Frames within this window extend the previous band instead of starting a new one, ms. */
-  bandMergeMs: number
   /** Font weight and size of coarse and fine glyphs. */
   font: { coarse: string; fine: string }
 }
@@ -51,11 +51,10 @@ export const ASSEMBLE_CONFIG: AssembleConfig = {
   flashMs: 80,
   ink: { from: 0.4, max: 0.95, rampMs: 900 },
   noise: { from: 0.18, fadeMs: 1500 },
-  revealDelayMs: 1500,
-  // The design sweeps 900 + 160 px in 1.1 s.
-  lineSpeed: 0.96,
+  holdMs: 1500,
+  sweepMs: 1100,
+  triggerThreshold: 0.3,
   fadeAboveLinePx: 160,
   lineAlpha: 0.7,
-  bandMergeMs: 50,
   font: { coarse: '500 11px', fine: '500 7px' },
 }

@@ -1,6 +1,7 @@
 .footer {
   position: relative;
-  margin-top: var(--space-section);
+  background: var(--color-veil);
+  scroll-snap-align: end;
 }
 
 .inner {

@@ -3,7 +3,7 @@ import { useId } from 'react'
 
 import { toBinaryIndex, toCounter } from '@/shared/lib/binary'
 import { cx } from '@/shared/lib/classnames'
-import { DecodeText } from '@/shared/lib/motion'
+import { ASSEMBLE_PROPS, DecodeText } from '@/shared/lib/motion'
 
 import { Container } from '../container'
 import { Hairline } from '../hairline'
@@ -50,6 +50,7 @@ export function Section({
     <section
       id={id}
       className={cx(styles.section, className)}
+      {...ASSEMBLE_PROPS}
       {...(title ? { 'aria-labelledby': titleId } : { 'aria-label': label })}
     >
       <Container>
