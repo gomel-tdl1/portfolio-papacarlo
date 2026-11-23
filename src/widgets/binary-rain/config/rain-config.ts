@@ -1,51 +1,60 @@
+/**
+ * Background rain, ported from the hero frame on the Doop canvas (L1 · 912C34HZrN):
+ * every 60 ms each column may print one 0/1 at its current height and slides down by
+ * 0.35 rows, while the previous frame is dimmed by a translucent black wash. The overlap
+ * of half-faded glyphs is what gives the design its dense, shimmering streaks.
+ *
+ * The values below are per design "tick"; the renderer scales them by real frame time,
+ * so the look matches the design while moving every display frame (smooth on 60–120 Hz).
+ */
 export interface RainConfig {
-  /** Column width and glyph line height in CSS pixels. */
+  /** Length of one design tick, ms. */
+  tickMs: number
+  /** Column width and row height, px. */
   cellSize: number
-  /** Glyph font size in CSS pixels. */
+  /** Glyph font size, px. */
   fontSize: number
-  /** Fall speed range, in rows per second. */
-  speed: readonly [min: number, max: number]
-  /** Trail length range, in rows. */
-  trail: readonly [min: number, max: number]
-  /** Max idle gap before a column drops again, as a share of the screen height. Lower = denser rain. */
-  respawnGap: number
-  /**
-   * Rare green flashes on a drop's head. `perSecond` is the chance per drop per second;
-   * with ~100 columns this keeps one or two sparks on screen, so green stays a rare signal.
-   */
-  spark: { perSecond: number; duration: number }
-  /** Chance per glyph per second to flip 0↔1. */
-  flickerPerSecond: number
-  /** Radius around the pointer, in CSS pixels, where glyphs turn green. */
+  /** Rows a column slides per tick. */
+  rowsPerTick: number
+  /** Chance per tick that a column prints a glyph. */
+  printChance: number
+  /** Chance per tick that a column that has left the screen restarts at the top. */
+  restartChance: number
+  /** Chance that a printed glyph is a green spark. */
+  sparkChance: number
+  /** Opacity of the black wash laid over the previous frame each tick (trail length). */
+  fadePerTick: number
+  /** Ticks simulated before the first paint, so the page never starts empty. */
+  warmupTicks: number
+  /** Radius around the mouse where printed glyphs turn green, px. */
   pointerRadius: number
-  /** Alpha ceilings. Kept low so the rain never competes with the text above it. */
   alpha: {
-    trail: number
-    head: number
-    accent: number
+    /** Resting grey glyph. */
+    base: number
+    /** Random green spark. */
+    spark: number
+    /** Glyph right under the mouse. Capped so text above stays readable. */
     pointer: number
   }
 }
 
 export const RAIN_CONFIG: RainConfig = {
+  tickMs: 60,
   cellSize: 14,
   fontSize: 12,
-  speed: [4, 9],
-  trail: [14, 34],
-  respawnGap: 0.15,
-  spark: { perSecond: 0.04, duration: 0.5 },
-  flickerPerSecond: 0.3,
+  rowsPerTick: 0.35,
+  printChance: 0.65,
+  restartChance: 0.02,
+  sparkChance: 0.01,
+  fadePerTick: 0.12,
+  warmupTicks: 90,
   pointerRadius: 180,
-  alpha: {
-    trail: 0.16,
-    head: 0.38,
-    accent: 0.6,
-    pointer: 0.55,
-  },
+  alpha: { base: 0.15, spark: 0.5, pointer: 0.55 },
 }
 
 /** Used only if the design tokens cannot be read (e.g. styles not loaded yet). */
 export const RAIN_FALLBACK_TOKENS = {
+  '--color-ground': '#000000',
   '--color-steel': '#9a9a9a',
   '--color-accent': '#00ff41',
   '--font-mono': 'monospace',

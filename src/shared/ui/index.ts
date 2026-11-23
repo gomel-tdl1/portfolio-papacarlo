@@ -1,4 +1,5 @@
 export { Container } from './container'
+export { Hairline } from './hairline'
 export { PagePlaceholder } from './page-placeholder'
 export type { SectionPosition } from './section'
 export { Section } from './section'

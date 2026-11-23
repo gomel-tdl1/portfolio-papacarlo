@@ -1,0 +1,6 @@
+.hairline {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-line);
+}

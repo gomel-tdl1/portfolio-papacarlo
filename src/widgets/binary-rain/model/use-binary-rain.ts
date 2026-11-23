@@ -6,10 +6,9 @@ import { readCssVar } from '@/shared/lib/css'
 
 import type { RainConfig } from '../config/rain-config'
 import { RAIN_FALLBACK_TOKENS } from '../config/rain-config'
-import { renderRain } from '../lib/render-rain'
+import { renderRainFrame } from '../lib/render-rain'
 import type { Point } from './glyph-style'
-import type { RainField } from './rain-field'
-import { createRainField, stepRainField } from './rain-field'
+import { createRainColumns } from './rain-columns'
 
 interface Options {
   config: RainConfig
@@ -20,7 +19,7 @@ interface Options {
 }
 
 /** Longest simulated step, so a backgrounded tab does not jump the rain when it returns. */
-const MAX_FRAME_SECONDS = 0.1
+const MAX_FRAME_MS = 100
 const MAX_PIXEL_RATIO = 2
 
 const token = (name: keyof typeof RAIN_FALLBACK_TOKENS) =>
@@ -39,16 +38,25 @@ export function useBinaryRain(
       base: hexToRgb(token('--color-steel')),
       accent: hexToRgb(token('--color-accent')),
     }
+    const ground = hexToRgb(token('--color-ground'))
     const fontFamily = token('--font-mono')
 
     let width = 0
     let height = 0
-    let field: RainField = createRainField(0, 0, config)
+    let columns = createRainColumns(0, 0, config)
     let pointer: Point | null = null
     let frameId = 0
 
-    const draw = () => {
-      renderRain(ctx, field, { width, height, fontFamily, pointer, palette, config })
+    const paint = (ticks: number) => {
+      renderRainFrame(ctx, columns, ticks, {
+        width,
+        height,
+        ground,
+        fontFamily,
+        pointer,
+        palette,
+        config,
+      })
     }
 
     const resize = () => {
@@ -58,8 +66,9 @@ export function useBinaryRain(
       canvas.width = Math.round(width * ratio)
       canvas.height = Math.round(height * ratio)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-      field = createRainField(width, height, config)
-      if (!animated) draw()
+      columns = createRainColumns(width, height, config)
+      // Build up trails off-screen so the first visible frame already looks like rain.
+      for (let i = 0; i < config.warmupTicks; i++) paint(1)
     }
 
     const onPointerMove = (event: PointerEvent) => {
@@ -80,10 +89,9 @@ export function useBinaryRain(
     if (animated) {
       let last = performance.now()
       const frame = (now: number) => {
-        const dt = Math.min((now - last) / 1000, MAX_FRAME_SECONDS)
+        const elapsed = Math.min(now - last, MAX_FRAME_MS)
         last = now
-        stepRainField(field, dt, config)
-        draw()
+        paint(elapsed / config.tickMs)
         frameId = requestAnimationFrame(frame)
       }
       frameId = requestAnimationFrame(frame)

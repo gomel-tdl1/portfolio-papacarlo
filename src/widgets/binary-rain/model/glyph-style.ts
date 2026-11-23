@@ -21,34 +21,16 @@ export function pointerInfluence(x: number, y: number, pointer: Point | null, ra
   return t * t * (3 - 2 * t)
 }
 
-interface GlyphInput {
-  /** Position inside the drop's tail, 0..1. */
-  intensity: number
-  /** Proximity to the pointer, 0..1. */
-  influence: number
-  /** Strength of a random green flash, 0..1. Applied to the head only. */
-  spark: number
-  isHead: boolean
-}
-
 /**
- * Colour of one glyph. Grey by default, flashing green on a rare random spark, and blended
- * towards green near the pointer. Only falling glyphs are lit: an empty cell stays empty,
- * so the pointer glow follows the rain instead of painting a blob behind the text.
+ * Colour of a freshly printed glyph: dim grey, a rare green spark, or blended towards
+ * green (and slightly brighter) near the mouse. The trail wash fades it afterwards.
  */
 export function glyphStyle(
-  { intensity, influence, spark, isHead }: GlyphInput,
+  { influence, spark }: { influence: number; spark: boolean },
   palette: RainPalette,
   alpha: RainConfig['alpha'],
-): string | null {
-  if (intensity <= 0) return null
-
-  const flash = isHead ? spark : 0
-  const restingAlpha = (isHead ? alpha.head : alpha.trail) * intensity
-  const litAlpha = Math.max(restingAlpha, alpha.pointer * intensity)
-  const pointerAlpha = restingAlpha + (litAlpha - restingAlpha) * influence
-  const finalAlpha = pointerAlpha + (Math.max(pointerAlpha, alpha.accent) - pointerAlpha) * flash
-  if (finalAlpha < 0.01) return null
-
-  return toRgba(mixRgb(palette.base, palette.accent, Math.max(influence, flash)), finalAlpha)
+): string {
+  if (spark) return toRgba(palette.accent, Math.max(alpha.spark, alpha.pointer * influence))
+  const finalAlpha = alpha.base + (alpha.pointer - alpha.base) * influence
+  return toRgba(mixRgb(palette.base, palette.accent, influence), finalAlpha)
 }

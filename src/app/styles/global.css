@@ -70,3 +70,8 @@ canvas {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Set by the assemble boot script (shared/lib/motion/assemble/session.ts) until JS takes over. */
+html.assemble-pending [data-assemble-root] {
+  clip-path: inset(0 0 100% 0);
+}

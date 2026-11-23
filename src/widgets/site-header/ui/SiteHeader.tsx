@@ -2,6 +2,7 @@ import { Link, NavLink } from 'react-router'
 
 import { ROUTES, SITE } from '@/shared/config'
 import { cx } from '@/shared/lib/classnames'
+import { SOLID_ATTR } from '@/shared/lib/motion'
 import { Container } from '@/shared/ui'
 
 import { NAV_ITEMS } from '../config/navigation'
@@ -31,7 +32,7 @@ export function SiteHeader() {
         </nav>
 
         <p className={styles.status}>
-          <span className={styles.dot} aria-hidden="true" />
+          <span className={styles.dot} aria-hidden="true" {...{ [SOLID_ATTR]: '' }} />
           {SITE.availability} · {SITE.location}
         </p>
       </Container>

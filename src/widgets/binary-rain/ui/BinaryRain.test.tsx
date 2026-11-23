@@ -8,7 +8,7 @@ import { BinaryRain } from './BinaryRain'
 
 const fakeContext = {
   setTransform: vi.fn(),
-  clearRect: vi.fn(),
+  fillRect: vi.fn(),
   fillText: vi.fn(),
   font: '',
   fillStyle: '',
@@ -62,7 +62,7 @@ describe('BinaryRain', () => {
     mockMatchMedia({ [MEDIA.reducedMotion]: true })
     render(<BinaryRain />)
     expect(requestAnimationFrame).not.toHaveBeenCalled()
-    expect(fakeContext.clearRect).toHaveBeenCalled()
+    expect(fakeContext.fillRect).toHaveBeenCalled()
   })
 
   it('starts the animation loop and stops it on unmount', () => {

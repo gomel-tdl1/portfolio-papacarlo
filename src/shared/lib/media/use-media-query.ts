@@ -28,3 +28,8 @@ export const MEDIA = {
 
 export const useFinePointer = () => useMediaQuery(MEDIA.finePointer)
 export const usePrefersReducedMotion = () => useMediaQuery(MEDIA.reducedMotion)
+
+/** Non-reactive check, for code that runs once (effects, boot scripts). */
+export function prefersReducedMotion(): boolean {
+  return typeof window.matchMedia === 'function' && window.matchMedia(MEDIA.reducedMotion).matches
+}

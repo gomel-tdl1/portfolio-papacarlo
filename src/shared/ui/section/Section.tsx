@@ -4,6 +4,7 @@ import { useId } from 'react'
 import { toBinaryIndex, toCounter } from '@/shared/lib/binary'
 
 import { Container } from '../container'
+import { Hairline } from '../hairline'
 import styles from './Section.module.css'
 
 /** Where a section sits on its page. The page owns the order; sections only render it. */
@@ -31,6 +32,7 @@ export function Section({ id, index, total, label, title, aside, children }: Sec
     <section id={id} className={styles.section} aria-labelledby={titleId}>
       <Container>
         <div className={styles.meta}>
+          <Hairline />
           <span className={styles.label}>
             {toBinaryIndex(index)} — {label}
           </span>

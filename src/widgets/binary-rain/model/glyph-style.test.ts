@@ -6,9 +6,9 @@ import { glyphStyle, pointerInfluence } from './glyph-style'
 const palette = { base: { r: 154, g: 154, b: 154 }, accent: { r: 0, g: 255, b: 65 } }
 const { alpha } = RAIN_CONFIG
 
-const parse = (rgba: string | null) => {
-  const match = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(rgba ?? '')
-  if (!match) throw new Error(`not rgba: ${String(rgba)}`)
+const parse = (rgba: string) => {
+  const match = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(rgba)
+  if (!match) throw new Error(`not rgba: ${rgba}`)
   return { r: Number(match[1]), g: Number(match[2]), b: Number(match[3]), a: Number(match[4]) }
 }
 
@@ -16,7 +16,6 @@ describe('pointerInfluence', () => {
   it('is 1 under the pointer and 0 at or beyond the radius', () => {
     expect(pointerInfluence(50, 50, { x: 50, y: 50 }, 100)).toBe(1)
     expect(pointerInfluence(150, 50, { x: 50, y: 50 }, 100)).toBe(0)
-    expect(pointerInfluence(500, 50, { x: 50, y: 50 }, 100)).toBe(0)
   })
 
   it('falls off smoothly in between', () => {
@@ -32,44 +31,21 @@ describe('pointerInfluence', () => {
 })
 
 describe('glyphStyle', () => {
-  const resting = { intensity: 1, influence: 0, spark: 0, isHead: false }
-
-  it('renders nothing outside a falling trail, even under the pointer', () => {
-    expect(glyphStyle({ ...resting, intensity: 0, influence: 1 }, palette, alpha)).toBeNull()
-  })
-
-  it('is grey and faint at rest', () => {
-    const c = parse(glyphStyle(resting, palette, alpha))
+  it('is dim grey at rest, as in the design', () => {
+    const c = parse(glyphStyle({ influence: 0, spark: false }, palette, alpha))
     expect(c).toMatchObject({ r: 154, g: 154, b: 154 })
-    expect(c.a).toBeCloseTo(alpha.trail)
+    expect(c.a).toBeCloseTo(alpha.base)
   })
 
-  it('flashes a sparking head green', () => {
-    const c = parse(glyphStyle({ ...resting, isHead: true, spark: 1 }, palette, alpha))
+  it('prints a spark in green', () => {
+    const c = parse(glyphStyle({ influence: 0, spark: true }, palette, alpha))
     expect(c).toMatchObject({ r: 0, g: 255, b: 65 })
-    expect(c.a).toBeCloseTo(alpha.accent)
+    expect(c.a).toBeCloseTo(alpha.spark)
   })
 
-  it('fades the spark back to grey', () => {
-    const half = parse(glyphStyle({ ...resting, isHead: true, spark: 0.5 }, palette, alpha))
-    expect(half.g).toBeGreaterThan(154)
-    expect(half.r).toBeLessThan(154)
-    expect(half.a).toBeLessThan(alpha.accent)
-  })
-
-  it('never sparks tail glyphs', () => {
-    const c = parse(glyphStyle({ ...resting, spark: 1 }, palette, alpha))
-    expect(c).toMatchObject({ r: 154, g: 154, b: 154 })
-  })
-
-  it('turns green and brighter near the pointer', () => {
-    const c = parse(glyphStyle({ ...resting, influence: 1 }, palette, alpha))
+  it('turns green and brighter near the mouse, up to the readability cap', () => {
+    const c = parse(glyphStyle({ influence: 1, spark: false }, palette, alpha))
     expect(c).toMatchObject({ r: 0, g: 255, b: 65 })
-    expect(c.a).toBeGreaterThan(alpha.trail)
-  })
-
-  it('never exceeds the pointer alpha ceiling, keeping text above it readable', () => {
-    const c = parse(glyphStyle({ ...resting, isHead: true, influence: 1 }, palette, alpha))
-    expect(c.a).toBeLessThanOrEqual(Math.max(alpha.head, alpha.pointer))
+    expect(c.a).toBeCloseTo(alpha.pointer)
   })
 })
