@@ -1,0 +1,58 @@
+/* Design tokens — mirrored from the Doop canvas "Minimal Strike" direction. */
+:root {
+  color-scheme: dark;
+
+  /* Colour */
+  --color-ground: #000000;
+  --color-surface: #0a0b0a;
+  --color-line: #1e211f;
+  --color-ink: #ffffff;
+  --color-steel: #9a9a9a;
+  --color-muted: #5c605d;
+  --color-accent: #00ff41;
+  --color-accent-soft: #b8ffc9;
+  --color-accent-deep: #003b10;
+
+  /* Font families */
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-condensed: 'Archivo Variable', 'Archivo', sans-serif;
+
+  /* Type scale (font shorthand: weight size/line-height family) */
+  --text-hero: 600 clamp(56px, 9.7vw, 140px) / 0.95 var(--font-sans);
+  --text-display: 600 clamp(40px, 4.5vw, 64px) / 1 var(--font-sans);
+  --text-lead: 300 clamp(18px, 1.6vw, 22px) / 1.5 var(--font-sans);
+  --text-body: 400 16px / 1.6 var(--font-sans);
+  --text-small: 400 14px / 1.5 var(--font-sans);
+  --text-label: 400 12px / 1.4 var(--font-mono);
+  --text-nav: 400 13px / 1.4 var(--font-mono);
+
+  --tracking-display: -0.04em;
+  --tracking-hero: -0.045em;
+  --tracking-label: 0.1em;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-section: clamp(64px, 8vw, 120px);
+
+  /* Layout */
+  --layout-max-width: 1440px;
+  --layout-gutter: clamp(16px, 4.5vw, 64px);
+  --header-height: 88px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.3s;
+
+  /* Layers */
+  --z-rain: 0;
+  --z-content: 1;
+  --z-header: 10;
+}

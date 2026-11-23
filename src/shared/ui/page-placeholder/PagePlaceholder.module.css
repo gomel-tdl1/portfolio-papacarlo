@@ -1,0 +1,15 @@
+.placeholder {
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  min-height: 60svh;
+}
+
+.title {
+  font: var(--text-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.text {
+  color: var(--color-steel);
+}
