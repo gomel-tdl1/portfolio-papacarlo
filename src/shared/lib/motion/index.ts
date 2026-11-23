@@ -9,3 +9,7 @@ export {
   SOLID_ATTR,
   usePageAssemble,
 } from './assemble'
+export { Counter } from './counter/Counter'
+export { DecodeText } from './decode-text/DecodeText'
+export { HairlineDraw } from './hairline-draw/HairlineDraw'
+export { useInView } from './in-view/use-in-view'

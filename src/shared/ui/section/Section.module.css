@@ -1,7 +1,7 @@
 .section {
   position: relative;
   padding-block: var(--space-section) 0;
-  scroll-margin-top: var(--header-height);
+  scroll-margin-top: var(--space-6);
 }
 
 .meta {
@@ -9,7 +9,7 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
-  padding-top: var(--space-4);
+  padding-top: 18px;
 }
 
 .label {
@@ -24,8 +24,8 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: var(--space-5);
-  margin-top: var(--space-6);
+  gap: var(--space-5) var(--space-7);
+  margin-top: 36px;
 }
 
 .title {
@@ -33,11 +33,19 @@
   letter-spacing: var(--tracking-display);
 }
 
+.intro {
+  max-width: 620px;
+  margin-top: 18px;
+  font: 300 18px / 1.6 var(--font-sans);
+  color: var(--color-steel);
+}
+
 .aside {
   max-width: 460px;
+  font: 300 17px / 1.6 var(--font-sans);
   color: var(--color-steel);
 }
 
 .body {
-  margin-top: var(--space-7);
+  margin-top: 44px;
 }

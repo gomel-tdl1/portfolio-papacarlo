@@ -1,0 +1,29 @@
+# Who I am. Used by the hero, header, footer, contact section and page meta.
+name: Ilya Taldykin
+handle: ilya_taldykin
+initials: IT
+role: Senior Full-Stack Engineer
+eyebrow: Senior Full-Stack Engineer · AI · Web3
+lead:
+  muted: I turn ideas into products people actually use —
+  strong: and make sure they keep working when thousands of them show up at once.
+location: Kraków
+availability: Open to work
+workFormat: remote, hybrid or office
+languages: English, Russian, learning Polish
+education: B.Eng., Gomel State Technical University · 2017–2022
+selfTaught: Self-taught · coding since 2017
+contacts:
+  email: ilya.taldykin@hotmail.com
+  telegram: o0xtdl
+  linkedin: https://www.linkedin.com/in/ilya-taldykin-web3
+  github: https://github.com/gomel-tdl1
+facts:
+  - value: 7 years
+    caption: building real products
+  - value: Multichain
+    caption: infrastructure, end to end
+  - value: High-load
+    caption: systems that stay up
+  - value: 3 years leading
+    caption: teams of up to 5 engineers

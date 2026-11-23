@@ -1,0 +1,38 @@
+# Jobs, newest first. `projects` link to case studies by slug (see projects.yaml).
+- years: 2025 — 2026
+  period: Feb 2025 – now
+  current: true
+  role: Senior Full-Stack Engineer / Blockchain Engineer
+  company: Arkada GG
+  about: Web3 quest platform
+  projects: [arkada, trinity]
+  points:
+    - Rebuilt the engine that tracks what users do across many blockchains, and kept it running under heavy load.
+    - Built a trading competition, an online card game and an investment product, from contracts to screens.
+    - Acted as informal tech lead for the backend team and brought in an AI-first way of working.
+- years: 2024 — 2025
+  period: Sep 2024 – Jan 2025
+  role: Full-Stack Blockchain Developer
+  company: People.live
+  about: prediction market for live streams
+  points:
+    - Built most of the app and set up card and crypto payments.
+    - Worked on the betting logic that ran on the blockchain.
+- years: 2021 — 2024
+  period: Aug 2021 – Oct 2024
+  role: Frontend Team Lead / Blockchain Developer
+  company: Redduck
+  about: blockchain agency
+  projects: [redduck, midas]
+  points:
+    - Promoted to team lead within a year; led up to five engineers and worked directly with clients.
+    - Wrote the core money flows for Midas, a tokenized fund backed by BlackRock, and fixed what auditors found.
+    - Shipped DeFi, trading, insurance and mobile banking apps for clients.
+- years: 2019 — 2021
+  period: Dec 2019 – Jul 2021
+  role: Frontend / Blockchain Developer
+  company: xDAO
+  about: DAO asset management
+  projects: [xdao]
+  points:
+    - My first job. Learned blockchain from zero and connected the app to the biggest DeFi services.

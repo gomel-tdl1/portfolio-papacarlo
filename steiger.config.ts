@@ -4,9 +4,10 @@ import { defineConfig } from 'steiger'
 export default defineConfig([
   ...fsd.configs.recommended,
   {
-    // Landing sections are composed by a single page on purpose: each one is a
-    // self-contained block that can be reordered or reused on other pages later.
-    files: ['./src/widgets/**'],
+    // "insignificant-slice" asks to merge slices that have a single consumer. Here that is
+    // deliberate: every landing section is a self-contained widget the home page composes,
+    // and every content entity owns one content file with its schema, even if one widget
+    // reads it today. Keeping them apart is what makes sections easy to add and reorder.
     rules: { 'fsd/insignificant-slice': 'off' },
   },
 ])

@@ -1,4 +1,4 @@
-import { SITE } from '@/shared/config'
+import { PROFILE } from '@/shared/config'
 import { toBinaryBytes } from '@/shared/lib/binary'
 import { Container, Hairline } from '@/shared/ui'
 
@@ -11,10 +11,10 @@ export function SiteFooter() {
         <div className={styles.inner}>
           <Hairline />
           <span>
-            © {SITE.year} {SITE.owner}
+            © {__BUILD_YEAR__} {PROFILE.name}
           </span>
-          <span className={styles.signature} aria-label={`${SITE.initials} in binary`}>
-            {toBinaryBytes(SITE.initials)}
+          <span className={styles.signature} aria-label={`${PROFILE.initials} in binary`}>
+            {toBinaryBytes(PROFILE.initials)}
           </span>
           <span className={styles.credit}>Made by hand · and a little AI</span>
         </div>

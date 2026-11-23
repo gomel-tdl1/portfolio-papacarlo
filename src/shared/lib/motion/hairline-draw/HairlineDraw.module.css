@@ -1,0 +1,20 @@
+/* Strokes draw themselves once in view. Without JS (no data-state) they are simply shown. */
+.draw[data-state] :is(path, rect, circle, line, polyline) {
+  stroke-dasharray: 400;
+  transition: stroke-dashoffset var(--draw-duration, 1.6s) var(--ease-out);
+}
+
+.draw[data-state='armed'] :is(path, rect, circle, line, polyline) {
+  stroke-dashoffset: 400;
+}
+
+.draw[data-state='drawn'] :is(path, rect, circle, line, polyline) {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw[data-state] :is(path, rect, circle, line, polyline) {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+}

@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router'
 
-import { ROUTES, SITE } from '@/shared/config'
+import { PROFILE, ROUTES } from '@/shared/config'
 import { cx } from '@/shared/lib/classnames'
 import { SOLID_ATTR } from '@/shared/lib/motion'
 import { Container } from '@/shared/ui'
@@ -12,8 +12,8 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <Container className={styles.inner}>
-        <Link to={ROUTES.home} className={styles.logo} aria-label={`${SITE.owner} — home`}>
-          {SITE.handle}
+        <Link to={ROUTES.home} className={styles.logo} aria-label={`${PROFILE.name} — home`}>
+          {PROFILE.handle}
         </Link>
 
         <nav aria-label="Main" className={styles.nav}>
@@ -33,7 +33,7 @@ export function SiteHeader() {
 
         <p className={styles.status}>
           <span className={styles.dot} aria-hidden="true" {...{ [SOLID_ATTR]: '' }} />
-          {SITE.availability} · {SITE.location}
+          {PROFILE.availability} · {PROFILE.location}
         </p>
       </Container>
     </header>

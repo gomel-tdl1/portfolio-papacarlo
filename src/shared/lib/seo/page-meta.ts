@@ -1,6 +1,6 @@
 import type { MetaDescriptor } from 'react-router'
 
-import { SITE } from '@/shared/config'
+import { PROFILE } from '@/shared/config'
 
 interface PageMetaInput {
   /** Page name; omitted on the home page, which uses the owner's name and role. */
@@ -10,7 +10,7 @@ interface PageMetaInput {
 
 /** Title, description and Open Graph tags for a route's `meta` export. */
 export function pageMeta({ title, description }: PageMetaInput): MetaDescriptor[] {
-  const fullTitle = title ? `${title} — ${SITE.owner}` : `${SITE.owner} — ${SITE.role}`
+  const fullTitle = title ? `${title} — ${PROFILE.name}` : `${PROFILE.name} — ${PROFILE.role}`
   return [
     { title: fullTitle },
     { name: 'description', content: description },

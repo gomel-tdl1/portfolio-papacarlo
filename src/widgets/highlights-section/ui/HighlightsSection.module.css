@@ -1,0 +1,173 @@
+.strong {
+  color: var(--color-ink);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.list {
+  position: relative;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: baseline;
+  padding: 22px 0;
+  color: var(--color-muted);
+  transition:
+    color 0.4s var(--ease-out),
+    padding 0.4s var(--ease-out);
+}
+
+.row:hover,
+.row:focus-visible,
+.row[aria-current='true'] {
+  padding-left: 14px;
+  color: var(--color-steel);
+}
+
+.rowIndex {
+  font: 400 12px / 1 var(--font-mono);
+}
+
+.row[aria-current='true'] .rowIndex {
+  color: var(--color-accent);
+}
+
+.rowName {
+  font: 600 34px / 1.1 var(--font-sans);
+  letter-spacing: -0.025em;
+  transition: color 0.4s var(--ease-out);
+}
+
+.row[aria-current='true'] .rowName {
+  color: var(--color-ink);
+}
+
+.rowYears {
+  font: 400 13px / 1 var(--font-mono);
+}
+
+.stage {
+  position: relative;
+  min-height: 560px;
+  padding: 40px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+
+.slide {
+  animation: slide-in 0.45s var(--ease-out) both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.stageMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.open {
+  transition: color var(--duration-fast);
+}
+
+.open:hover {
+  color: var(--color-ink);
+}
+
+.bigWord {
+  margin-top: 28px;
+  font: 800 clamp(72px, 10.4vw, 150px) / 0.85 var(--font-condensed);
+  font-stretch: 70%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.what {
+  max-width: 640px;
+  margin-top: 28px;
+  font: 300 24px / 1.4 var(--font-sans);
+}
+
+.facts {
+  margin-top: 28px;
+}
+
+.fact {
+  position: relative;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  padding: 14px 0;
+  font: 400 17px / 1.5 var(--font-sans);
+}
+
+.fact dt {
+  padding-top: 4px;
+}
+
+.myPart {
+  color: var(--color-steel);
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+  animation: progress 6s linear both;
+}
+
+.stage[data-paused] .bar {
+  animation-play-state: paused;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.alsoBuilt {
+  position: relative;
+  margin-top: 40px;
+  padding-top: 18px;
+  font: 400 13px / 1 var(--font-mono);
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+
+  .fact {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}

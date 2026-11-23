@@ -1,0 +1,55 @@
+# Highlights. `slug` is the case-study URL: /work/<slug>.
+intro:
+  muted: Five projects out of many. Most client work is under NDA —
+  strong: happy to walk you through more on a call.
+projects:
+  - slug: arkada
+    name: Arkada
+    years: 2025–26
+    kind: Web3 growth platform
+    bigWord: Seconds
+    what: A platform where crypto brands reward people for trying their products.
+    myPart: Rebuilt the engine that checks what users did, and kept it running under heavy traffic.
+    result: Brands launch on new networks right away; users get rewarded within seconds.
+  - slug: midas
+    name: Midas
+    years: 2023–24
+    kind: Tokenized investment fund
+    bigWord: Still live
+    what: Lets anyone invest in US Treasury bills on-chain, backed by a BlackRock fund.
+    myPart: Wrote the code that takes money in and pays it back out, and fixed what the auditors found.
+    result: The product still runs on that design today.
+  - slug: trinity
+    name: Trinity
+    years: '2025'
+    kind: Online card game
+    bigWord: No friction
+    what: A card game launched inside a large crypto app.
+    myPart: Built the game screens and the on-chain part, and helped with the server.
+    result: Players just played — no fees, no confusing wallet pop-ups.
+  - slug: redduck
+    name: Redduck
+    years: 2021–24
+    kind: Product agency
+    bigWord: Team lead
+    what: An agency building crypto and fintech products for clients.
+    myPart: Went from developer to team lead in a year; led up to five engineers.
+    result: Shipped DeFi, banking and trading apps to fixed deadlines.
+  - slug: xdao
+    name: xDAO
+    years: 2019–21
+    kind: Group investing
+    bigWord: From zero
+    what: Shared wallets where a group decides together, by vote, how to invest.
+    myPart: 'My first job: learned blockchain from scratch and connected the app to leading DeFi services.'
+    result: Groups could invest together safely, one vote at a time.
+alsoBuilt:
+  - DeFi protocols
+  - a mobile banking app
+  - trading competitions
+  - DEX exchanges
+  - Telegram mini apps
+  - prediction markets
+  - insurance protocol
+  - blockchain games
+  - payment flows

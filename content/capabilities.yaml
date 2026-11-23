@@ -1,0 +1,22 @@
+# "What I do" slider. Add a card by adding an item; the slider adapts.
+# icon: one of product | systems | ai | blockchain | team
+- icon: product
+  title: Full products, start to finish
+  text: Website, app, server, database, release. I build the whole thing, so nothing gets lost between people.
+  whatYouGet: Features ship faster, with fewer hand-offs.
+- icon: systems
+  title: Systems that survive the rush
+  text: Backends that keep working when traffic spikes, a provider goes down or something fails halfway.
+  whatYouGet: No 3 a.m. fires on launch day.
+- icon: ai
+  title: AI in the product and the process
+  text: AI assistants connected to real tools and data, and an AI-first way of working that cuts weeks off delivery.
+  whatYouGet: AI that does useful work, not demos.
+- icon: blockchain
+  title: Blockchain & digital assets
+  text: Smart contracts that hold real money, built and audited for a tokenized fund product still running today.
+  whatYouGet: Money-handling code you can trust.
+- icon: team
+  title: Leading and growing a team
+  text: 'Three years leading up to five engineers: planning, reviews, and helping juniors become solid mid-levels.'
+  whatYouGet: A senior who makes others better.

@@ -1,0 +1,52 @@
+# "Built for fun" accordion. status.kind: live | github.
+projects:
+  - short: Trading bot
+    label: side project
+    title: A bot that trades on the weather
+    text: Prediction markets on the weather sometimes lag behind the real forecast. My bot notices the gap and acts first — with strict limits on how much it can risk.
+    status: { kind: live, text: Live · real money }
+    terminal:
+      - 'forecast: 31°C  ✓ settled'
+      - 'market:   still 95¢'
+      - '→ buy · risk limit ok'
+  - short: Receipts
+    label: used daily
+    title: Snap a receipt, done
+    text: I send a photo of a receipt to any AI chat, and my expenses are logged and sorted automatically. No more typing numbers into an app.
+    status: { kind: live, text: Used every day }
+    terminal:
+      - 'photo: receipt.jpg'
+      - '→ groceries · 84.20 zł'
+      - '✓ saved to November'
+  - short: AI helpers
+    label: open source
+    title: Tools that let AI read blockchains
+    text: Small connectors that let AI assistants look up balances and contracts on their own, so I can ask questions instead of digging.
+    status: { kind: github, text: GitHub }
+    terminal:
+      - "“what's this wallet holding?”"
+      - '→ asking the chain…'
+      - '✓ 3 tokens found'
+  - short: Toolkit
+    label: open source
+    title: My personal toolkit
+    text: 'The small utilities I kept rewriting at every job, finally packaged once: safe background jobs, signature checks and a decoder for blockchain data.'
+    status: { kind: github, text: GitHub }
+    terminal:
+      - idempotent-jobs
+      - eip712-kit
+      - abi-lens
+tools:
+  - TypeScript
+  - React
+  - Next.js
+  - Node.js
+  - NestJS
+  - PostgreSQL
+  - Redis
+  - Kafka
+  - Solidity
+  - Claude Code
+  - Docker
+  - AWS
+  - React Native
