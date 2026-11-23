@@ -1,10 +1,12 @@
 import { fileURLToPath, URL } from 'node:url'
 
+import { reactRouter } from '@react-router/dev/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  plugins: [react()],
+  // The React Router plugin builds the app; tests render components directly with plain React.
+  plugins: [process.env.VITEST ? react() : reactRouter()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
@@ -22,7 +24,7 @@ export default defineConfig({
       exclude: [
         'src/**/*.test.{ts,tsx}',
         'src/**/index.ts',
-        'src/app/main.tsx',
+        'src/app/routes.ts',
         'src/shared/lib/test-utils/**',
       ],
     },

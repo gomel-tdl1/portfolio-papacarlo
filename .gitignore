@@ -24,3 +24,7 @@ dist-ssr
 *.sw?
 
 coverage
+
+# React Router
+.react-router
+build

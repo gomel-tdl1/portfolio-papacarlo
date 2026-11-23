@@ -1,4 +1,4 @@
-import { Outlet, ScrollRestoration } from 'react-router'
+import { Outlet } from 'react-router'
 
 import { BinaryRain } from '@/widgets/binary-rain'
 import { SiteFooter } from '@/widgets/site-footer'
@@ -23,7 +23,6 @@ export function RootLayout() {
         </main>
         <SiteFooter />
       </div>
-      <ScrollRestoration />
     </>
   )
 }

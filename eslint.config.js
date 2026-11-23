@@ -8,7 +8,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
-  { ignores: ['dist', 'coverage'] },
+  { ignores: ['build', 'dist', 'coverage', '.react-router'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -31,6 +31,20 @@ export default tseslint.config(
       'simple-import-sort/imports': 'error',
       'simple-import-sort/exports': 'error',
       '@typescript-eslint/consistent-type-imports': 'error',
+      // Route modules export framework conventions (meta, Layout, …) next to the component.
+      'react-refresh/only-export-components': [
+        'error',
+        {
+          allowExportNames: [
+            'meta',
+            'links',
+            'handle',
+            'Layout',
+            'ErrorBoundary',
+            'HydrateFallback',
+          ],
+        },
+      ],
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
     },
   },

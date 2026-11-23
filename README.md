@@ -2,7 +2,7 @@
 
 Personal site: who I am and why you might want to work with me.
 
-**Stack:** React 19 · TypeScript (strict) · Vite · React Router · CSS Modules ·
+**Stack:** React 19 · TypeScript (strict) · Vite · React Router (framework mode, static pre-rendering) · CSS Modules ·
 Vitest + Testing Library · ESLint (typescript-eslint strict, a11y, hooks) · Steiger (FSD linter) · Prettier
 
 ## Scripts
@@ -15,11 +15,18 @@ Vitest + Testing Library · ESLint (typescript-eslint strict, a11y, hooks) · St
 | `npm run test:watch`    | Tests in watch mode                                       |
 | `npm run test:coverage` | Coverage report                                           |
 
+## Rendering
+
+The site is fully static (`ssr: false` + `prerender` in `react-router.config.ts`): every route is
+rendered to HTML at build time, so content is readable without JavaScript, by crawlers and by
+link previews. JavaScript then hydrates the page and switches on motion and interactivity.
+Unknown URLs are served by `__spa-fallback.html`.
+
 ## Architecture — Feature-Sliced Design
 
 ```
 src/
-  app/        entry, router, root layout, global styles and design tokens
+  app/        HTML shell (root.tsx), route config + thin route modules, root layout, global styles, tokens
   pages/      route screens: home (landing), cv, case-study, not-found
   widgets/    self-contained page blocks: every landing section, header, footer, binary rain
   features/   user interactions (added as sections become interactive)

@@ -23,7 +23,8 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    "paths": { "@/*": ["./src/*"] }
+    "paths": { "@/*": ["./src/*"] },
+    "rootDirs": [".", "./.react-router/types"]
   },
-  "include": ["src", "test"]
+  "include": ["src", "test", ".react-router/types/**/*"]
 }
