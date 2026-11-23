@@ -28,6 +28,11 @@ export interface RainConfig {
   warmupTicks: number
   /** Radius around the mouse where printed glyphs turn green, px. */
   pointerRadius: number
+  /**
+   * How fast the mouse trail fades, ms to half brightness. The cursor paints a glow that
+   * lingers behind it like an eraser stroke and shrinks back towards the mouse.
+   */
+  pointerTrailHalfLifeMs: number
   alpha: {
     /** Resting grey glyph. */
     base: number
@@ -46,9 +51,10 @@ export const RAIN_CONFIG: RainConfig = {
   printChance: 0.65,
   restartChance: 0.02,
   sparkChance: 0.01,
-  fadePerTick: 0.12,
+  fadePerTick: 0.06,
   warmupTicks: 90,
-  pointerRadius: 180,
+  pointerRadius: 140,
+  pointerTrailHalfLifeMs: 600,
   alpha: { base: 0.15, spark: 0.5, pointer: 0.55 },
 }
 

@@ -8,6 +8,7 @@ import type { RainConfig } from '../config/rain-config'
 import { RAIN_FALLBACK_TOKENS } from '../config/rain-config'
 import { renderRain } from '../lib/render-rain'
 import type { Point } from './glyph-style'
+import { createPointerTrail, decayPointerTrail, stampPointerTrail } from './pointer-trail'
 import { createRainGrid, stepRainGrid } from './rain-grid'
 
 interface Options {
@@ -43,11 +44,13 @@ export function useBinaryRain(
     let width = 0
     let height = 0
     let grid = createRainGrid(0, 0, config)
+    let trail = createPointerTrail(0, 0, config.cellSize)
     let pointer: Point | null = null
+    let lastPointer: Point | null = null
     let frameId = 0
 
     const paint = (now: number) => {
-      renderRain(ctx, grid, { now, width, height, fontFamily, pointer, palette, config })
+      renderRain(ctx, grid, { now, width, height, fontFamily, trail, palette, config })
     }
 
     const resize = () => {
@@ -58,6 +61,7 @@ export function useBinaryRain(
       canvas.height = Math.round(height * ratio)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
       grid = createRainGrid(width, height, config)
+      trail = createPointerTrail(width, height, config.cellSize)
       // Simulate a few seconds back in time so the first frame already has trails.
       const now = performance.now()
       for (let i = config.warmupTicks; i > 0; i--) {
@@ -71,6 +75,7 @@ export function useBinaryRain(
     }
     const onPointerLeave = () => {
       pointer = null
+      lastPointer = null
     }
 
     resize()
@@ -84,8 +89,14 @@ export function useBinaryRain(
     if (animated) {
       let last = performance.now()
       const frame = (now: number) => {
-        stepRainGrid(grid, now, Math.min(now - last, MAX_FRAME_MS), config)
+        const dt = Math.min(now - last, MAX_FRAME_MS)
         last = now
+        stepRainGrid(grid, now, dt, config)
+        decayPointerTrail(trail, dt, config.pointerTrailHalfLifeMs)
+        if (pointer) {
+          stampPointerTrail(trail, lastPointer, pointer, config.pointerRadius)
+          lastPointer = pointer
+        }
         paint(now)
         frameId = requestAnimationFrame(frame)
       }
