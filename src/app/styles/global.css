@@ -86,3 +86,39 @@ html.assemble-pending [data-assemble-root] {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Print (and the generated CV PDF): dark text on white, no decoration. */
+@media print {
+  :root {
+    color-scheme: light;
+    --color-ground: #ffffff;
+    --color-surface: #ffffff;
+    --color-ink: #000000;
+    --color-steel: #333333;
+    --color-muted: #555555;
+    --color-line: #cccccc;
+    --layout-gutter: 0px;
+  }
+
+  canvas,
+  [data-no-print] {
+    display: none !important;
+  }
+
+  [data-assemble-root] {
+    clip-path: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  @page {
+    margin: 14mm 16mm;
+  }
+}

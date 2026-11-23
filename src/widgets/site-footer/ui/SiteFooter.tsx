@@ -6,7 +6,7 @@ import styles from './SiteFooter.module.css'
 
 export function SiteFooter() {
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-no-print="">
       <Container>
         <div className={styles.inner}>
           <Hairline />

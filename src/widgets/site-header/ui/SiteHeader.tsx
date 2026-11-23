@@ -10,7 +10,7 @@ import styles from './SiteHeader.module.css'
 
 export function SiteHeader() {
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-no-print="">
       <Container className={styles.inner}>
         <Link to={ROUTES.home} className={styles.logo} aria-label={`${PROFILE.name} — home`}>
           {PROFILE.handle}

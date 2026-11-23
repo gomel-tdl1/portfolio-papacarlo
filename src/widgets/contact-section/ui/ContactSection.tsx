@@ -75,7 +75,7 @@ export function ContactSection(position: SectionPosition) {
             <ButtonLink href={links.telegram} variant="ghost" target="_blank" rel="noreferrer">
               Message on Telegram
             </ButtonLink>
-            <ButtonLink href={ROUTES.cv} variant="ghost">
+            <ButtonLink href={ROUTES.cvPdf} variant="ghost" download>
               Download CV
             </ButtonLink>
           </div>

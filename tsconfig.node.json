@@ -16,5 +16,11 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "eslint.config.js", "steiger.config.ts", "react-router.config.ts"]
+  "include": [
+    "vite.config.ts",
+    "eslint.config.js",
+    "steiger.config.ts",
+    "react-router.config.ts",
+    "scripts"
+  ]
 }

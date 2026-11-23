@@ -1,0 +1,110 @@
+# Case study for /work/arkada. Every block is optional; a case renders what it has.
+slug: arkada
+title: Arkada GG
+period: 2025 — 2026
+intro:
+  muted: A Web3 quest platform where partner protocols pay for verified on-chain activity.
+  strong: I rewrote the indexer that proves it happened, and built the RPC proxy that keeps it alive.
+meta:
+  - { label: Role, value: Senior Full-Stack Engineer / Blockchain Engineer }
+  - { label: Scope, value: Indexer end to end · contracts · informal tech lead }
+  - { label: Period, value: Feb 2025 — now }
+  - { label: Team, value: 'Lead, 3 engineers, QA, BA' }
+  - { label: Areas, value: backend · contracts · frontend }
+numbers:
+  note: production
+  items:
+    - { value: '28', caption: 'EVM networks, mainnet + testnet' }
+    - { value: '≤10 s', caption: from block to quest credited }
+    - { value: '~8,000', caption: qualifying on-chain events a day }
+    - { value: 640K, caption: 'users all-time · backend up to 1,000 RPS' }
+tldr:
+  problem: Paid webhook providers didn't cover the new L2s where partner quests launched, and the indexer crashed on oversized blocks. Fast chains then took hours to catch up.
+  built: A rewritten Subsquid indexer core with a rules engine, and an RPC proxy in front of it that splits heavy requests and fails over between providers.
+  result: Coverage went to 28 networks, quests are credited within 10 s, and the oversized-block crash never came back.
+ownership:
+  owned:
+    - 'Indexer core rewrite: domain model, ABI decoder, rules engine, API'
+    - 'The whole RPC proxy: request splitting, circuit breaker, failover pool'
+    - Fallback RPC lists for 28 chains, CI/CD and ops docs
+    - Transactional outbox for webhooks, designed and shipped
+    - 'Contracts: EIP-712 quest proofs, Arena prize pool, Trinity rooms'
+  team:
+    - Quest backend services and Kafka / BullMQ queues
+    - Product, design and most of the platform frontend
+    - Arena trading engine, with the backend developers
+    - Trinity backend, together with a partner team
+architecture:
+  width: 1312
+  height: 340
+  nodes:
+    - { x: 0, y: 0, title: 28 EVM chains, lines: ['polling, not WS', batched JSON-RPC] }
+    - { x: 224, y: 0, title: RPC proxy, lines: [split · breaker, 3 s / 10 s timeouts] }
+    - {
+        x: 448,
+        y: 0,
+        title: Indexer core,
+        lines: [Subsquid · hot blocks, 75-block window],
+        accent: true,
+      }
+    - { x: 672, y: 0, title: PostgreSQL, lines: ['data + cursor, 1 tx', 'upserts, det. IDs'] }
+    - { x: 896, y: 0, title: Outbox, lines: [finalized only, retries · DLQ] }
+    - { x: 1120, y: 0, title: Quest backend, lines: [NestJS · Kafka, BullMQ · ≤10 s] }
+    - {
+        x: 224,
+        y: 210,
+        title: Provider pool,
+        lines: [health check 5 s, one active RPC],
+        dashed: true,
+      }
+    - { x: 448, y: 210, title: Rules engine, lines: [filter · monitor, listener · $gte bigint] }
+    - {
+        x: 672,
+        y: 210,
+        title: skipped_block,
+        lines: [losses never hidden, + error log],
+        dashed: true,
+      }
+    - { x: 1120, y: 210, title: Quest contracts, lines: [EIP-712 proofs, nonce · no replay] }
+  links:
+    [
+      'M192 42h32M416 42h32M640 42h32M864 42h32M1088 42h32',
+      'M320 84v126M544 84v126M768 84v126M1216 84v126',
+    ]
+decisions:
+  - title: Polling over WebSockets
+    text: Subscriptions drop events on disconnect. Polling with a cursor costs a little latency and loses nothing.
+  - title: Reorg-safe by construction
+    text: Cursor and data commit in one transaction; hot blocks keep a change journal. A reorg deeper than 75 blocks halts the processor instead of writing wrong data.
+  - title: Outbox for webhooks
+    text: I found in review that a webhook could fire for a block that later got reorged. Rows now roll back with the block and only finalized ones are sent.
+  - title: Never hide a loss
+    text: If a fat block can't be assembled within its time cap, it goes to skipped_block and the error log. Nothing is dropped silently.
+inside:
+  title: Inside Arkada
+  items:
+    - name: Quests
+      text: 'Backend signs an EIP-712 proof; the contract checks signer, nonce and user. No deadline on purpose: the fact it attests stays true.'
+      status: live
+    - name: Arena
+      text: Paper-trading competition with the prize pool held on-chain and payouts claimed through a Merkle proof.
+      status: shut down
+    - name: Investment strategies
+      text: Options wheel on Derive. I owned architecture, swap contracts and backend; we stopped it when settlement delays made prices impossible to guarantee.
+      status: stopped pre-launch
+    - name: Trinity
+      text: On-chain card game for the Startale app launch, with a gasless relayer. Its own case study.
+      link: trinity
+differently:
+  - title: Outbox from day one
+    text: Instead of adding it after a review found the reorg gap.
+  - title: Alerts on head lag
+    text: The fat-block incident stalled indexing for an hour before anyone noticed.
+  - title: Archive for history
+    text: Historical sync through the Subsquid gateway rather than RPC.
+stack:
+  - { group: Indexing, items: [Subsquid, evm-processor, JSON-RPC] }
+  - { group: Backend, items: [NestJS · Node.js, Kafka · BullMQ, Redis] }
+  - { group: Data, items: [PostgreSQL, transactional outbox, dead-letter queue] }
+  - { group: Contracts, items: [Solidity · Hardhat, EIP-712 · Merkle, CREATE2] }
+  - { group: Infra, items: [Docker · CI/CD, AWS → DigitalOcean, staging · rollback] }

@@ -27,7 +27,9 @@ describe('RootLayout', () => {
   it('wraps every page in header, main, footer and the background rain', async () => {
     render(<Stub initialEntries={['/cv']} />)
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'CV.' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Ilya Taldykin' }),
+    ).toBeInTheDocument()
     expect(screen.getByRole('banner')).toBeInTheDocument()
     expect(screen.getByRole('main')).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()

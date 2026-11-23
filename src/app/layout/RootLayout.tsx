@@ -23,7 +23,7 @@ export function RootLayout() {
     <>
       <BinaryRain />
       <div ref={shellRef} className={styles.shell} {...{ [ASSEMBLE_ROOT_ATTR]: '' }}>
-        <a href={`#${MAIN_ID}`} className={styles.skip}>
+        <a href={`#${MAIN_ID}`} className={styles.skip} data-no-print="">
           Skip to content
         </a>
         <SiteHeader />

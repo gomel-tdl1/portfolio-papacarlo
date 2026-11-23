@@ -20,7 +20,29 @@ Vitest + Testing Library · ESLint (typescript-eslint strict, a11y, hooks) · St
 The site is fully static (`ssr: false` + `prerender` in `react-router.config.ts`): every route is
 rendered to HTML at build time, so content is readable without JavaScript, by crawlers and by
 link previews. JavaScript then hydrates the page and switches on motion and interactivity.
-Unknown URLs are served by `__spa-fallback.html`.
+Every case study (`/work/<slug>`) is pre-rendered from `content/projects.yaml`.
+
+**Hosting:** serve `build/client` as static files and configure `__spa-fallback.html` as the
+fallback for unknown URLs (it renders the 404 page). `/cv.pdf` is produced by
+`npm run build:pdf`, which needs Chromium for Playwright (`npx playwright install chromium`).
+
+## Content
+
+All copy lives in `content/*.yaml` and is validated with Zod when it loads, so a typo fails the
+build and the tests with a message naming the file and field. To add a project, a capability or a
+case study, edit YAML; no component changes are needed.
+
+| File                 | Feeds                                                 |
+| -------------------- | ----------------------------------------------------- |
+| `profile.yaml`       | name, contacts, hero facts, meta tags                 |
+| `capabilities.yaml`  | "What I do" slider                                    |
+| `projects.yaml`      | highlights, case-study pages and their pre-rendering  |
+| `cases/<slug>.yaml`  | full case study (every block optional)                |
+| `principles.yaml`    | "How I make decisions"                                |
+| `experience.yaml`    | experience timeline                                   |
+| `side-projects.yaml` | "Built for fun" and the tools ticker                  |
+| `needs.yaml`         | "What does your team need?" and the prefilled message |
+| `cv.yaml`            | `/cv`, its focus variants and the PDF                 |
 
 ## Architecture — Feature-Sliced Design
 

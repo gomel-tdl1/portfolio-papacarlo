@@ -1,0 +1,93 @@
+# /cv — plain-text, ATS-friendly resume. Technical depth is welcome here.
+# Never add a phone number or salary expectations.
+updated: 23 Nov 2026
+# Each focus re-frames the same facts for a different kind of role.
+focuses:
+  - id: full-stack
+    label: full-stack
+    headline: Senior Full-Stack Engineer · TypeScript, Node.js, Blockchain
+    summary: >-
+      Senior full-stack engineer with about seven years of commercial experience shipping production
+      TypeScript systems end to end, from Solidity contracts to NestJS backends and React frontends.
+      Most recently owned a multi-chain indexing platform for 640k users across 28 networks at up to
+      1,000 RPS. Wrote the deposit and redemption vault contracts behind Midas tokenized T-bills
+      (BlackRock BUIDL). Three years leading engineering teams; works spec-first with AI-assisted
+      development.
+    skills: [Backend & Data, Frontend, Blockchain, Cloud & DevOps, AI Engineering, Practices]
+  - id: backend
+    label: backend
+    headline: Senior Backend Engineer · Node.js, NestJS, PostgreSQL
+    summary: >-
+      Backend engineer with about seven years of commercial experience in TypeScript and Node.js.
+      Most recently owned a multi-chain indexing platform for 640k users across 28 networks: a
+      reorg-safe, exactly-once pipeline on PostgreSQL with a transactional outbox, a fault-tolerant
+      JSON-RPC proxy and a NestJS backend with Kafka and BullMQ at up to 1,000 RPS. Three years
+      leading engineering teams; works spec-first with AI-assisted development.
+    skills: [Backend & Data, Practices, Cloud & DevOps, Blockchain, AI Engineering, Frontend]
+  - id: smart-contracts
+    label: smart contracts
+    headline: Smart Contract Engineer · Solidity, EVM
+    summary: >-
+      Blockchain engineer with about seven years of commercial experience in Web3. Wrote the deposit
+      and redemption vault contracts behind Midas tokenized T-bills (BlackRock BUIDL), including
+      audit fixes. Built EIP-712 quest-completion proofs, an on-chain prize pool with Merkle payouts
+      and an on-chain card game with a gasless relayer, and the indexing platform that tracks
+      activity across 28 EVM networks.
+    skills: [Blockchain, Backend & Data, Practices, Frontend, Cloud & DevOps, AI Engineering]
+experience:
+  - role: Senior Full-Stack Engineer / Blockchain Engineer
+    period: Feb 2025 – Present
+    company: Arkada GG
+    about: Web3 community-engagement platform
+    points:
+      - 'Rewrote the core of the multi-chain indexer (Subsquid, PostgreSQL, TypeScript) and owned it end to end: 28 EVM networks, ~8,000 qualifying events per day, quests credited within 10 seconds of the block.'
+      - Built a fault-tolerant JSON-RPC proxy with recursive request splitting for oversized blocks, per-method circuit breakers and health-checked provider failover; the crash that once stalled processing for an hour never recurred.
+      - 'Made event processing reorg-safe and exactly-once: cursor committed atomically with data, deterministic IDs with upserts, 75-block finality window, transactional outbox for signed webhooks with retries and dead-letter queue.'
+      - 'Designed the quest-verification rules engine: ABI-decoded calls, events and multicalls matched by MongoDB-style conditions with bigint precision; NestJS backend with Kafka and BullMQ at up to 1,000 RPS.'
+      - Delivered contracts and full stack for EIP-712 quest-completion proofs, the Arena trading competition (on-chain prize pool, Merkle payouts) and the Trinity on-chain card game with a gasless relayer and multi-RPC nonce manager.
+      - Architected an options-strategy product on Derive (contracts, backend, cross-chain swaps); recommended holding the launch when settlement delays made execution prices impossible to guarantee for users.
+      - Acted as informal technical lead for backend and contracts; introduced spec-driven development in which AI agents review specifications before tests-first implementation.
+  - role: Full-Stack Blockchain Developer
+    period: Sep 2024 – Jan 2025
+    company: People.live
+    about: prediction market for live streams
+    points:
+      - Joined part-time during the last two months at Redduck, full-time from November 2024; built most of the Next.js frontend.
+      - Owned product infrastructure and card and crypto payment integrations; contributed Solidity prediction-market contracts integrated with the NestJS backend.
+  - role: Frontend Team Lead / Blockchain Developer
+    period: Aug 2021 – Oct 2024
+    company: Redduck
+    about: blockchain development agency
+    points:
+      - Promoted to team lead after one year; led up to five frontend and smart-contract engineers through decomposition, estimates, client requirements, sprint planning, code review and mentoring.
+      - 'Midas (RWA, Nov 2023 – Oct 2024): wrote the deposit and redemption vault contracts for tokenized T-bill products, including instant USDC redemption via BlackRock BUIDL; implemented audit fixes and led the Telegram Mini App frontend.'
+      - 'Designed a typed multi-chain wallet layer for a DEX aggregator on Injective: one entry point dispatching to Solana, Injective and EVM transaction executors.'
+      - Led smart contracts and backend for a DEX with its own liquidity pools; led frontend for Bumper Finance, a crypto price-protection protocol, and a React Native banking app.
+  - role: Frontend / Blockchain Developer
+    period: Dec 2019 – Jul 2021
+    company: xDAO
+    about: DAO-governed on-chain asset management
+    points:
+      - Built the Svelte frontend and contract integrations; analyzed Uniswap, 1inch, SushiSwap and Aave contracts and integrated them through composed calldata executed after DAO votes.
+projects:
+  - name: Polymarket trading bot
+    text: NestJS and PostgreSQL system for weather-market indexing, backtesting and automated trading with real funds; MPC key custody, per-trade and daily risk limits.
+  - name: expense-tracker-MCP
+    text: Receipt photos sent to any AI client are parsed through MCP into Supabase/PostgreSQL; OAuth, row-level security, duplicate protection. Used daily.
+  - name: Open source
+    text: mcp-evm, idempotent-jobs, eip712-kit, abi-lens · github.com/gomel-tdl1
+skills:
+  - group: Backend & Data
+    items: Node.js, NestJS, TypeScript, REST, GraphQL, WebSocket, PostgreSQL, Prisma, Redis, BullMQ, Kafka, Supabase
+  - group: Frontend
+    items: React, Next.js, React Native, Svelte, Redux, Zustand, TanStack Query
+  - group: Blockchain
+    items: Solidity, EVM, Hardhat, Foundry, Viem, ethers.js, Subsquid, The Graph, EIP-712, CREATE2, Merkle proofs, upgradeable proxies; Solana, TON, Injective integrations
+  - group: Cloud & DevOps
+    items: AWS, DigitalOcean, Docker, GitHub Actions, GitLab CI, OAuth, row-level security
+  - group: AI Engineering
+    items: Claude Code, Claude SDK, MCP servers, Cursor, spec-driven development
+  - group: Practices
+    items: System design, idempotency, reorg-safe data pipelines, TDD, code review, mentoring
+education: Bachelor of Engineering — Gomel State Technical University named after P.O. Sukhoi, 2017–2022
+languages: English — professional (B2) · Russian — native · Polish — learning

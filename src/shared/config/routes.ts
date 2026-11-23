@@ -1,6 +1,8 @@
 export const ROUTES = {
   home: '/',
   cv: '/cv',
+  /** Generated at build time from /cv (npm run build:pdf). */
+  cvPdf: '/cv.pdf',
   caseStudy: (slug: string) => `/work/${slug}`,
   caseStudyPattern: '/work/:slug',
 } as const

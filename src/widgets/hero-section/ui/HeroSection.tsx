@@ -20,7 +20,7 @@ export function HeroSection() {
           </p>
           <div className={styles.actions}>
             <ButtonLink href={anchorHref(ANCHORS.contact)}>Book a call</ButtonLink>
-            <ButtonLink href={ROUTES.cv} variant="ghost">
+            <ButtonLink href={ROUTES.cvPdf} variant="ghost" download>
               Download CV
             </ButtonLink>
           </div>
