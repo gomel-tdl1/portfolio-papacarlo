@@ -72,7 +72,8 @@ in the design and extended to the whole page):
 
 ### Binary rain
 
-The site-wide background (`widgets/binary-rain`) ports the design's rain: each column prints a
-0/1 and slides down, while a translucent wash fades the previous frame into trails. Steps are
-scaled by real frame time, so it moves smoothly at any refresh rate. On desktop, glyphs near the
-mouse turn green.
+The site-wide background (`widgets/binary-rain`) follows the design's rain: each column's head
+slides down and prints a 0/1 into most cells it passes, and printed glyphs fade with age. Glyphs
+live in a fixed grid, one per cell, so a new glyph replaces the old one instead of piling up, and
+every frame is drawn from scratch. Only the head moves at sub-pixel precision, which keeps the
+fall smooth. On desktop, glyphs near the mouse turn green.

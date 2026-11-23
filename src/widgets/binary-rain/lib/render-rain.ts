@@ -1,57 +1,59 @@
-import type { Rgb } from '@/shared/lib/color'
-import { toRgba } from '@/shared/lib/color'
-
 import type { RainConfig } from '../config/rain-config'
 import type { Point, RainPalette } from '../model/glyph-style'
 import { glyphStyle, pointerInfluence } from '../model/glyph-style'
-import type { RainColumns, Random } from '../model/rain-columns'
-import { chanceOver, stepRainColumns } from '../model/rain-columns'
+import type { RainGrid } from '../model/rain-grid'
+import { fadeAfter } from '../model/rain-grid'
 
 export interface RenderOptions {
+  now: number
   width: number
   height: number
-  ground: Rgb
   fontFamily: string
   pointer: Point | null
   palette: RainPalette
   config: RainConfig
-  random?: Random
 }
 
 type Context2D = Pick<
   CanvasRenderingContext2D,
-  'fillRect' | 'fillText' | 'font' | 'fillStyle' | 'textAlign' | 'textBaseline'
+  'clearRect' | 'fillText' | 'font' | 'fillStyle' | 'textAlign' | 'textBaseline'
 >
 
+/** Below this a glyph is invisible on black; skipping it saves most of the draw calls. */
+const MIN_INTENSITY = 0.03
+
 /**
- * Advances the rain by `ticks` and paints the result over the previous frame:
- * first a translucent wash in the ground colour (this is what draws the trails),
- * then the glyphs printed during this step.
+ * Paints the current state from scratch: every lit cell once, plus each column's head at its
+ * sub-pixel position. Nothing is stamped over the previous frame, so glyphs never pile up.
  */
-export function renderRainFrame(
-  ctx: Context2D,
-  state: RainColumns,
-  ticks: number,
-  options: RenderOptions,
-): void {
-  const { width, height, ground, fontFamily, pointer, palette, config, random } = options
+export function renderRain(ctx: Context2D, grid: RainGrid, options: RenderOptions): void {
+  const { now, width, height, fontFamily, pointer, palette, config } = options
+  const { cellSize } = config
+  const half = cellSize / 2
+  const draw = (glyph: number, x: number, y: number, intensity: number, spark: boolean) => {
+    const influence = pointerInfluence(x, y, pointer, config.pointerRadius)
+    ctx.fillStyle = glyphStyle({ intensity, influence, spark }, palette, config.alpha)
+    ctx.fillText(glyph === 1 ? '1' : '0', x, y)
+  }
 
-  ctx.fillStyle = toRgba(ground, chanceOver(config.fadePerTick, ticks))
-  ctx.fillRect(0, 0, width, height)
-
+  ctx.clearRect(0, 0, width, height)
   ctx.font = `400 ${config.fontSize}px ${fontFamily}`
   ctx.textAlign = 'center'
-  ctx.textBaseline = 'alphabetic'
+  ctx.textBaseline = 'middle'
 
-  stepRainColumns(
-    state,
-    ticks,
-    config,
-    ({ x, y, glyph, spark }) => {
-      const influence = pointerInfluence(x, y, pointer, config.pointerRadius)
-      ctx.fillStyle = glyphStyle({ influence, spark }, palette, config.alpha)
-      ctx.fillText(glyph, x, y)
-    },
-    random,
-  )
+  for (let row = 0; row < grid.rows; row++) {
+    const y = row * cellSize + half
+    for (let column = 0; column < grid.columns; column++) {
+      const cell = row * grid.columns + column
+      const intensity = fadeAfter(now - (grid.born[cell] ?? Number.NEGATIVE_INFINITY), config)
+      if (intensity < MIN_INTENSITY) continue
+      draw(grid.glyph[cell] ?? 0, column * cellSize + half, y, intensity, grid.spark[cell] === 1)
+    }
+  }
+
+  for (let column = 0; column < grid.columns; column++) {
+    const head = grid.heads[column] ?? 0
+    if (head < 0 || head >= grid.rows) continue
+    draw(grid.headGlyph[column] ?? 0, column * cellSize + half, head * cellSize + half, 1, false)
+  }
 }

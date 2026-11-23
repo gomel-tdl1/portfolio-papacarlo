@@ -6,9 +6,9 @@ import { readCssVar } from '@/shared/lib/css'
 
 import type { RainConfig } from '../config/rain-config'
 import { RAIN_FALLBACK_TOKENS } from '../config/rain-config'
-import { renderRainFrame } from '../lib/render-rain'
+import { renderRain } from '../lib/render-rain'
 import type { Point } from './glyph-style'
-import { createRainColumns } from './rain-columns'
+import { createRainGrid, stepRainGrid } from './rain-grid'
 
 interface Options {
   config: RainConfig
@@ -38,25 +38,16 @@ export function useBinaryRain(
       base: hexToRgb(token('--color-steel')),
       accent: hexToRgb(token('--color-accent')),
     }
-    const ground = hexToRgb(token('--color-ground'))
     const fontFamily = token('--font-mono')
 
     let width = 0
     let height = 0
-    let columns = createRainColumns(0, 0, config)
+    let grid = createRainGrid(0, 0, config)
     let pointer: Point | null = null
     let frameId = 0
 
-    const paint = (ticks: number) => {
-      renderRainFrame(ctx, columns, ticks, {
-        width,
-        height,
-        ground,
-        fontFamily,
-        pointer,
-        palette,
-        config,
-      })
+    const paint = (now: number) => {
+      renderRain(ctx, grid, { now, width, height, fontFamily, pointer, palette, config })
     }
 
     const resize = () => {
@@ -66,9 +57,13 @@ export function useBinaryRain(
       canvas.width = Math.round(width * ratio)
       canvas.height = Math.round(height * ratio)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-      columns = createRainColumns(width, height, config)
-      // Build up trails off-screen so the first visible frame already looks like rain.
-      for (let i = 0; i < config.warmupTicks; i++) paint(1)
+      grid = createRainGrid(width, height, config)
+      // Simulate a few seconds back in time so the first frame already has trails.
+      const now = performance.now()
+      for (let i = config.warmupTicks; i > 0; i--) {
+        stepRainGrid(grid, now - i * config.tickMs, config.tickMs, config)
+      }
+      paint(now)
     }
 
     const onPointerMove = (event: PointerEvent) => {
@@ -89,9 +84,9 @@ export function useBinaryRain(
     if (animated) {
       let last = performance.now()
       const frame = (now: number) => {
-        const elapsed = Math.min(now - last, MAX_FRAME_MS)
+        stepRainGrid(grid, now, Math.min(now - last, MAX_FRAME_MS), config)
         last = now
-        paint(elapsed / config.tickMs)
+        paint(now)
         frameId = requestAnimationFrame(frame)
       }
       frameId = requestAnimationFrame(frame)

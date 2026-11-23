@@ -1,11 +1,11 @@
 /**
- * Background rain, ported from the hero frame on the Doop canvas (L1 · 912C34HZrN):
- * every 60 ms each column may print one 0/1 at its current height and slides down by
- * 0.35 rows, while the previous frame is dimmed by a translucent black wash. The overlap
- * of half-faded glyphs is what gives the design its dense, shimmering streaks.
+ * Background rain, after the hero frame on the Doop canvas (L1 · 912C34HZrN): each column's
+ * head slides down 0.35 rows per 60 ms "tick" and prints a 0/1 into most cells it passes;
+ * printed glyphs fade at the design's trail rate (12 % per tick).
  *
- * The values below are per design "tick"; the renderer scales them by real frame time,
- * so the look matches the design while moving every display frame (smooth on 60–120 Hz).
+ * Glyphs live in a fixed grid, one per cell: a new glyph replaces the old one instead of
+ * being stamped on top of it, so trails stay crisp. Only the head moves at sub-pixel
+ * precision, which keeps the fall smooth. Rates are per tick and scaled by frame time.
  */
 export interface RainConfig {
   /** Length of one design tick, ms. */
@@ -16,13 +16,13 @@ export interface RainConfig {
   fontSize: number
   /** Rows a column slides per tick. */
   rowsPerTick: number
-  /** Chance per tick that a column prints a glyph. */
+  /** Chance that the head leaves a glyph in a cell it passes (gaps make the trails breathe). */
   printChance: number
   /** Chance per tick that a column that has left the screen restarts at the top. */
   restartChance: number
   /** Chance that a printed glyph is a green spark. */
   sparkChance: number
-  /** Opacity of the black wash laid over the previous frame each tick (trail length). */
+  /** Share of a glyph's brightness lost per tick (trail length). */
   fadePerTick: number
   /** Ticks simulated before the first paint, so the page never starts empty. */
   warmupTicks: number
@@ -54,7 +54,6 @@ export const RAIN_CONFIG: RainConfig = {
 
 /** Used only if the design tokens cannot be read (e.g. styles not loaded yet). */
 export const RAIN_FALLBACK_TOKENS = {
-  '--color-ground': '#000000',
   '--color-steel': '#9a9a9a',
   '--color-accent': '#00ff41',
   '--font-mono': 'monospace',

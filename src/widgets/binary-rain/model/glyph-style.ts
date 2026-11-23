@@ -21,16 +21,26 @@ export function pointerInfluence(x: number, y: number, pointer: Point | null, ra
   return t * t * (3 - 2 * t)
 }
 
+interface GlyphInput {
+  /** Remaining brightness after fading, 0..1. */
+  intensity: number
+  /** Proximity to the mouse, 0..1. */
+  influence: number
+  spark: boolean
+}
+
 /**
- * Colour of a freshly printed glyph: dim grey, a rare green spark, or blended towards
- * green (and slightly brighter) near the mouse. The trail wash fades it afterwards.
+ * Colour of a glyph: dim grey, a rare green spark, or blended towards green (and a little
+ * brighter) near the mouse, all scaled by how far it has faded.
  */
 export function glyphStyle(
-  { influence, spark }: { influence: number; spark: boolean },
+  { intensity, influence, spark }: GlyphInput,
   palette: RainPalette,
   alpha: RainConfig['alpha'],
 ): string {
-  if (spark) return toRgba(palette.accent, Math.max(alpha.spark, alpha.pointer * influence))
-  const finalAlpha = alpha.base + (alpha.pointer - alpha.base) * influence
-  return toRgba(mixRgb(palette.base, palette.accent, influence), finalAlpha)
+  if (spark) {
+    return toRgba(palette.accent, Math.max(alpha.spark, alpha.pointer * influence) * intensity)
+  }
+  const lit = alpha.base + (alpha.pointer - alpha.base) * influence
+  return toRgba(mixRgb(palette.base, palette.accent, influence), lit * intensity)
 }

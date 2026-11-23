@@ -5,6 +5,7 @@ import { glyphStyle, pointerInfluence } from './glyph-style'
 
 const palette = { base: { r: 154, g: 154, b: 154 }, accent: { r: 0, g: 255, b: 65 } }
 const { alpha } = RAIN_CONFIG
+const fresh = { intensity: 1, influence: 0, spark: false }
 
 const parse = (rgba: string) => {
   const match = /rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(rgba)
@@ -32,19 +33,25 @@ describe('pointerInfluence', () => {
 
 describe('glyphStyle', () => {
   it('is dim grey at rest, as in the design', () => {
-    const c = parse(glyphStyle({ influence: 0, spark: false }, palette, alpha))
+    const c = parse(glyphStyle(fresh, palette, alpha))
     expect(c).toMatchObject({ r: 154, g: 154, b: 154 })
     expect(c.a).toBeCloseTo(alpha.base)
   })
 
+  it('fades with the glyph', () => {
+    expect(parse(glyphStyle({ ...fresh, intensity: 0.5 }, palette, alpha)).a).toBeCloseTo(
+      alpha.base / 2,
+    )
+  })
+
   it('prints a spark in green', () => {
-    const c = parse(glyphStyle({ influence: 0, spark: true }, palette, alpha))
+    const c = parse(glyphStyle({ ...fresh, spark: true }, palette, alpha))
     expect(c).toMatchObject({ r: 0, g: 255, b: 65 })
     expect(c.a).toBeCloseTo(alpha.spark)
   })
 
   it('turns green and brighter near the mouse, up to the readability cap', () => {
-    const c = parse(glyphStyle({ influence: 1, spark: false }, palette, alpha))
+    const c = parse(glyphStyle({ ...fresh, influence: 1 }, palette, alpha))
     expect(c).toMatchObject({ r: 0, g: 255, b: 65 })
     expect(c.a).toBeCloseTo(alpha.pointer)
   })
