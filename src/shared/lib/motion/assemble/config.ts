@@ -50,7 +50,7 @@ export const ASSEMBLE_CONFIG: AssembleConfig = {
   flickerChance: 0.05,
   flashMs: 80,
   ink: { from: 0.4, max: 0.95, rampMs: 900 },
-  noise: { from: 0.35, fadeMs: 1500 },
+  noise: { from: 0.18, fadeMs: 1500 },
   revealDelayMs: 1500,
   // The design sweeps 900 + 160 px in 1.1 s.
   lineSpeed: 0.96,
