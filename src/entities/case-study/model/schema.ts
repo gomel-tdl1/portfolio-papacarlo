@@ -2,17 +2,12 @@ import { z } from 'zod'
 
 const text = z.string().trim().min(1)
 
-const node = z.object({
-  x: z.number().nonnegative(),
-  y: z.number().nonnegative(),
-  title: text,
-  lines: z.array(text).max(2),
-  accent: z.boolean().default(false),
-  dashed: z.boolean().default(false),
-})
-
-/** A case study. Only the slug, title and intro are required; every block is optional. */
-export const caseStudySchema = z.object({
+/**
+ * A case study. Only the slug, title and intro are required; every block is optional.
+ * Deliberately no architecture/system-design block: client work may be under NDA.
+ */
+// strictObject: an unknown block (e.g. an `architecture:` section) fails the build.
+export const caseStudySchema = z.strictObject({
   slug: text,
   title: text,
   period: text,
@@ -23,15 +18,6 @@ export const caseStudySchema = z.object({
     .optional(),
   tldr: z.object({ problem: text, built: text, result: text }).optional(),
   ownership: z.object({ owned: z.array(text).min(1), team: z.array(text) }).optional(),
-  architecture: z
-    .object({
-      width: z.number().positive(),
-      height: z.number().positive(),
-      nodes: z.array(node).min(1),
-      /** SVG path data for the connecting lines. */
-      links: z.array(text),
-    })
-    .optional(),
   decisions: z.array(z.object({ title: text, text })).optional(),
   inside: z
     .object({
@@ -46,4 +32,3 @@ export const caseStudySchema = z.object({
 })
 
 export type CaseStudy = z.infer<typeof caseStudySchema>
-export type ArchitectureNode = z.infer<typeof node>

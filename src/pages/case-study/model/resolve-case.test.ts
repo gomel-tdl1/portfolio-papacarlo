@@ -8,7 +8,7 @@ import { neighbours, resolveCase } from './resolve-case'
 describe('resolveCase', () => {
   it('uses the written case study when there is one', () => {
     const arkada = PROJECTS.find((p) => p.slug === 'arkada')!
-    expect(resolveCase(arkada, findCaseStudy('arkada')).architecture).toBeDefined()
+    expect(resolveCase(arkada, findCaseStudy('arkada')).decisions).toBeDefined()
   })
 
   it('builds a short case from highlights data otherwise', () => {
@@ -19,7 +19,7 @@ describe('resolveCase', () => {
     expect(study.ownership?.owned).toEqual(midas.did)
     expect(study.numbers?.items[0]?.value).toBe(midas.facts[0]?.value)
     expect(study.stack?.[0]?.items).toEqual(midas.stack)
-    expect(study.architecture).toBeUndefined()
+    expect(study.decisions).toBeUndefined()
   })
 })
 

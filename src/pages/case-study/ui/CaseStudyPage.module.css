@@ -154,15 +154,6 @@
   color: var(--color-steel);
 }
 
-.diagram {
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.diagram svg {
-  max-width: none;
-}
-
 .decisions {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

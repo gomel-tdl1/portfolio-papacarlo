@@ -1,2 +1,2 @@
 export { findCaseStudy } from './api/case-studies'
-export type { ArchitectureNode, CaseStudy } from './model/schema'
+export type { CaseStudy } from './model/schema'

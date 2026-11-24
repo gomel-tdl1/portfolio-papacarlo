@@ -7,7 +7,6 @@ import { toBinaryIndex } from '@/shared/lib/binary'
 import { Container, Hairline, Label, PagePlaceholder } from '@/shared/ui'
 
 import { neighbours, resolveCase } from '../model/resolve-case'
-import { ArchitectureDiagram } from './ArchitectureDiagram'
 import { CaseBlock } from './CaseBlock'
 import styles from './CaseStudyPage.module.css'
 
@@ -120,17 +119,6 @@ export function CaseStudyPage() {
                 </ul>
               </div>
             ) : null}
-          </div>
-        </CaseBlock>
-      ) : null}
-
-      {study.architecture ? (
-        <CaseBlock index={nextBlock()} label="Architecture" note="draws itself on scroll">
-          <div className={styles.diagram}>
-            <ArchitectureDiagram
-              diagram={study.architecture}
-              title={`${study.title} architecture`}
-            />
           </div>
         </CaseBlock>
       ) : null}

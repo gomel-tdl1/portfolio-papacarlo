@@ -1,4 +1,5 @@
 # Case study for /work/arkada. Every block is optional; a case renders what it has.
+# No architecture diagrams or internal system design: client work may be under NDA.
 slug: arkada
 title: Arkada GG
 period: 2025 — 2026
@@ -34,43 +35,6 @@ ownership:
     - Product, design and most of the platform frontend
     - Arena trading engine, with the backend developers
     - Trinity backend, together with a partner team
-architecture:
-  width: 1312
-  height: 340
-  nodes:
-    - { x: 0, y: 0, title: 28 EVM chains, lines: ['polling, not WS', batched JSON-RPC] }
-    - { x: 224, y: 0, title: RPC proxy, lines: [split · breaker, 3 s / 10 s timeouts] }
-    - {
-        x: 448,
-        y: 0,
-        title: Indexer core,
-        lines: [Subsquid · hot blocks, 75-block window],
-        accent: true,
-      }
-    - { x: 672, y: 0, title: PostgreSQL, lines: ['data + cursor, 1 tx', 'upserts, det. IDs'] }
-    - { x: 896, y: 0, title: Outbox, lines: [finalized only, retries · DLQ] }
-    - { x: 1120, y: 0, title: Quest backend, lines: [NestJS · Kafka, BullMQ · ≤10 s] }
-    - {
-        x: 224,
-        y: 210,
-        title: Provider pool,
-        lines: [health check 5 s, one active RPC],
-        dashed: true,
-      }
-    - { x: 448, y: 210, title: Rules engine, lines: [filter · monitor, listener · $gte bigint] }
-    - {
-        x: 672,
-        y: 210,
-        title: skipped_block,
-        lines: [losses never hidden, + error log],
-        dashed: true,
-      }
-    - { x: 1120, y: 210, title: Quest contracts, lines: [EIP-712 proofs, nonce · no replay] }
-  links:
-    [
-      'M192 42h32M416 42h32M640 42h32M864 42h32M1088 42h32',
-      'M320 84v126M544 84v126M768 84v126M1216 84v126',
-    ]
 decisions:
   - title: Polling over WebSockets
     text: Subscriptions drop events on disconnect. Polling with a cursor costs a little latency and loses nothing.
