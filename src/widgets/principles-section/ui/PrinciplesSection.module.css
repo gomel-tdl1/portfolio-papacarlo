@@ -92,3 +92,26 @@
     display: none;
   }
 }
+
+/* Laptops: tighter cards so all six fit one screen. */
+@media (max-height: 860px) {
+  .card {
+    padding-block: 16px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .text {
+    margin-top: 8px;
+    font-size: 15.5px;
+    line-height: 1.5;
+  }
+
+  .example {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

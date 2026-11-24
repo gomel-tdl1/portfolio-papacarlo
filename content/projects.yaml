@@ -1,4 +1,6 @@
 # Highlights. `slug` is the case-study URL: /work/<slug>.
+# Plain language: no architecture details and no niche numbers here (those go in cases/).
+# Facts should add something new: never repeat the bigWord.
 intro:
   muted: Five projects out of many. Most client work is under NDA —
   strong: happy to walk you through more on a call.
@@ -9,40 +11,77 @@ projects:
     kind: Web3 growth platform
     bigWord: Seconds
     what: A platform where crypto brands reward people for trying their products.
-    myPart: Rebuilt the engine that checks what users did, and kept it running under heavy traffic.
+    did:
+      - Rebuilt the engine that checks what users did across many blockchains, so rewards arrive within seconds.
+      - Made it survive provider outages and oversized data without losing a single user action.
+      - Built reward proofs, a trading competition and a card game, from smart contracts to screens.
+      - Acted as informal tech lead for the backend and brought in an AI-first way of working.
     result: Brands launch on new networks right away; users get rewarded within seconds.
+    facts:
+      - { value: Many chains, label: tracked in real time }
+      - { value: 100K+, label: users all-time }
+    stack: [TypeScript, NestJS, PostgreSQL, Kafka, Solidity, Next.js]
   - slug: midas
     name: Midas
     years: 2023–24
     kind: Tokenized investment fund
     bigWord: Still live
     what: Lets anyone invest in US Treasury bills on-chain, backed by a BlackRock fund.
-    myPart: Wrote the code that takes money in and pays it back out, and fixed what the auditors found.
+    did:
+      - Wrote the smart contracts that take investors’ money in and pay it back out.
+      - Built instant cash-out through BlackRock’s fund, so users don’t wait for a manual payout.
+      - Worked through an independent security audit and fixed several of its findings.
+      - Led the frontend of a Telegram mini app with the investment vaults and a game.
     result: The product still runs on that design today.
+    facts:
+      - { value: Audited, label: by independent security firms }
+      - { value: Instant, label: cash-out to stablecoins }
+    stack: [Solidity, Hardhat, OpenZeppelin, React, Telegram Mini Apps]
   - slug: trinity
     name: Trinity
     years: '2025'
     kind: Online card game
     bigWord: No friction
-    what: A card game launched inside a large crypto app.
-    myPart: Built the game screens and the on-chain part, and helped with the server.
+    what: A card game with an on-chain layer, launched inside the Startale app.
+    did:
+      - Built the complete game frontend and the smart contracts for game rooms and deposits.
+      - Designed it so players never pay fees or sign pop-ups — the server makes the moves on-chain for them.
+      - Worked with a partner team on the server that keeps many games running at once.
     result: Players just played — no fees, no confusing wallet pop-ups.
+    facts:
+      - { value: Zero fees, label: for players }
+      - { value: Day one, label: of a large app launch }
+    stack: [Solidity, Next.js, NestJS]
   - slug: redduck
     name: Redduck
     years: 2021–24
     kind: Product agency
     bigWord: Team lead
     what: An agency building crypto and fintech products for clients.
-    myPart: Went from developer to team lead in a year; led up to five engineers.
+    did:
+      - Went from developer to team lead in a year and led up to five engineers.
+      - Ran planning, estimates and code review, and worked directly with clients.
+      - Built a wallet layer that lets one app work with three different blockchains.
+      - Shipped an insurance protocol, an exchange and a mobile banking app.
     result: Shipped DeFi, banking and trading apps to fixed deadlines.
+    facts:
+      - { value: 1 year, label: from developer to lead }
+      - { value: Up to 5, label: engineers led }
+    stack: [TypeScript, React, React Native, Solidity]
   - slug: xdao
     name: xDAO
     years: 2019–21
     kind: Group investing
     bigWord: From zero
     what: Shared wallets where a group decides together, by vote, how to invest.
-    myPart: 'My first job: learned blockchain from scratch and connected the app to leading DeFi services.'
+    did:
+      - 'My first job: learned blockchain from scratch while still at university.'
+      - Built the app’s frontend and connected it to the smart contracts.
+      - Studied leading DeFi services and plugged them in, so a group vote could trade or lend directly.
     result: Groups could invest together safely, one vote at a time.
+    facts:
+      - { value: '4', label: major DeFi services connected }
+    stack: [Svelte, NestJS, Solidity, The Graph]
 alsoBuilt:
   - DeFi protocols
   - a mobile banking app

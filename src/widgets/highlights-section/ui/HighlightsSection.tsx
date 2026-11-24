@@ -89,18 +89,39 @@ export function HighlightsSection(position: SectionPosition) {
               {project.bigWord}
             </p>
             <h3 className={styles.what}>{project.what}</h3>
-            <dl className={styles.facts}>
-              <div className={styles.fact}>
-                <Hairline />
-                <Label as="dt">My part</Label>
-                <dd className={styles.myPart}>{project.myPart}</dd>
+
+            <div className={styles.details}>
+              <div className={styles.did}>
+                <Label as="p">What I did</Label>
+                <ul className={styles.didList}>
+                  {project.did.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
               </div>
-              <div className={styles.fact}>
-                <Hairline />
-                <Label as="dt">Result</Label>
-                <dd>{project.result}</dd>
+
+              <div className={styles.outcome}>
+                <Label as="p">Result</Label>
+                <p className={styles.result}>{project.result}</p>
+                {project.facts.length > 0 ? (
+                  <dl className={styles.stageFacts}>
+                    {project.facts.map((fact) => (
+                      <div key={fact.value}>
+                        <dt className={styles.factValue}>{fact.value}</dt>
+                        <dd className={styles.factLabel}>{fact.label}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
+                {project.stack.length > 0 ? (
+                  <ul className={styles.stack} aria-label="Built with">
+                    {project.stack.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
-            </dl>
+            </div>
           </div>
           {/* Hidden with reduced motion, which also switches autoplay off. */}
           <span key={`bar-${project.slug}`} className={styles.bar} onAnimationEnd={onCycleEnd} />

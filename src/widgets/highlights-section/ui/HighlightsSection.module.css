@@ -56,7 +56,7 @@
 .stage {
   position: relative;
   min-height: 560px;
-  padding: 40px;
+  padding: clamp(24px, 2.8vw, 40px);
   overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-line);
@@ -88,37 +88,84 @@
 }
 
 .bigWord {
-  margin-top: 28px;
-  font: 800 clamp(72px, 10.4vw, 150px) / 0.85 var(--font-condensed);
+  margin-top: 16px;
+  font: 800 clamp(64px, 7.2vw, 124px) / 0.85 var(--font-condensed);
   font-stretch: 70%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
 }
 
 .what {
-  max-width: 640px;
-  margin-top: 28px;
-  font: 300 24px / 1.4 var(--font-sans);
+  max-width: 720px;
+  margin-top: 14px;
+  font: 300 clamp(20px, 1.6vw, 24px) / 1.4 var(--font-sans);
 }
 
-.facts {
-  margin-top: 28px;
-}
-
-.fact {
-  position: relative;
+/* Two columns under the headline: what I did | result, facts and stack. */
+.details {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  padding: 14px 0;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-5) var(--space-7);
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+}
+
+.didList {
+  margin-top: 10px;
+  font: 400 16px / 1.55 var(--font-sans);
+  color: var(--color-steel);
+}
+
+.didList li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+}
+
+.didList li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+}
+
+.result {
+  margin-top: 10px;
   font: 400 17px / 1.5 var(--font-sans);
 }
 
-.fact dt {
-  padding-top: 4px;
+.stageFacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  margin-top: 16px;
 }
 
-.myPart {
+.factValue {
+  font: 700 26px / 1 var(--font-condensed);
+  font-stretch: 78%;
+  text-transform: uppercase;
+}
+
+.factLabel {
+  margin-top: 4px;
+  font: var(--text-small);
   color: var(--color-steel);
+}
+
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.stack li {
+  padding: 4px 8px;
+  font: 400 12px / 1.4 var(--font-mono);
+  color: var(--color-steel);
+  border: 1px solid var(--color-line);
 }
 
 .bar {
@@ -164,9 +211,34 @@
     min-height: 0;
     padding: 28px 24px;
   }
+}
 
-  .fact {
+/* The stage gets narrow before the page does: stack its columns earlier. */
+@media (max-width: 1100px) {
+  .details {
     grid-template-columns: 1fr;
-    gap: var(--space-1);
+  }
+}
+
+/* Short screens (laptops): a smaller headline so the whole stage fits one screen. */
+@media (max-height: 860px) {
+  .stage {
+    padding-block: 20px;
+  }
+
+  .bigWord {
+    font-size: clamp(56px, 5.4vw, 84px);
+  }
+
+  .what {
+    font-size: 19px;
+  }
+
+  .didList {
+    font-size: 15px;
+  }
+
+  .factValue {
+    font-size: 22px;
   }
 }

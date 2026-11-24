@@ -142,3 +142,29 @@
     padding-right: 0;
   }
 }
+
+/* Laptops: tighter rows so all jobs fit one screen. */
+@media (max-height: 960px) {
+  .job {
+    padding-block: 20px;
+  }
+}
+
+@media (max-height: 860px) {
+  .job {
+    padding-block: 14px;
+  }
+
+  .role {
+    font-size: 21px;
+  }
+
+  .points {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .points li {
+    margin-bottom: 3px;
+  }
+}

@@ -16,7 +16,16 @@ export function resolveCase(project: Project, study: CaseStudy | undefined): Cas
       { label: 'Kind', value: project.kind },
       { label: 'Period', value: project.years },
     ],
-    ownership: { owned: [project.myPart], team: [] },
+    ...(project.facts.length > 0
+      ? {
+          numbers: {
+            note: 'in short',
+            items: project.facts.map((f) => ({ value: f.value, caption: f.label })),
+          },
+        }
+      : {}),
+    ownership: { owned: project.did, team: [] },
+    ...(project.stack.length > 0 ? { stack: [{ group: 'Built with', items: project.stack }] } : {}),
   }
 }
 
