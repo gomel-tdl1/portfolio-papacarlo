@@ -1,19 +1,19 @@
 # "How I make decisions". Each principle is backed by a real example.
 - title: I start with “why”
   text: Before writing code I make sure I understand the business problem. Sometimes the best feature is a smaller one.
-  example: I write down how a feature should work and why, and agree on it with the team before anyone builds it.
+  example: 'A trading contest I built flopped: one strong player could win everything, so everyone else stopped trying. Since then I check that the rules make sense for people before writing any code.'
 - title: I find problems early
   text: I look for where things will break while they are still on paper, not after users find out.
-  example: In a review I spotted that users could be rewarded for actions that later disappeared. Fixed it before it ever hit anyone.
+  example: 'Reviewing our rewards system, I found a gap: if the blockchain quietly rewrote its last few minutes, we could pay people for actions that never ended up happening. I closed it before it caused a single wrong payout.'
 - title: I can say “stop”
   text: Shipping on time matters. Shipping something that hurts users matters more.
-  example: I recommended holding a finished investment product when a partner change meant we could no longer guarantee users a fair price.
+  example: 'I built an investment product whose whole promise was “your money stays safe”. When a partner platform changed how trades settle, we could no longer keep that promise, so I recommended not launching it, finished as it was.'
 - title: I own it after launch
   text: Release day is the middle, not the end. I watch, measure and fix what I shipped.
-  example: When a system crashed under unusual load, I rebuilt that part so the same failure never came back.
+  example: One day unusually large data started crashing the system that rewards our users, and rewards stalled for an hour. I found the root cause and built a protective layer in front of it. That crash never happened again.
 - title: I grow people, not dependency
   text: I ask for their idea first and give direction, not the answer. Teams get stronger, not slower.
-  example: Three years leading juniors and mid-levels new to the field, through reviews, planning and mentoring.
+  example: For three years I led up to five engineers, most of them new to blockchain. In reviews I ask questions instead of rewriting their code, then explain the “why” on a call.
 - title: I speak human
   text: I explain trade-offs to managers and clients in plain words, with options, not jargon.
-  example: At the agency I worked directly with clients on scope, estimates and deadlines.
+  example: A client thought we were billing for copy-paste work. I walked them through what the job really involved with simple diagrams and kept progress open to them. They stayed, and we delivered.

@@ -6,8 +6,7 @@
 
 .card {
   position: relative;
-  min-height: 300px;
-  padding: 28px 28px 28px 0;
+  padding: 24px 28px 24px 0;
   border-top: 1px solid var(--color-line);
   outline: none;
 }
