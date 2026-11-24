@@ -1,17 +1,31 @@
 .list {
+  --hover-bleed: min(20px, var(--layout-gutter));
+
   position: relative;
 }
 
 .job {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 190px 44px minmax(0, 430px) minmax(0, 1fr);
   padding: 28px 0;
-  transition: background 0.4s var(--ease-out);
 }
 
-.job:hover {
+/* Hover surface reaches past the row, so the text never touches its edge while the
+   row itself stays aligned with the section heading and hairlines. */
+.job::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--hover-bleed));
+  z-index: -1;
   background: var(--color-surface);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.job:hover::before {
+  opacity: 1;
 }
 
 .years {
