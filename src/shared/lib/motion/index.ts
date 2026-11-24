@@ -1,14 +1,21 @@
-export type { AssembleConfig } from './assemble'
+export type { AssembleConfig, Playback } from './assemble'
 export {
   ASSEMBLE_ATTR,
   ASSEMBLE_BOOT_SCRIPT,
   ASSEMBLE_CONFIG,
   ASSEMBLE_PENDING_CLASS,
   ASSEMBLE_PROPS,
-  isAssembled,
-  markAssembled,
+  ASSEMBLE_TRANSITION_CONFIG,
+  assembleElement,
+  assembleUnits,
+  cancelBootFailsafe,
+  dissolveElement,
+  hideUnits,
+  isMotionBusy,
+  revealUnits,
   SOLID_ATTR,
-  usePageAssemble,
+  visibleUnits,
+  withMotion,
 } from './assemble'
 export { Counter } from './counter/Counter'
 export { DecodeText } from './decode-text/DecodeText'

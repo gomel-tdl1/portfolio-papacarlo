@@ -25,6 +25,19 @@ export function SideProjectsSection(position: SectionPosition) {
           start.
         </p>
       }
+      footer={
+        <div className={styles.tools}>
+          <Hairline />
+          <Label className={styles.toolsLabel}>Tools I use</Label>
+          <Marquee
+            items={TOOLS}
+            durationS={50}
+            gapPx={36}
+            className={styles.toolsMarquee}
+            ariaLabel="Tools I use"
+          />
+        </div>
+      }
     >
       <ul className={styles.accordion}>
         {SIDE_PROJECTS.map((project, i) => {
@@ -91,18 +104,6 @@ export function SideProjectsSection(position: SectionPosition) {
           )
         })}
       </ul>
-
-      <div className={styles.tools}>
-        <Hairline />
-        <Label className={styles.toolsLabel}>Tools I use</Label>
-        <Marquee
-          items={TOOLS}
-          durationS={50}
-          gapPx={36}
-          className={styles.toolsMarquee}
-          ariaLabel="Tools I use"
-        />
-      </div>
     </Section>
   )
 }

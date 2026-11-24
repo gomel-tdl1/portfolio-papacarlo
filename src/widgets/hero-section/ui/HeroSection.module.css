@@ -1,12 +1,11 @@
 .hero {
-  position: relative;
-  scroll-margin-top: 0;
+  display: flex;
+  flex: 1;
 }
 
 .inner {
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - var(--header-height));
 }
 
 .intro {

@@ -1,7 +1,8 @@
 .layout {
-  padding-bottom: var(--space-8);
-  background: var(--color-veil);
   display: grid;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-bottom: var(--space-8);
   grid-template-columns: minmax(0, 820px) 260px;
   justify-content: space-between;
   gap: var(--space-7);

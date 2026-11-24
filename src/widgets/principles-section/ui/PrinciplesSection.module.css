@@ -86,3 +86,10 @@
     padding-right: 0;
   }
 }
+
+/* Touch screens show every example in full, so there is nothing to hover for. */
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}

@@ -14,7 +14,7 @@ export function PrinciplesSection(position: SectionPosition) {
       {...position}
       label="How I work"
       title="How I make decisions."
-      aside={<Label>Hover for the real story</Label>}
+      aside={<Label className={styles.hint}>Hover for the real story</Label>}
     >
       <ul className={styles.grid}>
         {PRINCIPLES.map((principle, i) => (

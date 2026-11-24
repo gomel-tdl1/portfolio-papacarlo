@@ -1,19 +1,14 @@
-.shell {
+.main {
   position: relative;
   z-index: var(--z-content);
-  display: flex;
-  flex-direction: column;
   min-height: 100dvh;
 }
 
-.main {
-  flex: 1;
-}
-
 .skip {
-  position: absolute;
+  position: fixed;
   left: var(--space-4);
   top: -100px;
+  z-index: var(--z-assemble);
   padding: var(--space-2) var(--space-4);
   background: var(--color-ink);
   color: var(--color-ground);

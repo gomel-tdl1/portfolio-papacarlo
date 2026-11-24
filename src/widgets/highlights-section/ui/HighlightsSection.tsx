@@ -35,6 +35,17 @@ export function HighlightsSection(position: SectionPosition) {
           {PROJECTS_INTRO.muted} <span className={styles.strong}>{PROJECTS_INTRO.strong}</span>
         </p>
       }
+      footer={
+        <div className={styles.alsoBuilt}>
+          <Hairline />
+          <Marquee
+            items={['+ also built', ...ALSO_BUILT]}
+            durationS={40}
+            gapPx={24}
+            ariaLabel="Also built"
+          />
+        </div>
+      }
     >
       <div className={styles.layout} {...pauseHandlers}>
         <ol className={styles.list}>
@@ -94,16 +105,6 @@ export function HighlightsSection(position: SectionPosition) {
           {/* Hidden with reduced motion, which also switches autoplay off. */}
           <span key={`bar-${project.slug}`} className={styles.bar} onAnimationEnd={onCycleEnd} />
         </div>
-      </div>
-
-      <div className={styles.alsoBuilt}>
-        <Hairline />
-        <Marquee
-          items={['+ also built', ...ALSO_BUILT]}
-          durationS={40}
-          gapPx={24}
-          ariaLabel="Also built"
-        />
       </div>
     </Section>
   )

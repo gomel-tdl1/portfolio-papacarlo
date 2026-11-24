@@ -1,6 +1,6 @@
 import { anchorHref, ANCHORS, PROFILE, ROUTES } from '@/shared/config'
 import { toBinaryIndex } from '@/shared/lib/binary'
-import { ASSEMBLE_PROPS, Counter } from '@/shared/lib/motion'
+import { Counter } from '@/shared/lib/motion'
 import { ButtonLink, Container, Hairline, Label } from '@/shared/ui'
 
 import styles from './HeroSection.module.css'
@@ -8,12 +8,7 @@ import styles from './HeroSection.module.css'
 /** Design: Doop canvas, page "01 · Desktop — landing", frame L1 · Hero. */
 export function HeroSection() {
   return (
-    <section
-      id={ANCHORS.hero}
-      className={styles.hero}
-      aria-labelledby="hero-title"
-      {...ASSEMBLE_PROPS}
-    >
+    <section id={ANCHORS.hero} className={styles.hero} aria-labelledby="hero-title">
       <Container className={styles.inner}>
         <div className={styles.intro}>
           <Label as="p">{PROFILE.eyebrow}</Label>

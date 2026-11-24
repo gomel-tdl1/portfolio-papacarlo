@@ -2,7 +2,7 @@ import { Link, NavLink } from 'react-router'
 
 import { PROFILE, ROUTES } from '@/shared/config'
 import { cx } from '@/shared/lib/classnames'
-import { ASSEMBLE_PROPS, SOLID_ATTR } from '@/shared/lib/motion'
+import { SOLID_ATTR } from '@/shared/lib/motion'
 import { Container } from '@/shared/ui'
 
 import { NAV_ITEMS } from '../config/navigation'
@@ -10,7 +10,7 @@ import styles from './SiteHeader.module.css'
 
 export function SiteHeader() {
   return (
-    <header className={styles.header} data-no-print="" {...ASSEMBLE_PROPS}>
+    <header className={styles.header} data-no-print="">
       <Container className={styles.inner}>
         <Link to={ROUTES.home} className={styles.logo} aria-label={`${PROFILE.name} — home`}>
           {PROFILE.handle}

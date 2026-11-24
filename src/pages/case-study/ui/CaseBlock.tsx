@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
 import { toCounter } from '@/shared/lib/binary'
-import { ASSEMBLE_PROPS } from '@/shared/lib/motion'
 import { Hairline, Label } from '@/shared/ui'
 
 import styles from './CaseStudyPage.module.css'
@@ -19,7 +18,7 @@ export function CaseBlock({
   children: ReactNode
 }) {
   return (
-    <section className={styles.block} aria-label={label} {...ASSEMBLE_PROPS}>
+    <section className={styles.block} aria-label={label}>
       <div className={styles.blockHead}>
         <Hairline />
         <Label>

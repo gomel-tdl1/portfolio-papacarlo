@@ -76,22 +76,25 @@ reordering a section is a one-line change.
 | 06  | `side-projects-section` | L6 · Built for fun        |
 | 07  | `contact-section`       | L7 · Why me & Contact     |
 
-### Assemble (section reveal)
+### Screens and transitions
 
-The landing is a stack of full-screen sections that snap one after another. Every block marked
-`data-assemble` (header, each section, footer, case-study blocks) builds itself out of falling
-0/1 the first time it scrolls into view, then a green scan line reveals the real DOM and the
-overlay is removed (`shared/lib/motion/assemble`, ported from the hero frame in the design):
+The site moves screen by screen. Every move dissolves the current screen into falling 0/1 and
+assembles the next one out of them, whether it is a flip between landing sections or a route
+change to the CV or a case study.
 
-- `cells.ts`: lays the measured content out as glyph cells: solid where there is text or a
-  `[data-solid]` shape, letter shapes traced on a fine grid for large text, sparse noise elsewhere
-- `line.ts`, `appearance.ts`, `render.ts`: pure timing and drawing, unit-tested
-- `use-page-assemble.ts`: starts each block when 30 % of it (or half the screen) is visible.
-  Visibility is measured from the element box, because browsers apply an element's own
-  `clip-path` to IntersectionObserver entries, so a hidden block would never "intersect".
-- `session.ts`: an inline boot script hides the pre-rendered blocks before first paint, so there is
-  no flash of content. Pages that already played are remembered in `sessionStorage`. Without JS,
-  or with reduced motion, the page is simply shown.
+- **Landing as slides** (`features/page-slides`): each section is a full-screen slide (the site
+  header lives on the first, the footer on the last). Wheel, keys, swipes, section links and the
+  section rail flip slides; the URL hash follows (`/#work`). A slide taller than the screen scrolls
+  inside first and flips at its edge. Without JS the sections simply stack and scroll.
+- **Route changes** (`app/layout/use-page-transitions.ts`): React Router's `useBlocker` holds the
+  navigation until the current screen has dissolved; the new page then assembles. The first load
+  uses the full design timing, later transitions a faster profile.
+- **The effect** (`shared/lib/motion/assemble`): `cells.ts` lays measured content out as glyph
+  cells (solid text, letter shapes traced for large type, sparse noise); `render.ts`, `line.ts`,
+  `appearance.ts` and `dissolve.ts` hold the pure timing and drawing; `motion-lock.ts` makes sure
+  only one transition runs at a time.
+- An inline boot script hides the pre-rendered screen before first paint, so there is no flash
+  of content. With reduced motion, everything switches instantly.
 
 ### Binary rain
 

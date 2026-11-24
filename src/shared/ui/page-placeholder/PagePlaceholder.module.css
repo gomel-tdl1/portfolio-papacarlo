@@ -2,8 +2,7 @@
   display: grid;
   align-content: center;
   gap: var(--space-5);
-  min-height: 80svh;
-  background: var(--color-veil);
+  min-height: 60svh;
 }
 
 .title {

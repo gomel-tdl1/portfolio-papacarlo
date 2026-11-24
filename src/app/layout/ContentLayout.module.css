@@ -1,0 +1,11 @@
+/* Content pages (CV, case studies, 404) are one screen unit on a dimming veil. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--color-veil);
+}
+
+.content {
+  flex: 1;
+}

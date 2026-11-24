@@ -30,8 +30,17 @@ export interface AssembleConfig {
   holdMs: number
   /** How long the scan line takes to sweep the whole element, ms. */
   sweepMs: number
-  /** Share of an element that must be on screen before it starts assembling. */
-  triggerThreshold: number
+  /** Leaving a screen: glyphs replace the content, then fall away column by column. */
+  dissolve: {
+    /** Max random delay before a column starts falling, ms. */
+    columnDelayMs: number
+    /** Downward acceleration of falling glyphs, px/ms². */
+    gravity: number
+    /** How long a falling glyph takes to fade out, ms. */
+    fadeMs: number
+    /** Brightness of the glyphs the moment they replace the content. */
+    alpha: number
+  }
   /** Glyphs fade out over this distance above the scan line, px. */
   fadeAboveLinePx: number
   lineAlpha: number
@@ -53,8 +62,22 @@ export const ASSEMBLE_CONFIG: AssembleConfig = {
   noise: { from: 0.18, fadeMs: 1500 },
   holdMs: 1500,
   sweepMs: 1100,
-  triggerThreshold: 0.3,
+  dissolve: { columnDelayMs: 260, gravity: 0.004, fadeMs: 420, alpha: 0.9 },
   fadeAboveLinePx: 160,
   lineAlpha: 0.7,
   font: { coarse: '500 11px', fine: '500 7px' },
+}
+
+/**
+ * Faster profile for screen-to-screen transitions (page flips, route changes): the full
+ * design timing (~2.6 s) is right for the first load but too slow for every flip.
+ */
+export const ASSEMBLE_TRANSITION_CONFIG: AssembleConfig = {
+  ...ASSEMBLE_CONFIG,
+  columnDelayMs: 260,
+  columnSpeed: [2.6, 4.4],
+  ink: { from: 0.4, max: 0.95, rampMs: 400 },
+  noise: { from: 0.18, fadeMs: 700 },
+  holdMs: 650,
+  sweepMs: 550,
 }

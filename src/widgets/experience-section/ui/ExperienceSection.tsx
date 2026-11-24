@@ -22,6 +22,12 @@ export function ExperienceSection(position: SectionPosition) {
           full CV → /cv · pdf
         </Link>
       }
+      footer={
+        <div className={styles.footnote}>
+          <Label>Education · {PROFILE.education}</Label>
+          <Label>{PROFILE.selfTaught}</Label>
+        </div>
+      }
     >
       <ol className={styles.list}>
         <Hairline edge="bottom" />
@@ -58,10 +64,6 @@ export function ExperienceSection(position: SectionPosition) {
           </li>
         ))}
       </ol>
-      <div className={styles.footnote}>
-        <Label>Education · {PROFILE.education}</Label>
-        <Label>{PROFILE.selfTaught}</Label>
-      </div>
     </Section>
   )
 }

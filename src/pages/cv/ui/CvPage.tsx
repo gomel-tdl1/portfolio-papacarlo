@@ -2,7 +2,6 @@ import { useState } from 'react'
 
 import { RESUME, skillsFor } from '@/entities/resume'
 import { contactLinks, PROFILE, ROUTES } from '@/shared/config'
-import { ASSEMBLE_PROPS } from '@/shared/lib/motion'
 import { Container, Label } from '@/shared/ui'
 
 import { useResumeFocus } from '../model/use-focus'
@@ -26,7 +25,7 @@ export function CvPage() {
   }
 
   return (
-    <Container className={styles.layout} {...ASSEMBLE_PROPS}>
+    <Container className={styles.layout}>
       <article>
         <h1 className={styles.name}>{PROFILE.name}</h1>
         <p className={styles.headline}>{focus.headline}</p>

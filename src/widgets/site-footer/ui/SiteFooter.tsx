@@ -1,13 +1,12 @@
 import { PROFILE } from '@/shared/config'
 import { toBinaryBytes } from '@/shared/lib/binary'
-import { ASSEMBLE_PROPS } from '@/shared/lib/motion'
 import { Container, Hairline } from '@/shared/ui'
 
 import styles from './SiteFooter.module.css'
 
 export function SiteFooter() {
   return (
-    <footer className={styles.footer} data-no-print="" {...ASSEMBLE_PROPS}>
+    <footer className={styles.footer} data-no-print="">
       <Container>
         <div className={styles.inner}>
           <Hairline />

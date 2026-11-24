@@ -45,8 +45,8 @@
   --space-section: clamp(64px, 8vw, 120px);
 
   /* Layout */
-  /* Full-bleed layout: gutters grow with the screen (64 px at 1440, wider on ultrawide). */
-  --layout-gutter: clamp(16px, 4.44vw, 200px);
+  /* Full-bleed layout: slim gutters that scale a little with the screen. */
+  --layout-gutter: clamp(16px, 2.5vw, 56px);
   --header-height: 88px;
 
   /* Motion */

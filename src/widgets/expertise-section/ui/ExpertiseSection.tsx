@@ -31,6 +31,20 @@ export function ExpertiseSection(position: SectionPosition) {
           </Button>
         </div>
       }
+      footer={
+        <div className={styles.progress}>
+          <div className={styles.dots} aria-hidden="true">
+            {CAPABILITIES.map((capability, i) => (
+              <i
+                key={capability.title}
+                className={styles.dot}
+                data-on={i >= first && i < first + visible ? '' : undefined}
+              />
+            ))}
+          </div>
+          <Label className={styles.hint}>Swipe or use arrows · more added over time</Label>
+        </div>
+      }
     >
       {/* A scrollable region must be focusable so keyboard users can scroll it with arrows. */}
       {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
@@ -50,18 +64,6 @@ export function ExpertiseSection(position: SectionPosition) {
           </li>
         ))}
       </ul>
-      <div className={styles.progress}>
-        <div className={styles.dots} aria-hidden="true">
-          {CAPABILITIES.map((capability, i) => (
-            <i
-              key={capability.title}
-              className={styles.dot}
-              data-on={i >= first && i < first + visible ? '' : undefined}
-            />
-          ))}
-        </div>
-        <Label className={styles.hint}>Swipe or use arrows · more added over time</Label>
-      </div>
     </Section>
   )
 }

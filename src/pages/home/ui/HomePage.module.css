@@ -1,0 +1,24 @@
+/* Each slide is one screen: an optional site header, the section, an optional site footer. */
+.slide {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+/* Slide mode (switched on by the page-slides feature once JS runs). */
+.deck[data-slides-on] .slide {
+  position: fixed;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* display (not visibility) so no descendant can opt back into being visible. */
+.deck[data-slides-on] .slide:not([data-active]) {
+  display: none;
+}
+
+:global(html):has(.deck[data-slides-on]) {
+  overflow: hidden;
+}
