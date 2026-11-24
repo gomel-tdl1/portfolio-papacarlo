@@ -18,6 +18,34 @@ const PATHS: Record<CapabilityIconName, ReactNode> = {
       <path d="M14 14h10M14 32h18M14 50h14" />
     </>
   ),
+  data: (
+    <>
+      <circle cx="10" cy="14" r="4" />
+      <circle cx="10" cy="32" r="4" />
+      <circle cx="10" cy="50" r="4" />
+      <path d="M14 14c14 0 14 18 24 18M14 32h24M14 50c14 0 14-18 24-18" />
+      <rect x="38" y="22" width="20" height="20" />
+    </>
+  ),
+  payments: (
+    <>
+      <rect x="6" y="16" width="52" height="34" />
+      <path d="M6 26h52M14 40h14M40 40h10" />
+    </>
+  ),
+  integrations: (
+    <>
+      <rect x="4" y="20" width="22" height="24" />
+      <rect x="38" y="20" width="22" height="24" />
+      <path d="M26 32h12M30 27v10M34 27v10" />
+    </>
+  ),
+  security: (
+    <>
+      <path d="M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z" />
+      <path d="M23 32l6 6 12-12" />
+    </>
+  ),
   ai: (
     <>
       <circle cx="32" cy="12" r="6" />

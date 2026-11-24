@@ -1,6 +1,16 @@
 import { z } from 'zod'
 
-export const CAPABILITY_ICONS = ['product', 'systems', 'ai', 'blockchain', 'team'] as const
+export const CAPABILITY_ICONS = [
+  'product',
+  'systems',
+  'data',
+  'ai',
+  'payments',
+  'integrations',
+  'blockchain',
+  'security',
+  'team',
+] as const
 
 const text = z.string().trim().min(1)
 
