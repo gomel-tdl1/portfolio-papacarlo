@@ -7,7 +7,6 @@ export default [
   index('routes/home.tsx'),
   layout('layout/ContentLayout.tsx', [
     route('cv', 'routes/cv.tsx'),
-    route('work/:slug', 'routes/case-study.tsx'),
     route('*', 'routes/not-found.tsx'),
   ]),
 ] satisfies RouteConfig

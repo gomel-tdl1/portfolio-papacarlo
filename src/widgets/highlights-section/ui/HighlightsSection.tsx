@@ -1,8 +1,7 @@
 import { useRef } from 'react'
-import { Link } from 'react-router'
 
 import { ALSO_BUILT, PROJECTS, PROJECTS_INTRO } from '@/entities/project'
-import { ANCHORS, ROUTES } from '@/shared/config'
+import { ANCHORS } from '@/shared/config'
 import { toBinaryIndex } from '@/shared/lib/binary'
 import { firstItem } from '@/shared/lib/content'
 import { useInView } from '@/shared/lib/motion'
@@ -52,10 +51,13 @@ export function HighlightsSection(position: SectionPosition) {
           <Hairline />
           {PROJECTS.map((item, i) => (
             <li key={item.slug}>
-              <Link
-                to={ROUTES.caseStudy(item.slug)}
+              <button
+                type="button"
                 className={styles.row}
-                aria-current={i === active ? 'true' : undefined}
+                aria-pressed={i === active}
+                onClick={() => {
+                  show(i)
+                }}
                 onMouseEnter={() => {
                   show(i)
                 }}
@@ -67,7 +69,7 @@ export function HighlightsSection(position: SectionPosition) {
                 <span className={styles.rowName}>{item.name}</span>
                 <span className={styles.rowYears}>{item.years}</span>
                 <Hairline edge="bottom" />
-              </Link>
+              </button>
             </li>
           ))}
         </ol>
@@ -81,9 +83,9 @@ export function HighlightsSection(position: SectionPosition) {
           <div key={project.slug} className={styles.slide}>
             <div className={styles.stageMeta}>
               <Label>{project.kind}</Label>
-              <Link to={ROUTES.caseStudy(project.slug)} className={styles.open}>
-                <Label>Case {index} · open →</Label>
-              </Link>
+              <Label>
+                {index} · {project.years}
+              </Label>
             </div>
             <p className={styles.bigWord} aria-hidden="true">
               {project.bigWord}

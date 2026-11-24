@@ -15,6 +15,8 @@
 .row {
   position: relative;
   display: grid;
+  width: 100%;
+  text-align: left;
   grid-template-columns: 60px 1fr auto;
   align-items: baseline;
   padding: 22px 0;
@@ -26,7 +28,7 @@
 
 .row:hover,
 .row:focus-visible,
-.row[aria-current='true'] {
+.row[aria-pressed='true'] {
   padding-left: 14px;
   color: var(--color-steel);
 }
@@ -35,7 +37,7 @@
   font: 400 12px / 1 var(--font-mono);
 }
 
-.row[aria-current='true'] .rowIndex {
+.row[aria-pressed='true'] .rowIndex {
   color: var(--color-accent);
 }
 
@@ -45,7 +47,7 @@
   transition: color 0.4s var(--ease-out);
 }
 
-.row[aria-current='true'] .rowName {
+.row[aria-pressed='true'] .rowName {
   color: var(--color-ink);
 }
 
@@ -77,14 +79,6 @@
   display: flex;
   justify-content: space-between;
   gap: var(--space-4);
-}
-
-.open {
-  transition: color var(--duration-fast);
-}
-
-.open:hover {
-  color: var(--color-ink);
 }
 
 .bigWord {

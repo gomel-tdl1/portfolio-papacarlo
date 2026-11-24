@@ -74,12 +74,8 @@
 .link {
   padding: 5px 10px;
   font: 400 12px / 1.4 var(--font-mono);
+  color: var(--color-steel);
   border: 1px solid var(--color-line);
-  transition: border-color var(--duration-fast);
-}
-
-.link:hover {
-  border-color: var(--color-accent);
 }
 
 .points {

@@ -20,8 +20,6 @@ Vitest + Testing Library · ESLint (typescript-eslint strict, a11y, hooks) · St
 The site is fully static (`ssr: false` + `prerender` in `react-router.config.ts`): every route is
 rendered to HTML at build time, so content is readable without JavaScript, by crawlers and by
 link previews. JavaScript then hydrates the page and switches on motion and interactivity.
-Every case study (`/work/<slug>`) is pre-rendered from `content/projects.yaml`.
-
 **Hosting:** serve `build/client` as static files and configure `__spa-fallback.html` as the
 fallback for unknown URLs (it renders the 404 page). `/cv.pdf` is produced by
 `npm run build:pdf`, which needs Chromium for Playwright (`npx playwright install chromium`).
@@ -29,15 +27,14 @@ fallback for unknown URLs (it renders the 404 page). `/cv.pdf` is produced by
 ## Content
 
 All copy lives in `content/*.yaml` and is validated with Zod when it loads, so a typo fails the
-build and the tests with a message naming the file and field. To add a project, a capability or a
-case study, edit YAML; no component changes are needed.
+build and the tests with a message naming the file and field. To add a project or a capability, edit
+YAML; no component changes are needed.
 
 | File                 | Feeds                                                 |
 | -------------------- | ----------------------------------------------------- |
 | `profile.yaml`       | name, contacts, hero facts, meta tags                 |
 | `capabilities.yaml`  | "What I do" slider                                    |
-| `projects.yaml`      | highlights, case-study pages and their pre-rendering  |
-| `cases/<slug>.yaml`  | full case study (every block optional)                |
+| `projects.yaml`      | highlights (what I did, facts, stack)                 |
 | `principles.yaml`    | "How I make decisions"                                |
 | `experience.yaml`    | experience timeline                                   |
 | `side-projects.yaml` | "Built for fun" and the tools ticker                  |
@@ -49,7 +46,7 @@ case study, edit YAML; no component changes are needed.
 ```
 src/
   app/        HTML shell (root.tsx), route config + thin route modules, root layout, global styles, tokens
-  pages/      route screens: home (landing), cv, case-study, not-found
+  pages/      route screens: home (landing), cv, not-found
   widgets/    self-contained page blocks: every landing section, header, footer, binary rain
   features/   user interactions (added as sections become interactive)
   entities/   domain data: projects, experience, … (added with real content)
@@ -79,8 +76,8 @@ reordering a section is a one-line change.
 ### Screens and transitions
 
 The site moves screen by screen. Every move dissolves the current screen into falling 0/1 and
-assembles the next one out of them, whether it is a flip between landing sections or a route
-change to the CV or a case study.
+assembles the next one out of them, whether it is a flip between landing sections or moving
+between the landing and the CV.
 
 - **Landing as slides** (`features/page-slides`): each section is a full-screen slide (the site
   header lives on the first, the footer on the last). Wheel, keys, swipes, section links and the

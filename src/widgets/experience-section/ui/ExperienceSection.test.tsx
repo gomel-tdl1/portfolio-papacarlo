@@ -13,7 +13,7 @@ describe('experience content', () => {
     expect(JOBS[0]?.current).toBe(true)
   })
 
-  it('links only to case studies that exist', () => {
+  it('mentions only projects that exist', () => {
     for (const slug of JOBS.flatMap((job) => job.projects)) {
       expect(findProject(slug), `unknown project "${slug}"`).toBeDefined()
     }
@@ -21,7 +21,7 @@ describe('experience content', () => {
 })
 
 describe('ExperienceSection', () => {
-  it('renders every job with its case-study links', () => {
+  it('renders every job with its projects', () => {
     render(
       <MemoryRouter>
         <ExperienceSection index={5} total={7} />
@@ -34,6 +34,8 @@ describe('ExperienceSection', () => {
       },
     )
     expect(jobs.map((h) => h.textContent)).toEqual(JOBS.map((job) => job.role))
-    expect(screen.getByRole('link', { name: '→ Midas' })).toHaveAttribute('href', '/work/midas')
+    const projects = screen.getAllByRole('list', { name: 'Projects' })
+    expect(within(projects[0]!).getByText('Arkada')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Midas/ })).toBeNull()
   })
 })

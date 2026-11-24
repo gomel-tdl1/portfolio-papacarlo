@@ -45,12 +45,10 @@ export function ExperienceSection(position: SectionPosition) {
                 {job.company} · {job.about}
               </p>
               {job.projects.length > 0 ? (
-                <ul className={styles.links} aria-label="Case studies">
+                <ul className={styles.links} aria-label="Projects">
                   {job.projects.map((slug) => (
-                    <li key={slug}>
-                      <Link to={ROUTES.caseStudy(slug)} className={styles.link}>
-                        → {findProject(slug)?.name ?? slug}
-                      </Link>
+                    <li key={slug} className={styles.link}>
+                      {findProject(slug)?.name ?? slug}
                     </li>
                   ))}
                 </ul>

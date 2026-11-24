@@ -1,5 +1,5 @@
-# Highlights. `slug` is the case-study URL: /work/<slug>.
-# Plain language: no architecture details and no niche numbers here (those go in cases/).
+# Highlights on the landing. `slug` is a stable id (used by experience.yaml).
+# Plain language: no architecture details and no niche numbers.
 # Facts should add something new: never repeat the bigWord.
 intro:
   muted: Five projects out of many. Most client work is under NDA —
