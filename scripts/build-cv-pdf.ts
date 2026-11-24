@@ -1,6 +1,7 @@
 /**
- * Prints the pre-rendered /cv page to build/client/cv.pdf with headless Chromium,
- * using the print stylesheet (dark text on white). Run after `npm run build`:
+ * Prints the pre-rendered /cv page to PDF with headless Chromium, once per CV focus
+ * (build/client/cv.pdf for the default, cv-<focus>.pdf for the others), using the print
+ * stylesheet (dark text on white). Run after `npm run build`:
  *
  *   npm run build:pdf
  *
@@ -13,8 +14,9 @@ import { extname, join, normalize } from 'node:path'
 
 import { chromium } from 'playwright'
 
+import { cvPdfPath } from '../src/shared/config/routes.ts'
+
 const ROOT = join(process.cwd(), 'build', 'client')
-const OUTPUT = join(ROOT, 'cv.pdf')
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html',
@@ -55,9 +57,23 @@ try {
   // Reduced motion skips the assemble effect; print media applies the PDF styles.
   await page.emulateMedia({ media: 'print', reducedMotion: 'reduce' })
   await page.goto(`${server.url}/cv`, { waitUntil: 'networkidle' })
-  await page.waitForFunction('document.fonts.status === "loaded"')
-  await page.pdf({ path: OUTPUT, format: 'A4', printBackground: true, preferCSSPageSize: true })
-  console.log(`CV PDF written to ${OUTPUT}`)
+  const focuses = await Promise.all(
+    (await page.locator('[data-focus]').all()).map(
+      async (button) => (await button.getAttribute('data-focus')) ?? '',
+    ),
+  )
+
+  for (const [index, focus] of focuses.entries()) {
+    await page.goto(`${server.url}/cv/?focus=${focus}`, { waitUntil: 'networkidle' })
+    // The focus is applied after hydration: wait until its button is the pressed one.
+    await page.waitForSelector(`[data-focus="${focus}"][aria-pressed="true"]`, {
+      state: 'attached',
+    })
+    await page.waitForFunction('document.fonts.status === "loaded"')
+    const output = join(ROOT, cvPdfPath(index === 0 ? null : focus))
+    await page.pdf({ path: output, format: 'A4', printBackground: true, preferCSSPageSize: true })
+    console.log(`CV PDF (${focus}) written to ${output}`)
+  }
 } finally {
   await browser.close()
   server.close()

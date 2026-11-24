@@ -124,6 +124,7 @@ html.assemble-pending [data-assemble] {
     --color-steel: #333333;
     --color-muted: #555555;
     --color-line: #cccccc;
+    --color-veil: transparent;
     --layout-gutter: 0px;
   }
 

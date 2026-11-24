@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
-import { RESUME, skillsFor } from '@/entities/resume'
-import { contactLinks, PROFILE, ROUTES } from '@/shared/config'
+import { pointsFor, RESUME, skillsFor } from '@/entities/resume'
+import { contactLinks, cvPdfPath, PROFILE } from '@/shared/config'
 import { Container, Label } from '@/shared/ui'
 
 import { useResumeFocus } from '../model/use-focus'
@@ -11,7 +11,7 @@ const hostAndPath = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '')
 
 /** Design: Doop canvas, page "02", frame P2 · /cv. Plain text, ATS-friendly, printable. */
 export function CvPage() {
-  const [focus, setFocus] = useResumeFocus()
+  const [focus, setFocus, isDefaultFocus] = useResumeFocus()
   const [copied, setCopied] = useState(false)
   const links = contactLinks(PROFILE.contacts)
 
@@ -52,7 +52,7 @@ export function CvPage() {
               {job.company} · {job.about}
             </p>
             <ul className={styles.points}>
-              {job.points.map((point) => (
+              {pointsFor(job, focus).map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
@@ -93,6 +93,7 @@ export function CvPage() {
             key={item.id}
             type="button"
             className={styles.tab}
+            data-focus={item.id}
             aria-pressed={item.id === focus.id}
             onClick={() => {
               setFocus(item.id)
@@ -105,7 +106,12 @@ export function CvPage() {
         <Label as="p" className={styles.asideLabel}>
           Export
         </Label>
-        <a className={styles.tab} href={ROUTES.cvPdf} download data-primary="">
+        <a
+          className={styles.tab}
+          href={cvPdfPath(isDefaultFocus ? null : focus.id)}
+          download
+          data-primary=""
+        >
           ↓ Download PDF
         </a>
         <button

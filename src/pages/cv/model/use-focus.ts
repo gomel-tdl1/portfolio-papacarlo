@@ -12,7 +12,7 @@ const PARAM = 'focus'
  * The CV focus lives in the URL (?focus=backend), so a tailored CV can be shared as a link.
  * The page is pre-rendered with the default focus, so the URL is applied after hydration.
  */
-export function useResumeFocus(): [ResumeFocus, (id: string) => void] {
+export function useResumeFocus(): [ResumeFocus, (id: string) => void, boolean] {
   const [params, setParams] = useSearchParams()
   const hydrated = useHydrated()
   const requested = hydrated ? params.get(PARAM) : null
@@ -30,5 +30,5 @@ export function useResumeFocus(): [ResumeFocus, (id: string) => void] {
     )
   }
 
-  return [focus, select]
+  return [focus, select, focus.id === DEFAULT_FOCUS.id]
 }

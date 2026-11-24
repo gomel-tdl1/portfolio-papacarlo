@@ -21,6 +21,7 @@
     "eslint.config.js",
     "steiger.config.ts",
     "react-router.config.ts",
-    "scripts"
+    "scripts",
+    "src/shared/config/routes.ts"
   ]
 }

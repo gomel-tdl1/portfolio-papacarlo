@@ -2,6 +2,7 @@
 # Never add a phone number or salary expectations.
 updated: 23 Nov 2026
 # Each focus re-frames the same facts for a different kind of role.
+# Experience points tagged `for: [focus ids]` move to the top of their job under that focus.
 focuses:
   - id: full-stack
     label: full-stack
@@ -14,6 +15,17 @@ focuses:
       (BlackRock BUIDL). Three years leading engineering teams; works spec-first with AI-assisted
       development.
     skills: [Backend & Data, Frontend, Blockchain, Cloud & DevOps, AI Engineering, Practices]
+  - id: frontend
+    label: frontend
+    headline: Senior Frontend Engineer · React, Next.js, TypeScript
+    summary: >-
+      Frontend engineer with about seven years of commercial experience building React and Next.js
+      products from the first screen to production. Three years as frontend team lead at a blockchain
+      agency, leading up to five engineers. Built most of the Next.js app at People.live, the complete
+      frontend of the Trinity card game, a React Native banking app and the Midas Telegram Mini App,
+      plus a typed wallet layer that lets one app work with Solana, Injective and EVM chains. Comfortable
+      across the stack, so features ship without hand-offs.
+    skills: [Frontend, Backend & Data, Blockchain, AI Engineering, Practices, Cloud & DevOps]
   - id: backend
     label: backend
     headline: Senior Backend Engineer · Node.js, NestJS, PostgreSQL
@@ -40,35 +52,48 @@ experience:
     company: Arkada GG
     about: Web3 community-engagement platform
     points:
-      - 'Rewrote the core of the multi-chain indexer (Subsquid, PostgreSQL, TypeScript) and owned it end to end: 28 EVM networks, ~8,000 qualifying events per day, quests credited within 10 seconds of the block.'
-      - Built a fault-tolerant JSON-RPC proxy with recursive request splitting for oversized blocks, per-method circuit breakers and health-checked provider failover; the crash that once stalled processing for an hour never recurred.
-      - 'Made event processing reorg-safe and exactly-once: cursor committed atomically with data, deterministic IDs with upserts, 75-block finality window, transactional outbox for signed webhooks with retries and dead-letter queue.'
-      - 'Designed the quest-verification rules engine: ABI-decoded calls, events and multicalls matched by MongoDB-style conditions with bigint precision; NestJS backend with Kafka and BullMQ at up to 1,000 RPS.'
-      - Delivered contracts and full stack for EIP-712 quest-completion proofs, the Arena trading competition (on-chain prize pool, Merkle payouts) and the Trinity on-chain card game with a gasless relayer and multi-RPC nonce manager.
-      - Architected an options-strategy product on Derive (contracts, backend, cross-chain swaps); recommended holding the launch when settlement delays made execution prices impossible to guarantee for users.
+      - text: 'Rewrote the core of the multi-chain indexer (Subsquid, PostgreSQL, TypeScript) and owned it end to end: 28 EVM networks, ~8,000 qualifying events per day, quests credited within 10 seconds of the block.'
+        for: [backend]
+      - text: Built a fault-tolerant JSON-RPC proxy with recursive request splitting for oversized blocks, per-method circuit breakers and health-checked provider failover; the crash that once stalled processing for an hour never recurred.
+        for: [backend]
+      - text: 'Made event processing reorg-safe and exactly-once: cursor committed atomically with data, deterministic IDs with upserts, 75-block finality window, transactional outbox for signed webhooks with retries and dead-letter queue.'
+        for: [backend]
+      - text: 'Designed the quest-verification rules engine: ABI-decoded calls, events and multicalls matched by MongoDB-style conditions with bigint precision; NestJS backend with Kafka and BullMQ at up to 1,000 RPS.'
+        for: [backend]
+      - text: Delivered contracts and full stack for EIP-712 quest-completion proofs, the Arena trading competition (on-chain prize pool, Merkle payouts) and the Trinity on-chain card game with a gasless relayer and multi-RPC nonce manager.
+        for: [smart-contracts, frontend]
+      - text: Architected an options-strategy product on Derive (contracts, backend, cross-chain swaps); recommended holding the launch when settlement delays made execution prices impossible to guarantee for users.
+        for: [smart-contracts, backend]
       - Acted as informal technical lead for backend and contracts; introduced spec-driven development in which AI agents review specifications before tests-first implementation.
   - role: Full-Stack Blockchain Developer
     period: Sep 2024 – Jan 2025
     company: People.live
     about: prediction market for live streams
     points:
-      - Joined part-time during the last two months at Redduck, full-time from November 2024; built most of the Next.js frontend.
-      - Owned product infrastructure and card and crypto payment integrations; contributed Solidity prediction-market contracts integrated with the NestJS backend.
+      - text: Joined part-time during the last two months at Redduck, full-time from November 2024; built most of the Next.js frontend.
+        for: [frontend]
+      - text: Owned product infrastructure and card and crypto payment integrations; contributed Solidity prediction-market contracts integrated with the NestJS backend.
+        for: [backend, smart-contracts]
   - role: Frontend Team Lead / Blockchain Developer
     period: Aug 2021 – Oct 2024
     company: Redduck
     about: blockchain development agency
     points:
-      - Promoted to team lead after one year; led up to five frontend and smart-contract engineers through decomposition, estimates, client requirements, sprint planning, code review and mentoring.
-      - 'Midas (RWA, Nov 2023 – Oct 2024): wrote the deposit and redemption vault contracts for tokenized T-bill products, including instant USDC redemption via BlackRock BUIDL; implemented audit fixes and led the Telegram Mini App frontend.'
-      - 'Designed a typed multi-chain wallet layer for a DEX aggregator on Injective: one entry point dispatching to Solana, Injective and EVM transaction executors.'
-      - Led smart contracts and backend for a DEX with its own liquidity pools; led frontend for Bumper Finance, a crypto price-protection protocol, and a React Native banking app.
+      - text: Promoted to team lead after one year; led up to five frontend and smart-contract engineers through decomposition, estimates, client requirements, sprint planning, code review and mentoring.
+        for: [frontend]
+      - text: 'Midas (RWA, Nov 2023 – Oct 2024): wrote the deposit and redemption vault contracts for tokenized T-bill products, including instant USDC redemption via BlackRock BUIDL; implemented audit fixes and led the Telegram Mini App frontend.'
+        for: [smart-contracts, frontend]
+      - text: 'Designed a typed multi-chain wallet layer for a DEX aggregator on Injective: one entry point dispatching to Solana, Injective and EVM transaction executors.'
+        for: [frontend]
+      - text: Led smart contracts and backend for a DEX with its own liquidity pools; led frontend for Bumper Finance, a crypto price-protection protocol, and a React Native banking app.
+        for: [smart-contracts, backend, frontend]
   - role: Frontend / Blockchain Developer
     period: Dec 2019 – Jul 2021
     company: xDAO
     about: DAO-governed on-chain asset management
     points:
-      - Built the Svelte frontend and contract integrations; analyzed Uniswap, 1inch, SushiSwap and Aave contracts and integrated them through composed calldata executed after DAO votes.
+      - text: Built the Svelte frontend and contract integrations; analyzed Uniswap, 1inch, SushiSwap and Aave contracts and integrated them through composed calldata executed after DAO votes.
+        for: [frontend, smart-contracts]
 projects:
   - name: Polymarket trading bot
     text: NestJS and PostgreSQL system for weather-market indexing, backtesting and automated trading with real funds; MPC key custody, per-trade and daily risk limits.

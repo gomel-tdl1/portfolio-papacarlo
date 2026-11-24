@@ -10,7 +10,9 @@ Vitest + Testing Library · ESLint (typescript-eslint strict, a11y, hooks) · St
 | Command                 | What it does                                              |
 | ----------------------- | --------------------------------------------------------- |
 | `npm run dev`           | Dev server                                                |
-| `npm run build`         | Type-check and production build                           |
+| `npm run build`         | Type-check and pre-render `/` and `/cv` to `build/client` |
+| `npm run build:pdf`     | After build: print `/cv` to one PDF per CV focus          |
+| `npm run preview`       | Serve the production build locally                        |
 | `npm run check`         | Everything CI runs: types, ESLint, Steiger, format, tests |
 | `npm run test:watch`    | Tests in watch mode                                       |
 | `npm run test:coverage` | Coverage report                                           |
@@ -21,7 +23,7 @@ The site is fully static (`ssr: false` + `prerender` in `react-router.config.ts`
 rendered to HTML at build time, so content is readable without JavaScript, by crawlers and by
 link previews. JavaScript then hydrates the page and switches on motion and interactivity.
 **Hosting:** serve `build/client` as static files and configure `__spa-fallback.html` as the
-fallback for unknown URLs (it renders the 404 page). `/cv.pdf` is produced by
+fallback for unknown URLs (it renders the 404 page). The CV PDFs (`cv.pdf`, `cv-frontend.pdf`, …) are produced by
 `npm run build:pdf`, which needs Chromium for Playwright (`npx playwright install chromium`).
 
 ## Content
