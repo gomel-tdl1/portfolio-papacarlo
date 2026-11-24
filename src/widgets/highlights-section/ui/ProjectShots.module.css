@@ -1,0 +1,75 @@
+.shots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* A minimal browser window: a hairline bar with the address, then the screenshot. */
+.window {
+  border: 1px solid var(--color-line);
+  background: var(--color-ground);
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 6px 10px;
+  font: 400 11px / 1.4 var(--font-mono);
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.address a {
+  color: var(--color-steel);
+  transition: color var(--duration-fast);
+}
+
+.address a:hover {
+  color: var(--color-accent);
+}
+
+.zoom {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  transition: opacity var(--duration-fast);
+}
+
+.zoom:hover .image {
+  opacity: 0.85;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 18px;
+  height: 14px;
+  padding: 0;
+}
+
+.dot::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--color-line);
+  transition: background var(--duration-fast);
+}
+
+.dot[aria-pressed='true']::after {
+  background: var(--color-accent);
+}

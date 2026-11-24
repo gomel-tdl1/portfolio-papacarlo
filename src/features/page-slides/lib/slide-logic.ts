@@ -67,3 +67,6 @@ export function keyIntent(
 export const isTypingTarget = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+
+/** A modal (e.g. a screenshot viewer) owns the keyboard and wheel while it is open. */
+export const isModalOpen = () => document.querySelector('dialog[open]') !== null

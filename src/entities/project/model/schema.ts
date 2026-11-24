@@ -2,6 +2,15 @@ import { z } from 'zod'
 
 const text = z.string().trim().min(1)
 
+export const screenshotSchema = z.object({
+  /** Path under public/, e.g. /projects/arkada/home.webp */
+  src: text.regex(/^\/projects\/[\w-]+\/[\w-]+\.(webp|png|jpg)$/, 'a file under /projects/<slug>/'),
+  /** What the screenshot shows, for screen readers and when it fails to load. */
+  alt: text,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+})
+
 export const projectSchema = z.object({
   slug: text.regex(/^[a-z\d-]+$/, 'lowercase letters, digits and dashes'),
   name: text,
@@ -19,6 +28,9 @@ export const projectSchema = z.object({
     .max(3)
     .default([]),
   stack: z.array(text).default([]),
+  /** The live product, if it is public. */
+  url: z.url().optional(),
+  screenshots: z.array(screenshotSchema).max(4).default([]),
 })
 
 export const projectsSchema = z
@@ -33,3 +45,4 @@ export const projectsSchema = z
   )
 
 export type Project = z.infer<typeof projectSchema>
+export type Screenshot = z.infer<typeof screenshotSchema>

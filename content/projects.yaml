@@ -1,5 +1,6 @@
 # Highlights on the landing. `slug` is a stable id (used by experience.yaml).
 # Plain language: no architecture details and no niche numbers.
+# Screenshots live in public/projects/<slug>/ (WebP, 1600 px wide); width/height avoid layout shift.
 # Facts should add something new: never repeat the bigWord.
 intro:
   muted: Five projects out of many. Most client work is under NDA —
@@ -8,6 +9,20 @@ projects:
   - slug: arkada
     name: Arkada
     years: 2025–26
+    url: https://arkada.gg
+    screenshots:
+      - src: /projects/arkada/home.webp
+        alt: Arkada home page with live campaigns, referral rewards and top winners
+        width: 1600
+        height: 898
+      - src: /projects/arkada/profile.webp
+        alt: A user profile with season rank, points and performance across activities
+        width: 1600
+        height: 899
+      - src: /projects/arkada/drop-hunting.webp
+        alt: A drop-hunting page with a project score, the user's rank and an NFT proof to mint
+        width: 1600
+        height: 929
     kind: Web3 growth platform
     bigWord: Seconds
     what: A platform where crypto brands reward people for trying their products.
@@ -24,6 +39,16 @@ projects:
   - slug: midas
     name: Midas
     years: 2023–24
+    url: https://midas.app
+    screenshots:
+      - src: /projects/midas/home.webp
+        alt: Midas home page with total assets minted, yield paid out and total investors
+        width: 1600
+        height: 898
+      - src: /projects/midas/products.webp
+        alt: The Midas product list with tokenized funds, their size and yield
+        width: 1600
+        height: 872
     kind: Tokenized investment fund
     bigWord: Still live
     what: Lets anyone invest in US Treasury bills on-chain, backed by a BlackRock fund.
@@ -40,6 +65,12 @@ projects:
   - slug: trinity
     name: Trinity
     years: '2025'
+    url: https://www.worldoftrinity.com/en
+    screenshots:
+      - src: /projects/trinity/lobby.webp
+        alt: The World of Trinity game lobby with arena, battle and collection
+        width: 1600
+        height: 898
     kind: Online card game
     bigWord: No friction
     what: A card game with an on-chain layer, launched inside the Startale app.
@@ -71,6 +102,12 @@ projects:
   - slug: xdao
     name: xDAO
     years: 2019–21
+    url: https://www.xdao.app
+    screenshots:
+      - src: /projects/xdao/connect.webp
+        alt: The xDAO app asking to connect a wallet to create or manage a DAO
+        width: 1600
+        height: 890
     kind: Group investing
     bigWord: From zero
     what: Shared wallets where a group decides together, by vote, how to invest.

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 import { ALSO_BUILT, PROJECTS, PROJECTS_INTRO } from '@/entities/project'
 import { ANCHORS } from '@/shared/config'
@@ -6,10 +6,11 @@ import { toBinaryIndex } from '@/shared/lib/binary'
 import { firstItem } from '@/shared/lib/content'
 import { useInView } from '@/shared/lib/motion'
 import type { SectionPosition } from '@/shared/ui'
-import { Hairline, Label, Marquee, Section } from '@/shared/ui'
+import { Hairline, Lightbox, Marquee, Section } from '@/shared/ui'
 
 import { useHighlightCycle } from '../model/use-highlight-cycle'
 import styles from './HighlightsSection.module.css'
+import { ProjectStage } from './ProjectStage'
 
 const FIRST_PROJECT = firstItem(PROJECTS, 'projects.yaml')
 
@@ -19,9 +20,12 @@ export function HighlightsSection(position: SectionPosition) {
   const onScreen = useInView(stageRef, { once: false, threshold: 0.2 })
   const { active, show, paused, onCycleEnd, pauseHandlers } = useHighlightCycle(PROJECTS.length)
   const project = PROJECTS[active] ?? FIRST_PROJECT
+  // Which screenshot is shown, remembered per project; a new project starts at its first.
+  const [shot, setShot] = useState({ slug: project.slug, index: 0 })
+  const shotIndex = shot.slug === project.slug ? shot.index : 0
+  const [viewing, setViewing] = useState<number | null>(null)
 
-  const index = toBinaryIndex(active + 1)
-  const autoplay = onScreen && !paused
+  const autoplay = onScreen && !paused && viewing === null
 
   return (
     <Section
@@ -80,55 +84,38 @@ export function HighlightsSection(position: SectionPosition) {
           data-paused={autoplay ? undefined : ''}
           aria-live="polite"
         >
-          <div key={project.slug} className={styles.slide}>
-            <div className={styles.stageMeta}>
-              <Label>{project.kind}</Label>
-              <Label>
-                {index} · {project.years}
-              </Label>
-            </div>
-            <p className={styles.bigWord} aria-hidden="true">
-              {project.bigWord}
-            </p>
-            <h3 className={styles.what}>{project.what}</h3>
-
-            <div className={styles.details}>
-              <div className={styles.did}>
-                <Label as="p">What I did</Label>
-                <ul className={styles.didList}>
-                  {project.did.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className={styles.outcome}>
-                <Label as="p">Result</Label>
-                <p className={styles.result}>{project.result}</p>
-                {project.facts.length > 0 ? (
-                  <dl className={styles.stageFacts}>
-                    {project.facts.map((fact) => (
-                      <div key={fact.value}>
-                        <dt className={styles.factValue}>{fact.value}</dt>
-                        <dd className={styles.factLabel}>{fact.label}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : null}
-                {project.stack.length > 0 ? (
-                  <ul className={styles.stack} aria-label="Built with">
-                    {project.stack.map((tool) => (
-                      <li key={tool}>{tool}</li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            </div>
+          <div className={styles.slides}>
+            {PROJECTS.map((item, i) => (
+              <ProjectStage
+                key={item.slug}
+                project={item}
+                index={toBinaryIndex(i + 1)}
+                active={i === active}
+                shotIndex={i === active ? shotIndex : 0}
+                onSelectShot={(n) => {
+                  setShot({ slug: item.slug, index: n })
+                }}
+                onOpenShot={setViewing}
+              />
+            ))}
           </div>
           {/* Hidden with reduced motion, which also switches autoplay off. */}
           <span key={`bar-${project.slug}`} className={styles.bar} onAnimationEnd={onCycleEnd} />
         </div>
       </div>
+
+      <Lightbox
+        images={project.screenshots}
+        index={viewing}
+        title={project.name}
+        onIndexChange={(i) => {
+          setViewing(i)
+          setShot({ slug: project.slug, index: i })
+        }}
+        onClose={() => {
+          setViewing(null)
+        }}
+      />
     </Section>
   )
 }

@@ -64,7 +64,20 @@
   border: 1px solid var(--color-line);
 }
 
+/* Every project sits in the same cell; the stage takes the height of the fullest one. */
+.slides {
+  display: grid;
+}
+
 .slide {
+  grid-area: 1 / 1;
+}
+
+.slide:not([data-active]) {
+  visibility: hidden;
+}
+
+.slide[data-active] {
   animation: slide-in 0.45s var(--ease-out) both;
 }
 
@@ -81,9 +94,27 @@
   gap: var(--space-4);
 }
 
-.bigWord {
+/* Big word and one-liner on the left, the screenshot window on the right. */
+.headline {
+  /* The big word scales with the whole headline row, with or without a screenshot. */
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 38%, 440px);
+  align-items: end;
+  gap: var(--space-6);
   margin-top: 16px;
-  font: 800 clamp(64px, 7.2vw, 124px) / 0.85 var(--font-condensed);
+}
+
+.headline:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.headlineText {
+  min-width: 0;
+}
+
+.bigWord {
+  font: 800 clamp(44px, 10.5cqi, 112px) / 0.85 var(--font-condensed);
   font-stretch: 70%;
   letter-spacing: -0.01em;
   text-transform: uppercase;
@@ -106,14 +137,14 @@
 }
 
 .didList {
-  margin-top: 10px;
-  font: 400 16px / 1.55 var(--font-sans);
+  margin-top: 8px;
+  font: 400 15.5px / 1.5 var(--font-sans);
   color: var(--color-steel);
 }
 
 .didList li {
   position: relative;
-  padding: 3px 0 3px 22px;
+  padding: 2px 0 2px 22px;
 }
 
 .didList li::before {
@@ -125,15 +156,15 @@
 }
 
 .result {
-  margin-top: 10px;
+  margin-top: 8px;
   font: 400 17px / 1.5 var(--font-sans);
 }
 
 .stageFacts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4) var(--space-6);
-  margin-top: 16px;
+  gap: var(--space-3) var(--space-6);
+  margin-top: 12px;
 }
 
 .factValue {
@@ -152,7 +183,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .stack li {
@@ -209,19 +240,36 @@
 
 /* The stage gets narrow before the page does: stack its columns earlier. */
 @media (max-width: 1100px) {
-  .details {
+  .details,
+  .headline {
     grid-template-columns: 1fr;
   }
 }
 
-/* Short screens (laptops): a smaller headline so the whole stage fits one screen. */
+/* Laptops: less padding so the whole stage fits one screen. */
+@media (max-height: 960px) {
+  .stage {
+    padding-block: 26px;
+  }
+
+  .headline {
+    margin-top: 10px;
+  }
+}
+
+/* Short screens: a smaller headline and tighter details as well. */
 @media (max-height: 860px) {
   .stage {
-    padding-block: 20px;
+    padding-block: 18px;
+  }
+
+  .details {
+    margin-top: 14px;
+    padding-top: 12px;
   }
 
   .bigWord {
-    font-size: clamp(56px, 5.4vw, 84px);
+    font-size: clamp(40px, 8.5cqi, 80px);
   }
 
   .what {
@@ -229,7 +277,7 @@
   }
 
   .didList {
-    font-size: 15px;
+    font-size: 14.5px;
   }
 
   .factValue {

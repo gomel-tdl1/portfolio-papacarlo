@@ -12,6 +12,7 @@ import {
 
 import {
   canScrollWithin,
+  isModalOpen,
   isTypingTarget,
   keyIntent,
   SLIDE_ATTR,
@@ -106,6 +107,7 @@ export function usePageSlides(deckRef: RefObject<HTMLElement | null>) {
     if (!deck) return
     const current = () => slidesOf(deck)[activeRef.current]
     const step = (direction: 1 | -1) => {
+      if (isModalOpen()) return false
       const slide = current()
       if (slide && canScrollWithin(slide, direction)) return false
       goTo(activeRef.current + direction)
@@ -115,6 +117,7 @@ export function usePageSlides(deckRef: RefObject<HTMLElement | null>) {
     let wheelTotal = 0
     let quietUntil = 0
     const onWheel = (event: WheelEvent) => {
+      if (isModalOpen()) return
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return // horizontal carousels
       const slide = current()
       const direction = event.deltaY > 0 ? 1 : -1
@@ -137,7 +140,7 @@ export function usePageSlides(deckRef: RefObject<HTMLElement | null>) {
 
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
-      if (isTypingTarget(event.target)) return
+      if (isTypingTarget(event.target) || isModalOpen()) return
       const intent = keyIntent(event)
       if (!intent) return
       if (intent === 'first' || intent === 'last') {
