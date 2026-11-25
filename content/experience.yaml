@@ -1,4 +1,4 @@
-# Jobs, newest first. `projects` link to case studies by slug (see projects.yaml).
+# Jobs, newest first. `projects` name highlights by slug (see projects.yaml).
 - years: 2025 — 2026
   period: Feb 2025 – now
   current: true
@@ -23,7 +23,7 @@
   role: Frontend Team Lead / Blockchain Developer
   company: Redduck
   about: blockchain agency
-  projects: [redduck, midas]
+  projects: [midas]
   points:
     - Promoted to team lead within a year; led up to five engineers and worked directly with clients.
     - Wrote the core money flows for Midas, a tokenized fund backed by BlackRock, and fixed what auditors found.

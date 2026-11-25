@@ -3,8 +3,8 @@
 # Screenshots live in public/projects/<slug>/ (WebP, 1600 px wide); width/height avoid layout shift.
 # Facts should add something new: never repeat the bigWord.
 intro:
-  muted: Five projects out of many. Most client work is under NDA —
-  strong: happy to walk you through more on a call.
+  muted: Most of my client work is under NDA, so I can’t show it.
+  strong: These are the best of the ones I can.
 projects:
   - slug: arkada
     name: Arkada
@@ -95,22 +95,6 @@ projects:
       - { value: Zero fees, label: for players }
       - { value: Day one, label: of a large app launch }
     stack: [Solidity, Next.js, NestJS]
-  - slug: redduck
-    name: Redduck
-    years: 2021–24
-    kind: Product agency
-    bigWord: Team lead
-    what: An agency building crypto and fintech products for clients.
-    did:
-      - Went from developer to team lead in a year and led up to five engineers.
-      - Ran planning, estimates and code review, and worked directly with clients.
-      - Built a wallet layer that lets one app work with three different blockchains.
-      - Shipped an insurance protocol, an exchange and a mobile banking app.
-    result: Shipped DeFi, banking and trading apps to fixed deadlines.
-    facts:
-      - { value: 1 year, label: from developer to lead }
-      - { value: Up to 5, label: engineers led }
-    stack: [TypeScript, React, React Native, Solidity]
   - slug: xdao
     name: xDAO
     years: 2019–21
