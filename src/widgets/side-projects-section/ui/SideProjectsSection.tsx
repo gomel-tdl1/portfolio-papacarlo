@@ -18,12 +18,9 @@ export function SideProjectsSection(position: SectionPosition) {
       id={ANCHORS.sideProjects}
       {...position}
       label="Built for fun"
-      title="What I build on weekends."
+      title="What I build for myself."
       aside={
-        <p>
-          Nobody asked me to build these. I use them every day — that’s usually how the best tools
-          start.
-        </p>
+        <p>Small tools for my own problems. I use them daily and try new ideas on them first.</p>
       }
       footer={<Ticker label="Tools I use" items={TOOLS} durationS={50} />}
     >

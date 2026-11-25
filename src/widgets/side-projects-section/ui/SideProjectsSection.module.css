@@ -199,3 +199,36 @@ a.status:hover {
     display: none;
   }
 }
+
+/* Phones: a tighter open card and no terminal, so the list fits one screen. */
+@media (max-width: 600px) {
+  .toggle {
+    padding: 14px 18px;
+  }
+
+  .short {
+    font-size: 20px;
+  }
+
+  .body {
+    padding: 18px;
+  }
+
+  .title {
+    margin-top: 10px;
+    font-size: 26px;
+  }
+
+  .text {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .status {
+    margin-top: 14px;
+  }
+
+  .panel[data-active] .terminal {
+    display: none;
+  }
+}

@@ -15,7 +15,23 @@
     - Shipped reward proofs, the Arena trading competition and the Trinity card game, from smart contracts to screens.
     - Designed an options-trading product end to end, then recommended holding its launch when we couldn’t guarantee users a fair price.
     - Acted as informal tech lead for backend and contracts, and brought in spec-first, AI-assisted development.
-  stack: [TypeScript, NestJS, PostgreSQL, Kafka, Solidity, Next.js]
+  stack:
+    [
+      TypeScript,
+      NestJS,
+      PostgreSQL,
+      Kafka,
+      Solidity,
+      Next.js,
+      Viem,
+      Ethers,
+      Jest,
+      React,
+      BullMQ,
+      Node.js,
+      Docker,
+      Github Actions,
+    ]
 - years: 2024 — 2025
   period: Sep 2024 – Jan 2025
   role: Full-Stack Blockchain Developer
@@ -26,7 +42,7 @@
     - Built most of the web app.
     - Owned the product’s infrastructure and set up card and crypto payments.
     - Wrote parts of the prediction-market smart contracts and connected them to the backend.
-  stack: [Next.js, NestJS, Solidity]
+  stack: [Next.js, NestJS, Solidity, Docker, Github Actions, Viem, Jest, Cypress]
 - years: 2021 — 2024
   period: Aug 2021 – Oct 2024
   role: Frontend Team Lead / Blockchain Developer
@@ -39,7 +55,26 @@
     - 'Midas: wrote the contracts investors use to buy and redeem tokenized US Treasury bills, including instant redemption through BlackRock’s fund; fixed audit findings and led the Telegram app.'
     - Designed one wallet layer that lets a trading app work across Solana, Injective and Ethereum-style chains.
     - Led contracts and backend for an exchange with its own liquidity pools, and the frontend for a price-protection protocol and a mobile banking app.
-  stack: [React, React Native, TypeScript, Solidity, NestJS]
+  stack:
+    [
+      React,
+      React Native,
+      Next,
+      Vue,
+      Viem,
+      Ethers,
+      The Graph,
+      Apollo,
+      Go,
+      TypeScript,
+      Solidity,
+      Pact,
+      Node.js,
+      Express,
+      NestJS,
+      Cypress,
+      Jest,
+    ]
 - years: 2019 — 2021
   period: Dec 2019 – Jul 2021
   role: Frontend / Blockchain Developer
@@ -50,4 +85,4 @@
     - 'My first job: learned blockchain from zero while still at university.'
     - Built the Svelte frontend and connected it to the smart contracts.
     - Studied Uniswap, 1inch, SushiSwap and Aave and plugged them in, so a passed vote could trade or lend directly.
-  stack: [Svelte, Solidity, The Graph]
+  stack: [Svelte, Solidity, The Graph, Jest]

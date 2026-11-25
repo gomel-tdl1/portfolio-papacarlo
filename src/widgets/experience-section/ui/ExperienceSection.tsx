@@ -124,16 +124,16 @@ export function ExperienceSection(position: SectionPosition) {
                 ) : null}
                 {projects.length > 0 || job.stack.length > 0 ? (
                   <div className={styles.tags}>
-                    {projects.length > 0 ? (
-                      <div className={styles.tagGroup}>
-                        <Label>Projects</Label>
-                        <Tags items={projects} label="Projects" />
-                      </div>
-                    ) : null}
                     {job.stack.length > 0 ? (
                       <div className={cx(styles.tagGroup, styles.stackGroup)}>
                         <Label>Stack</Label>
                         <Tags items={job.stack} label="Stack" />
+                      </div>
+                    ) : null}
+                    {projects.length > 0 ? (
+                      <div className={styles.tagGroup}>
+                        <Label>Projects</Label>
+                        <Tags items={projects} label="Projects" />
                       </div>
                     ) : null}
                   </div>
