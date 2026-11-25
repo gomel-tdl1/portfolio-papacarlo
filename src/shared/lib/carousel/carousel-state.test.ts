@@ -25,6 +25,13 @@ describe('carouselState', () => {
     expect(end).toMatchObject({ first: 2, atEnd: true, atStart: false })
   })
 
+  it('lights the last card at the end when the viewport holds a fraction of a card more', () => {
+    // 3.6 cards fit: at the end, rounding the scroll offset would point one card too early.
+    const wide = { ...base, count: 9, scrollWidth: 9 * 416 - 16, clientWidth: 1498 }
+    const end = carouselState({ ...wide, scrollLeft: wide.scrollWidth - wide.clientWidth })
+    expect(end.first + end.visible).toBe(9)
+  })
+
   it('shows one card on narrow screens', () => {
     expect(carouselState({ ...base, clientWidth: 343, scrollLeft: 0 }).visible).toBe(1)
   })

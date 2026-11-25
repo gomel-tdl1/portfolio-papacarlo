@@ -12,6 +12,7 @@ export {
   dissolveElement,
   hideUnits,
   isMotionBusy,
+  queueMotion,
   revealUnits,
   SOLID_ATTR,
   visibleUnits,

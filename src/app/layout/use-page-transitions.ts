@@ -11,6 +11,7 @@ import {
   cancelBootFailsafe,
   dissolveElement,
   hideUnits,
+  queueMotion,
   revealUnits,
   visibleUnits,
   withMotion,
@@ -57,16 +58,18 @@ export function usePageTransitions(rootRef: RefObject<HTMLElement | null>): void
       return
     }
 
-    const config = firstLoad.current ? ASSEMBLE_CONFIG : ASSEMBLE_TRANSITION_CONFIG
-    firstLoad.current = false
     hideUnits(all)
 
     let cancelled = false
     const stops: (() => void)[] = []
-    void withMotion(async () => {
+    // Queued, not dropped: if this effect re-runs while the previous run is still winding
+    // down, the new screen must still assemble, or it would stay hidden.
+    void queueMotion(async () => {
       // Measure only once web fonts are in, or every text position would be off.
       await fontsReady()
       if (cancelled) return
+      const config = firstLoad.current ? ASSEMBLE_CONFIG : ASSEMBLE_TRANSITION_CONFIG
+      firstLoad.current = false
       const visible = visibleUnits(root)
       // Units that are not on screen (other slides) are shown as is.
       revealUnits(all.filter((unit) => !visible.includes(unit)))

@@ -135,13 +135,14 @@ projects:
     facts:
       - { value: '4', label: major DeFi services connected }
     stack: [Svelte, NestJS, Solidity, The Graph]
+# The closing ticker of Highlights: sentence case, no articles, strongest signals first.
 alsoBuilt:
+  - Mobile banking app
+  - Payment flows
   - DeFi protocols
-  - a mobile banking app
-  - trading competitions
-  - DEX exchanges
+  - Decentralised exchanges
+  - Prediction markets
+  - Insurance protocol
+  - Trading competitions
   - Telegram mini apps
-  - prediction markets
-  - insurance protocol
-  - blockchain games
-  - payment flows
+  - Blockchain games

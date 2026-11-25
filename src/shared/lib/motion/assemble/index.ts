@@ -1,6 +1,6 @@
 export type { AssembleConfig } from './config'
 export { ASSEMBLE_CONFIG, ASSEMBLE_TRANSITION_CONFIG } from './config'
-export { isMotionBusy, withMotion } from './motion-lock'
+export { isMotionBusy, queueMotion, withMotion } from './motion-lock'
 export type { Playback } from './overlay'
 export { assembleElement } from './run-assemble'
 export { dissolveElement } from './run-dissolve'

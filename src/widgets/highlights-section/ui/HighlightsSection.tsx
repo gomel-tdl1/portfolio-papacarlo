@@ -6,7 +6,7 @@ import { toBinaryIndex } from '@/shared/lib/binary'
 import { firstItem } from '@/shared/lib/content'
 import { useInView } from '@/shared/lib/motion'
 import type { SectionPosition } from '@/shared/ui'
-import { Hairline, Lightbox, Marquee, Section } from '@/shared/ui'
+import { Hairline, Lightbox, Section, Ticker } from '@/shared/ui'
 
 import { useHighlightCycle } from '../model/use-highlight-cycle'
 import styles from './HighlightsSection.module.css'
@@ -38,17 +38,7 @@ export function HighlightsSection(position: SectionPosition) {
           {PROJECTS_INTRO.muted} <span className={styles.strong}>{PROJECTS_INTRO.strong}</span>
         </p>
       }
-      footer={
-        <div className={styles.alsoBuilt}>
-          <Hairline />
-          <Marquee
-            items={['+ also built', ...ALSO_BUILT]}
-            durationS={40}
-            gapPx={24}
-            ariaLabel="Also built"
-          />
-        </div>
-      }
+      footer={<Ticker label="Also built" items={ALSO_BUILT} durationS={40} />}
     >
       <div className={styles.layout} {...pauseHandlers}>
         <ol className={styles.list}>
