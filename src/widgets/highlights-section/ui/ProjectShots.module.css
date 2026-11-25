@@ -43,7 +43,7 @@
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  object-position: top;
+  object-position: left top;
   transition: opacity var(--duration-fast);
 }
 

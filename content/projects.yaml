@@ -49,6 +49,10 @@ projects:
         alt: The Midas product list with tokenized funds, their size and yield
         width: 1600
         height: 872
+      - src: /projects/midas/transparency.webp
+        alt: The Midas transparency page with the fund mix behind the total value locked
+        width: 1600
+        height: 900
     kind: Tokenized investment fund
     bigWord: Still live
     what: Lets anyone invest in US Treasury bills on-chain, backed by a BlackRock fund.
@@ -71,6 +75,14 @@ projects:
         alt: The World of Trinity game lobby with arena, battle and collection
         width: 1600
         height: 898
+      - src: /projects/trinity/deck.webp
+        alt: Building a deck of hero cards with attack, health and buff slots
+        width: 1600
+        height: 910
+      - src: /projects/trinity/campaign.webp
+        alt: The single-player campaign map, Path of the Trinity, with NFT rewards along the way
+        width: 1600
+        height: 883
     kind: Online card game
     bigWord: No friction
     what: A card game with an on-chain layer, launched inside the Startale app.
@@ -104,6 +116,10 @@ projects:
     years: 2019–21
     url: https://www.xdao.app
     screenshots:
+      - src: /projects/xdao/home.webp
+        alt: 'The xDAO home page: humans own, agents operate, across 45+ EVM chains and Telegram'
+        width: 1600
+        height: 803
       - src: /projects/xdao/connect.webp
         alt: The xDAO app asking to connect a wallet to create or manage a DAO
         width: 1600
