@@ -1,5 +1,5 @@
 import type { Project } from '@/entities/project'
-import { Label } from '@/shared/ui'
+import { Label, Tags } from '@/shared/ui'
 
 import styles from './HighlightsSection.module.css'
 import { ProjectShots } from './ProjectShots'
@@ -83,13 +83,7 @@ export function ProjectStage({
               ))}
             </dl>
           ) : null}
-          {project.stack.length > 0 ? (
-            <ul className={styles.stack} aria-label="Built with">
-              {project.stack.map((tool) => (
-                <li key={tool}>{tool}</li>
-              ))}
-            </ul>
-          ) : null}
+          <Tags items={project.stack} label="Built with" className={styles.stack} />
         </div>
       </div>
     </div>

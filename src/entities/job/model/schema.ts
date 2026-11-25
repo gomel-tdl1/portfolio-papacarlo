@@ -9,9 +9,11 @@ export const jobSchema = z.object({
   role: text,
   company: text,
   about: text,
-  /** Slugs of related case studies. */
+  /** Slugs of related highlights. */
   projects: z.array(text).default([]),
-  points: z.array(text).min(1),
+  points: z.array(text).min(1).max(6),
+  /** Main tools of that job. */
+  stack: z.array(text).default([]),
 })
 
 export const jobsSchema = z.array(jobSchema).min(1)
