@@ -49,7 +49,7 @@ YAML; no component changes are needed.
 src/
   app/        HTML shell (root.tsx), route config + thin route modules, root layout, global styles, tokens
   pages/      route screens: home (landing), cv, not-found
-  widgets/    self-contained page blocks: every landing section, header, footer, binary rain
+  widgets/    self-contained page blocks: every landing section, header, footer, section nav, binary rain
   features/   user interactions (added as sections become interactive)
   entities/   domain data: projects, experience, … (added with real content)
   shared/     ui kit (Section, Container), lib (binary, color, media queries), config
@@ -83,7 +83,10 @@ between the landing and the CV.
 
 - **Landing as slides** (`features/page-slides`): each section is a full-screen slide (the site
   header lives on the first, the footer on the last). Wheel, keys, swipes, section links and the
-  section rail flip slides; the URL hash follows (`/#work`). A slide taller than the screen scrolls
+  section nav flip slides; the URL hash follows (`/#work`).
+- **Section nav** (`widgets/section-nav`): one tick per section in the middle of each index row.
+  Clicking it drops a progress track from the top of the screen with every section on it. It
+  is a native popover, so it closes on Esc or an outside click and works without JS. A slide taller than the screen scrolls
   inside first and flips at its edge. Without JS the sections simply stack and scroll.
 - **Route changes** (`app/layout/use-page-transitions.ts`): React Router's `useBlocker` holds the
   navigation until the current screen has dissolved; the new page then assembles. The first load

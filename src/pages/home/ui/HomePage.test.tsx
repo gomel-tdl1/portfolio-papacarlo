@@ -60,7 +60,7 @@ describe('HomePage', () => {
   it('flips to the slide a section link points to', async () => {
     renderHome()
     await act(async () => {
-      fireEvent.click(screen.getByRole('link', { name: /Experience\s*0101/ }))
+      fireEvent.click(screen.getByRole('link', { name: 'experience' }))
       await Promise.resolve()
     })
     expect(activeSlide()).toBe('experience')

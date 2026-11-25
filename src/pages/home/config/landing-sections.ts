@@ -12,16 +12,16 @@ import { PrinciplesSection } from '@/widgets/principles-section'
 import { SideProjectsSection } from '@/widgets/side-projects-section'
 
 export interface LandingSection {
-  /** DOM id of the section, used by the section rail and nav links. */
+  /** DOM id of the section, used by the section nav and in-page links. */
   id: Anchor
-  /** Short name in the section rail. */
+  /** Short name in the section nav. */
   label: string
   Component: ComponentType<SectionPosition>
 }
 
 /**
  * Landing composition. The order here is the order on the page and drives every
- * "0010 — …" index, every "02 / 07" counter and the section rail.
+ * "0010 — …" index, every "02 / 07" counter and the section nav.
  */
 export const LANDING_SECTIONS: readonly LandingSection[] = [
   { id: ANCHORS.hero, label: 'Intro', Component: HeroSection },

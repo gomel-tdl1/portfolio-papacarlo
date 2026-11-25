@@ -1,0 +1,176 @@
+/* Trigger: one tick per section in the middle of the index row. */
+.trigger {
+  display: flex;
+  align-items: center;
+  padding: 10px 8px;
+  margin-block: -10px;
+  cursor: pointer;
+}
+
+.ticks {
+  display: flex;
+  gap: 4px;
+}
+
+.tick {
+  width: 18px;
+  height: 2px;
+  background: var(--color-line);
+  transition: background var(--duration-fast);
+}
+
+.tick[data-state='past'] {
+  background: var(--color-muted);
+}
+
+.tick[data-state='current'] {
+  background: var(--color-accent);
+}
+
+.trigger:hover .tick:not([data-state='current']),
+.trigger:focus-visible .tick:not([data-state='current']) {
+  background: var(--color-steel);
+}
+
+/* Panel: drops from the top of the screen like a progress bar you can jump along. */
+.panel {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-ground);
+  color: var(--color-ink);
+  transform: translateY(-100%);
+  transition:
+    transform 0.5s var(--ease-out),
+    display 0.5s allow-discrete,
+    overlay 0.5s allow-discrete;
+}
+
+.panel:popover-open {
+  transform: none;
+}
+
+@starting-style {
+  .panel:popover-open {
+    transform: translateY(-100%);
+  }
+}
+
+.panel::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin-block: 40px 36px;
+}
+
+/* The bar itself, and its green fill up to the current section. */
+.track::before,
+.track::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  content: '';
+  background: var(--color-line);
+}
+
+.track::after {
+  background: var(--color-accent);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+  transition: transform 0.7s 0.15s var(--ease-out);
+}
+
+@starting-style {
+  .panel:popover-open .track::after {
+    transform: scaleX(0);
+  }
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 22px var(--space-4) 0 0;
+  color: var(--color-steel);
+  transition: color var(--duration-fast);
+}
+
+/* A marker on the bar at the start of every stop. */
+.stop::before {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  content: '';
+  background: var(--color-ground);
+  border: 1px solid var(--color-muted);
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.stop[data-past]::before {
+  background: var(--color-muted);
+}
+
+.stop[aria-current='true']::before {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.stop:hover,
+.stop:focus-visible,
+.stop[aria-current='true'] {
+  color: var(--color-ink);
+}
+
+.stop:hover::before,
+.stop:focus-visible::before {
+  border-color: var(--color-accent);
+}
+
+.index {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  color: var(--color-muted);
+}
+
+.stop[aria-current='true'] .index {
+  color: var(--color-accent);
+}
+
+.name {
+  font: 500 15px / 1.3 var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .track::after {
+    transition: none;
+  }
+}
+
+/* Phones flip with swipes; the index row has no room for it. */
+@media (max-width: 700px) {
+  .trigger {
+    display: none;
+  }
+}
+
+@media print {
+  .trigger {
+    display: none;
+  }
+}

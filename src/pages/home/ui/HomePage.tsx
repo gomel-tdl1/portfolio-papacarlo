@@ -2,7 +2,7 @@ import { useRef } from 'react'
 
 import { SLIDE_ATTR, usePageSlides } from '@/features/page-slides'
 import { ASSEMBLE_PROPS } from '@/shared/lib/motion'
-import { SectionRail } from '@/widgets/section-rail'
+import { SectionNav } from '@/widgets/section-nav'
 import { SiteFooter } from '@/widgets/site-footer'
 import { SiteHeader } from '@/widgets/site-header'
 
@@ -15,7 +15,7 @@ import styles from './HomePage.module.css'
  */
 export function HomePage() {
   const deckRef = useRef<HTMLDivElement>(null)
-  const { active } = usePageSlides(deckRef)
+  usePageSlides(deckRef)
   const total = LANDING_SECTIONS.length
 
   return (
@@ -23,11 +23,14 @@ export function HomePage() {
       {LANDING_SECTIONS.map(({ id, Component }, i) => (
         <div key={id} className={styles.slide} {...{ [SLIDE_ATTR]: id }} {...ASSEMBLE_PROPS}>
           {i === 0 ? <SiteHeader /> : null}
-          <Component index={i + 1} total={total} />
+          <Component
+            index={i + 1}
+            total={total}
+            nav={<SectionNav sections={LANDING_SECTIONS} current={i} />}
+          />
           {i === total - 1 ? <SiteFooter /> : null}
         </div>
       ))}
-      <SectionRail sections={LANDING_SECTIONS} activeId={LANDING_SECTIONS[active]?.id} />
     </div>
   )
 }

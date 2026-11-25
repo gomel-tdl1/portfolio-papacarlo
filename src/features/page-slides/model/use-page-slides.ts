@@ -172,8 +172,9 @@ export function usePageSlides(deckRef: RefObject<HTMLElement | null>) {
       if (url.pathname !== window.location.pathname) return
       const index = slideIndexForHash(slidesOf(deck), url.hash)
       if (index < 0) return
+      // Not stopped: the link's own handlers still run (e.g. a menu closing itself), and
+      // router links skip navigation because the default is prevented.
       event.preventDefault()
-      event.stopPropagation()
       goTo(index)
     }
 

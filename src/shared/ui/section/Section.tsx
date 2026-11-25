@@ -13,6 +13,8 @@ import styles from './Section.module.css'
 export interface SectionPosition {
   index: number
   total: number
+  /** Page navigation for the middle of the index row (the landing's section nav). */
+  nav?: ReactNode
 }
 
 interface SectionProps extends SectionPosition {
@@ -43,6 +45,7 @@ export function Section({
   intro,
   aside,
   footer,
+  nav,
   className,
   children,
 }: SectionProps) {
@@ -58,7 +61,11 @@ export function Section({
       <Container className={styles.meta}>
         <Hairline />
         <DecodeText text={indexLabel} className={styles.label} />
-        <span className={styles.label} aria-label={`Section ${String(index)} of ${String(total)}`}>
+        {nav ? <div className={styles.nav}>{nav}</div> : null}
+        <span
+          className={styles.counter}
+          aria-label={`Section ${String(index)} of ${String(total)}`}
+        >
           {toCounter(index)} / {toCounter(total)}
         </span>
       </Container>
