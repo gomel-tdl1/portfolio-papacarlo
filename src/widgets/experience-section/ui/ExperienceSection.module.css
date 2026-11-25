@@ -71,15 +71,20 @@
   font: 400 12px / 1.4 var(--font-mono);
 }
 
+/*
+ * Every job sits in the same cell, so the stage keeps the height of the fullest one and
+ * nothing around it moves on a switch. The frame belongs to the panel and hugs its job.
+ */
 .stage {
   display: grid;
-  padding: clamp(24px, 2.8vw, 40px);
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  align-items: start;
 }
 
 .panel {
   grid-area: 1 / 1;
+  padding: clamp(24px, 2.8vw, 40px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
 }
 
 .panel:not([data-active]) {
@@ -233,7 +238,7 @@
     white-space: nowrap;
   }
 
-  .stage {
+  .panel {
     padding: 22px 20px;
   }
 }
@@ -255,7 +260,7 @@
     font-size: 26px;
   }
 
-  .stage {
+  .panel {
     padding-block: 20px;
   }
 
@@ -280,7 +285,7 @@
     font-size: 13px;
   }
 
-  .stage {
+  .panel {
     padding: 18px 16px;
   }
 

@@ -81,7 +81,7 @@ export function ExperienceSection(position: SectionPosition) {
           })}
         </ol>
 
-        {/* Every job sits in the same cell; the panel keeps the height of the fullest one. */}
+        {/* Stacked jobs keep the height stable; each panel frames only its own job. */}
         <div className={styles.stage} aria-live="polite">
           {JOBS.map((job, i) => {
             const isActive = i === active
