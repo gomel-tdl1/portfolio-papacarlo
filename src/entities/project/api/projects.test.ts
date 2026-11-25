@@ -15,11 +15,4 @@ describe('projects content', () => {
     expect(shots.length).toBeGreaterThan(0)
     for (const shot of shots) expect(publicFiles, shot.src).toContain(shot.src)
   })
-
-  it('never repeats the big word among the facts', () => {
-    for (const project of PROJECTS) {
-      const facts = project.facts.map((f) => f.value.toLowerCase())
-      expect(facts, project.name).not.toContain(project.bigWord.toLowerCase())
-    }
-  })
 })

@@ -16,17 +16,12 @@ export const projectSchema = z.object({
   name: text,
   years: text,
   kind: text,
-  /** One big word for the highlights stage. */
-  bigWord: text,
+  /** What the product is, in one sentence. */
   what: text,
   /** What I personally did, 1–4 plain-language points. */
   did: z.array(text).min(1).max(4),
+  /** What came of it, in one sentence. */
   result: text,
-  /** Headline facts for the stage: a short value and what it means. */
-  facts: z
-    .array(z.object({ value: text, label: text }))
-    .max(3)
-    .default([]),
   stack: z.array(text).default([]),
   /** The live product, if it is public. */
   url: z.url().optional(),

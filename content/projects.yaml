@@ -1,7 +1,6 @@
 # Highlights on the landing. `slug` is a stable id (used by experience.yaml).
 # Plain language: no architecture details and no niche numbers.
 # Screenshots live in public/projects/<slug>/ (WebP, 1600 px wide); width/height avoid layout shift.
-# Facts should add something new: never repeat the bigWord.
 intro:
   muted: Most of my client work is under NDA, so I can’t show it.
   strong: These are the best of the ones I can.
@@ -24,7 +23,6 @@ projects:
         width: 1600
         height: 929
     kind: Web3 growth platform
-    bigWord: Seconds
     what: A platform where crypto brands reward people for trying their products.
     did:
       - Rebuilt the engine that checks what users did across many blockchains, so rewards arrive within seconds.
@@ -32,9 +30,6 @@ projects:
       - Built reward proofs, a trading competition and a card game, from smart contracts to screens.
       - Acted as informal tech lead for the backend and brought in an AI-first way of working.
     result: Brands launch on new networks right away; users get rewarded within seconds.
-    facts:
-      - { value: Many chains, label: tracked in real time }
-      - { value: 100K+, label: users all-time }
     stack: [TypeScript, NestJS, PostgreSQL, Kafka, Solidity, Next.js]
   - slug: midas
     name: Midas
@@ -54,7 +49,6 @@ projects:
         width: 1600
         height: 900
     kind: Tokenized investment fund
-    bigWord: Still live
     what: Lets anyone invest in US Treasury bills on-chain, backed by a BlackRock fund.
     did:
       - Wrote the smart contracts that take investors’ money in and pay it back out.
@@ -62,9 +56,6 @@ projects:
       - Worked through an independent security audit and fixed several of its findings.
       - Led the frontend of a Telegram mini app with the investment vaults and a game.
     result: The product still runs on that design today.
-    facts:
-      - { value: Audited, label: by independent security firms }
-      - { value: Instant, label: cash-out to stablecoins }
     stack: [Solidity, Hardhat, OpenZeppelin, React, Telegram Mini Apps]
   - slug: trinity
     name: Trinity
@@ -84,16 +75,12 @@ projects:
         width: 1600
         height: 883
     kind: Online card game
-    bigWord: No friction
     what: A card game with an on-chain layer, launched inside the Startale app.
     did:
       - Built the complete game frontend and the smart contracts for game rooms and deposits.
       - Designed it so players never pay fees or sign pop-ups — the server makes the moves on-chain for them.
       - Worked with a partner team on the server that keeps many games running at once.
     result: Players just played — no fees, no confusing wallet pop-ups.
-    facts:
-      - { value: Zero fees, label: for players }
-      - { value: Day one, label: of a large app launch }
     stack: [Solidity, Next.js, NestJS]
   - slug: xdao
     name: xDAO
@@ -109,15 +96,12 @@ projects:
         width: 1600
         height: 890
     kind: Group investing
-    bigWord: From zero
     what: Shared wallets where a group decides together, by vote, how to invest.
     did:
       - 'My first job: learned blockchain from scratch while still at university.'
       - Built the app’s frontend and connected it to the smart contracts.
       - Studied leading DeFi services and plugged them in, so a group vote could trade or lend directly.
     result: Groups could invest together safely, one vote at a time.
-    facts:
-      - { value: '4', label: major DeFi services connected }
     stack: [Svelte, NestJS, Solidity, The Graph]
 # The closing ticker of Highlights: sentence case, no articles, strongest signals first.
 alsoBuilt:

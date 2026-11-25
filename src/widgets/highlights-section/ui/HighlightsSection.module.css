@@ -4,7 +4,7 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, max(480px, 30%)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, max(360px, 26%)) minmax(0, 1fr);
   gap: var(--space-7);
 }
 
@@ -57,7 +57,6 @@
 
 .stage {
   position: relative;
-  min-height: 560px;
   padding: clamp(24px, 2.8vw, 40px);
   overflow: hidden;
   background: var(--color-surface);
@@ -94,51 +93,65 @@
   gap: var(--space-4);
 }
 
-/* Big word and one-liner on the left, the screenshot window on the right. */
-.headline {
-  /* The big word scales with the whole headline row, with or without a screenshot. */
-  container-type: inline-size;
+/*
+ * What the product is across the top; what I did next to the screenshot; the result and
+ * the stack underneath. Without a screenshot the story takes the full width.
+ */
+.body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(240px, 38%, 440px);
-  align-items: end;
-  gap: var(--space-6);
-  margin-top: 16px;
+  grid-template-areas:
+    'head head'
+    'did shots'
+    'foot foot';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: 18px var(--space-6);
+  margin-top: 14px;
 }
 
-.headline:has(> :only-child) {
+.body:not(:has(.shots)) {
+  grid-template-areas: 'head' 'did' 'foot';
   grid-template-columns: minmax(0, 1fr);
 }
 
-.headlineText {
+.head {
+  grid-area: head;
+}
+
+.did {
+  grid-area: did;
   min-width: 0;
 }
 
-.bigWord {
-  font: 800 clamp(44px, 10.5cqi, 112px) / 0.85 var(--font-condensed);
-  font-stretch: 70%;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+.shots {
+  grid-area: shots;
+  min-width: 0;
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px var(--space-6);
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
+}
+
+.name {
+  font: 600 clamp(28px, 2.4vw, 36px) / 1.1 var(--font-sans);
+  letter-spacing: -0.025em;
 }
 
 .what {
-  max-width: 720px;
-  margin-top: 14px;
-  font: 300 clamp(20px, 1.6vw, 24px) / 1.4 var(--font-sans);
-}
-
-/* Two columns under the headline: what I did | result, facts and stack. */
-.details {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: var(--space-5) var(--space-7);
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid var(--color-line);
+  margin-top: 8px;
+  font: 300 clamp(17px, 1.3vw, 20px) / 1.45 var(--font-sans);
 }
 
 .didList {
   margin-top: 8px;
-  font: 400 15.5px / 1.5 var(--font-sans);
+  font: 400 15px / 1.5 var(--font-sans);
   color: var(--color-steel);
 }
 
@@ -156,31 +169,30 @@
 }
 
 .result {
-  margin-top: 8px;
-  font: 400 17px / 1.5 var(--font-sans);
+  max-width: 62ch;
+  font: 400 15px / 1.5 var(--font-sans);
 }
 
-.stageFacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
-  margin-top: 12px;
-}
-
-.factValue {
-  font: 700 26px / 1 var(--font-condensed);
-  font-stretch: 78%;
-  text-transform: uppercase;
-}
-
-.factLabel {
-  margin-top: 4px;
-  font: var(--text-small);
+.more {
+  display: none;
+  margin-top: 6px;
+  padding: 6px 0;
+  font: 400 12px / 1.4 var(--font-mono);
   color: var(--color-steel);
+  cursor: pointer;
 }
 
-.stack {
-  margin-top: 12px;
+.more:hover,
+.more:focus-visible {
+  color: var(--color-ink);
+}
+
+.resultLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .bar {
@@ -210,22 +222,47 @@
   }
 }
 
+/* Tablets and phones: the projects become a row of tabs above the stage. */
 @media (max-width: 1000px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 12px 10px 12px 0;
+  }
+
+  .row:hover,
+  .row:focus-visible,
+  .row[aria-pressed='true'] {
+    padding-left: 0;
+  }
+
+  .row[aria-pressed='true'] {
+    box-shadow: inset 0 -2px var(--color-accent);
+  }
+
+  .rowIndex {
+    display: none;
+  }
+
+  .rowName {
+    overflow: hidden;
+    font-size: clamp(16px, 3.6vw, 26px);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .stage {
-    min-height: 0;
-    padding: 28px 24px;
-  }
-}
-
-/* The stage gets narrow before the page does: stack its columns earlier. */
-@media (max-width: 1100px) {
-  .details,
-  .headline {
-    grid-template-columns: 1fr;
+    padding: 24px;
   }
 }
 
@@ -235,35 +272,82 @@
     padding-block: 26px;
   }
 
-  .headline {
-    margin-top: 10px;
+  .body {
+    margin-top: 12px;
   }
 }
 
-/* Short screens: a smaller headline and tighter details as well. */
+/* Short screens: a smaller screenshot and a wider story, so the stage stays short. */
 @media (max-height: 860px) {
   .stage {
     padding-block: 18px;
   }
 
-  .details {
-    margin-top: 14px;
-    padding-top: 12px;
+  .body {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    row-gap: 14px;
   }
 
-  .bigWord {
-    font-size: clamp(40px, 8.5cqi, 80px);
+  .name {
+    font-size: 26px;
   }
 
   .what {
-    font-size: 19px;
+    font-size: 17px;
+  }
+
+  .foot {
+    padding-top: 12px;
+  }
+
+  .didList,
+  .result {
+    font-size: 14.5px;
+  }
+}
+
+/*
+ * Last, so it wins over the height rules above. Phones: one column, the screenshot first. The tabs already name the project; the first
+ * few points show, the rest and the result open with "+ N more" (PHONE_POINTS in the TSX).
+ */
+@media (max-width: 600px) {
+  .stage {
+    padding: 16px;
+  }
+
+  .body {
+    grid-template-areas: 'shots' 'head' 'did' 'foot';
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 0;
+  }
+
+  .stageMeta,
+  .name,
+  .rowYears,
+  .did > :first-child {
+    display: none;
+  }
+
+  .row {
+    padding-block: 10px;
+  }
+
+  .what {
+    margin-top: 0;
+    font-size: 16px;
   }
 
   .didList {
-    font-size: 14.5px;
+    font-size: 14px;
   }
 
-  .factValue {
-    font-size: 22px;
+  .slide:not([data-expanded]) .didList li:nth-child(n + 3),
+  .slide:not([data-expanded]) .foot {
+    display: none;
+  }
+
+  .more {
+    display: block;
   }
 }

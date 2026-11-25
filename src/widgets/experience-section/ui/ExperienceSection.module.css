@@ -279,6 +279,36 @@
   }
 }
 
+/* Short laptop windows: denser points and chips. */
+@media (max-height: 760px) and (min-width: 601px) {
+  .panel {
+    padding-block: 16px;
+  }
+
+  .role {
+    font-size: 22px;
+  }
+
+  .points {
+    margin-top: 10px;
+    padding-top: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .points li {
+    padding-block: 1px;
+  }
+
+  .tags {
+    margin-top: 8px;
+  }
+
+  .row {
+    padding-block: 12px;
+  }
+}
+
 /* Phones: the first few points, the rest behind "+ N more" (PHONE_POINTS in the TSX). */
 @media (max-width: 600px) {
   .years {
