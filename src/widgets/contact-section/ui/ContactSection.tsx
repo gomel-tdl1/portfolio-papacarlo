@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 
 import { TEAM_NEEDS } from '@/entities/team-need'
 import { ANCHORS, contactLinks, PROFILE, ROUTES } from '@/shared/config'
+import { cx } from '@/shared/lib/classnames'
 import { firstItem } from '@/shared/lib/content'
 import { useInView } from '@/shared/lib/motion'
 import type { SectionPosition } from '@/shared/ui'
@@ -58,7 +59,7 @@ export function ContactSection(position: SectionPosition) {
 
         <div>
           <h2 className={styles.title}>Let’s talk.</h2>
-          <p className={styles.sub}>Your message is half-written already.</p>
+          <p className={cx(styles.sub, styles.subNote)}>Your message is half-written already.</p>
           <div ref={messageRef} className={styles.message}>
             <span className="visually-hidden">{message.text}</span>
             <span aria-hidden="true">
@@ -73,10 +74,10 @@ export function ContactSection(position: SectionPosition) {
               Send by email
             </ButtonLink>
             <ButtonLink href={links.telegram} variant="ghost" target="_blank" rel="noreferrer">
-              Message on Telegram
+              <span className={styles.long}>Message on </span>Telegram
             </ButtonLink>
             <ButtonLink href={ROUTES.cvPdf} variant="ghost" download>
-              Download CV
+              <span className={styles.long}>Download </span>CV
             </ButtonLink>
           </div>
           <ul className={styles.links}>

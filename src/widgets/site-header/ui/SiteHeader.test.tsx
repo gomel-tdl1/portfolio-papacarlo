@@ -32,7 +32,7 @@ describe('SiteHeader', () => {
         <SiteHeader />
       </MemoryRouter>,
     )
-    expect(screen.getByText(/Open to work · Kraków/)).toBeInTheDocument()
+    expect(screen.getByRole('banner')).toHaveTextContent('Open to work · Kraków')
   })
 
   it('marks only the current route as the current page', () => {
@@ -45,5 +45,15 @@ describe('SiteHeader', () => {
       .getAllByRole('link')
       .filter((link) => link.getAttribute('aria-current') === 'page')
     expect(current.map((link) => link.textContent)).toEqual(['cv'])
+  })
+
+  it('swaps the links for the menu it is given', () => {
+    render(
+      <MemoryRouter>
+        <SiteHeader menu={<button type="button">Sections</button>} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('banner')).toHaveAttribute('data-menu')
+    expect(screen.getByRole('button', { name: 'Sections' })).toBeInTheDocument()
   })
 })

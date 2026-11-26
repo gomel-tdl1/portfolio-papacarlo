@@ -48,6 +48,10 @@
   background: var(--color-accent);
 }
 
+.menu {
+  display: none;
+}
+
 @media (max-width: 760px) {
   .inner {
     grid-template-columns: 1fr auto;
@@ -70,5 +74,25 @@
     grid-area: nav;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+}
+
+/* With a menu (the landing): one row of logo, status and the menu; the links live in the menu. */
+@media (max-width: 760px) {
+  .header[data-menu] .inner {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: 'logo status menu';
+    column-gap: var(--space-4);
+    min-height: 64px;
+  }
+
+  .header[data-menu] .nav,
+  .header[data-menu] .location {
+    display: none;
+  }
+
+  .menu {
+    grid-area: menu;
+    display: flex;
   }
 }

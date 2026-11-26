@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router'
 
 import { PROFILE, ROUTES } from '@/shared/config'
@@ -8,9 +9,13 @@ import { Container } from '@/shared/ui'
 import { NAV_ITEMS } from '../config/navigation'
 import styles from './SiteHeader.module.css'
 
-export function SiteHeader() {
+/**
+ * @param menu Replaces the nav links on phones, where they do not fit (the landing passes
+ *   its section nav, which opens a full-screen menu).
+ */
+export function SiteHeader({ menu }: { menu?: ReactNode } = {}) {
   return (
-    <header className={styles.header} data-no-print="">
+    <header className={styles.header} data-no-print="" data-menu={menu ? '' : undefined}>
       <Container className={styles.inner}>
         <Link to={ROUTES.home} className={styles.logo} aria-label={`${PROFILE.name} — home`}>
           {PROFILE.handle}
@@ -33,8 +38,10 @@ export function SiteHeader() {
 
         <p className={styles.status}>
           <span className={styles.dot} aria-hidden="true" {...{ [SOLID_ATTR]: '' }} />
-          {PROFILE.availability} · {PROFILE.location}
+          {PROFILE.availability}
+          <span className={styles.location}> · {PROFILE.location}</span>
         </p>
+        {menu ? <div className={styles.menu}>{menu}</div> : null}
       </Container>
     </header>
   )

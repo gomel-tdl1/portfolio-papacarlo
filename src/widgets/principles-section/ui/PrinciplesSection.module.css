@@ -8,7 +8,6 @@
   position: relative;
   padding: 24px 28px 24px 0;
   border-top: 1px solid var(--color-line);
-  outline: none;
 }
 
 /* Accent rule: the one green moment, drawn across the top of the hovered card. */
@@ -24,15 +23,56 @@
 }
 
 .card:hover::before,
-.card:focus-visible::before {
+.card:focus-within::before {
   width: 100%;
 }
 
+.toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-items: start;
+  row-gap: 12px;
+  width: 100%;
+  text-align: left;
+  outline-offset: 6px;
+}
+
+.number {
+  grid-column: 1 / -1;
+}
+
 .title {
-  margin-top: 12px;
   font: 700 30px / 1.05 var(--font-condensed);
   font-stretch: 78%;
   text-transform: uppercase;
+}
+
+/* "+" that turns into "−" when the principle is open; only where things fold. */
+.sign {
+  position: relative;
+  display: none;
+  align-self: center;
+  width: 12px;
+  height: 12px;
+  margin-left: var(--space-4);
+}
+
+.sign::before,
+.sign::after {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  content: '';
+  background: currentColor;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.sign::after {
+  transform: rotate(90deg);
+}
+
+.card[data-open] .sign::after {
+  transform: rotate(0deg);
 }
 
 .text {
@@ -56,40 +96,20 @@
   margin-bottom: 4px;
 }
 
-/* Only dim the story where it can be revealed by hovering. */
-@media (hover: hover) {
+.hintTap {
+  display: none;
+}
+
+/* Desktops: every story is there but dimmed; the one you point at lights up. */
+@media (hover: hover) and (min-width: 1001px) {
   .example {
     opacity: 0.35;
   }
 
   .card:hover .example,
-  .card:focus-visible .example {
+  .card:focus-within .example {
     opacity: 1;
     border-color: var(--color-accent);
-  }
-}
-
-@media (max-width: 1000px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    min-height: 0;
-    padding-right: 0;
-  }
-}
-
-/* Touch screens show every example in full, so there is nothing to hover for. */
-@media (hover: none) {
-  .hint {
-    display: none;
   }
 }
 
@@ -113,5 +133,140 @@
     margin-top: 12px;
     font-size: 14px;
     line-height: 1.5;
+  }
+}
+
+/* Touch screens and tablets: the stories wait behind a tap, one open at a time. */
+@media (hover: none), (max-width: 1000px) {
+  .hintHover {
+    display: none;
+  }
+
+  .hintTap {
+    display: inline;
+  }
+
+  .sign {
+    display: block;
+  }
+
+  .card:not([data-open]) .example {
+    display: none;
+  }
+
+  .card[data-open] .example {
+    border-color: var(--color-accent);
+    animation: reveal 0.4s var(--ease-out) both;
+  }
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card {
+    padding-right: 0;
+  }
+
+  .toggle {
+    row-gap: 10px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}
+
+/* Phones: an accordion, numbers in a column on the left and only the open principle in full. */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .card {
+    padding-block: 14px;
+  }
+
+  .card:last-child {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .toggle {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .number {
+    grid-column: auto;
+  }
+
+  .title {
+    font-size: 22px;
+    color: var(--color-steel);
+    transition: color var(--duration-fast);
+  }
+
+  .card[data-open] .title {
+    color: var(--color-ink);
+  }
+
+  .card:not([data-open]) .details {
+    display: none;
+  }
+
+  .details {
+    padding-left: 30px;
+    animation: reveal 0.4s var(--ease-out) both;
+  }
+
+  .text {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  .example {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-steel);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details,
+  .card[data-open] .example {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 760px) {
+  .card {
+    padding-block: 10px;
+  }
+
+  .title {
+    font-size: 20px;
+  }
+
+  .text {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  .example {
+    margin-top: 10px;
+    font-size: 13.5px;
+    line-height: 1.45;
   }
 }

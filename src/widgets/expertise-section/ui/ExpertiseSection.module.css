@@ -101,9 +101,70 @@
   background: var(--color-accent);
 }
 
+/* Portrait tablets: tall cards fill the screen; the icon stays on top and the story sits low. */
+@media (orientation: portrait) and (min-width: 601px) and (max-width: 1100px) {
+  .card {
+    flex-basis: min(46%, 400px);
+    min-height: clamp(440px, 58svh, 700px);
+  }
+
+  .cardTitle {
+    margin-top: auto;
+    padding-top: 28px;
+  }
+
+  .you {
+    margin-top: 32px;
+  }
+}
+
 @media (max-width: 760px) {
   .controls,
   .hint {
     display: none;
+  }
+}
+
+/* Phones: cards as tall as their text. */
+@media (max-width: 600px) {
+  .card {
+    min-height: 0;
+    padding: 28px 24px;
+  }
+
+  .cardTitle {
+    margin-top: 20px;
+    font-size: 26px;
+  }
+
+  .cardText {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .you {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 760px) {
+  .card {
+    padding: 20px;
+  }
+
+  .cardTitle {
+    margin-top: 14px;
+    font-size: 23px;
+  }
+
+  .cardText {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  .you {
+    margin-top: 16px;
+    padding-top: 14px;
+    font-size: 14px;
   }
 }

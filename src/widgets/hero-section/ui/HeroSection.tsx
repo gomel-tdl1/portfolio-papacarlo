@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+
 import { anchorHref, ANCHORS, PROFILE, ROUTES } from '@/shared/config'
 import { toBinaryIndex } from '@/shared/lib/binary'
 import { Counter } from '@/shared/lib/motion'
@@ -13,7 +15,13 @@ export function HeroSection() {
         <div className={styles.intro}>
           <Label as="p">{PROFILE.eyebrow}</Label>
           <h1 id="hero-title" className={styles.name}>
-            {PROFILE.name}
+            {/* One line per word, so portrait screens can stack the name and set it larger. */}
+            {PROFILE.name.split(' ').map((word, i) => (
+              <Fragment key={word}>
+                {i > 0 ? ' ' : null}
+                <span className={styles.nameWord}>{word}</span>
+              </Fragment>
+            ))}
           </h1>
           <p className={styles.lead}>
             {PROFILE.lead.muted} <span className={styles.leadStrong}>{PROFILE.lead.strong}</span>

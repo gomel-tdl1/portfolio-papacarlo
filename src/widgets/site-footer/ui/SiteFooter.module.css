@@ -24,12 +24,14 @@
   justify-self: end;
 }
 
+/* Phones: one short row, name and signature; the credit stays on bigger screens. */
 @media (max-width: 760px) {
   .inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
+    padding-block: var(--space-4) var(--space-5);
   }
 
   .credit {
-    justify-self: start;
+    display: none;
   }
 }

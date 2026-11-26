@@ -9,8 +9,10 @@
   background: var(--color-veil);
 }
 
-/* Inside a slide the section shares the screen with the site header or footer. */
+/* Inside a slide the section shares the screen with the site header or footer. It may grow
+   past the screen (the slide then scrolls) but never shrinks under its content. */
 :global([data-slide]) > .section {
+  flex: 1 0 auto;
   min-height: 0;
 }
 
@@ -93,7 +95,7 @@
 }
 
 /* Short laptop windows (a 13" MacBook with the dock showing): a smaller title as well. */
-@media (max-height: 760px) and (min-width: 601px) {
+@media (max-height: 780px) and (min-width: 601px) {
   .meta {
     padding-block: 10px;
   }
@@ -104,5 +106,61 @@
 
   .title {
     font-size: clamp(36px, 3.8vw, 52px);
+  }
+}
+
+/* Phones: the section nav's ticks already say where you are, so they replace the counter. */
+@media (max-width: 700px) {
+  .meta:has(.nav) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .meta:has(.nav) .counter {
+    display: none;
+  }
+
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Short phones (a 6.1" phone with Safari's bars showing, or an SE): a tighter heading block. */
+@media (max-width: 600px) and (max-height: 760px) {
+  .meta {
+    padding-block: 12px;
+  }
+
+  .main {
+    padding-block: var(--space-2);
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .intro,
+  .aside {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .intro {
+    margin-top: 8px;
+  }
+
+  .heading {
+    row-gap: var(--space-3);
+  }
+
+  .body {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+  .title {
+    font-size: 30px;
   }
 }

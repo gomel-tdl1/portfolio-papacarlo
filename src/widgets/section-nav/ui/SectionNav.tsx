@@ -14,7 +14,8 @@ export interface NavSection {
 /**
  * Where you are on the landing, in the middle of a section's index row: one tick per
  * section, the current one lit. Clicking it drops a panel from the top of the screen, a
- * progress track with every section on it; choosing one flips there.
+ * progress track with every section on it; choosing one flips there. On phones the panel
+ * is a full-screen menu with one big row per section (Doop frame M0).
  *
  * Built on the native popover, so it opens, closes on Esc or an outside click, and works
  * without JS. The links are plain anchors; the page-slides feature turns them into flips.
@@ -60,6 +61,14 @@ export function SectionNav({
         aria-label="Sections"
       >
         <Container>
+          {/* Phones open the panel full screen, where there is no backdrop to tap away. */}
+          <button
+            type="button"
+            className={styles.close}
+            popoverTarget={panelId}
+            popoverTargetAction="hide"
+            aria-label="Close sections"
+          />
           <ol className={styles.track} style={{ '--progress': progress } as CSSProperties}>
             {sections.map((section, i) => (
               <li key={section.id}>

@@ -232,3 +232,21 @@ a.status:hover {
     display: none;
   }
 }
+
+@media (max-width: 600px) and (max-height: 760px) {
+  .toggle {
+    padding-block: 10px;
+  }
+
+  .body {
+    padding: 14px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .text {
+    font-size: 14px;
+  }
+}

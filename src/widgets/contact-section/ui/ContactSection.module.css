@@ -112,9 +112,152 @@
   }
 }
 
+/* Tablets and phones: one column, the message box only as tall as its text. */
 @media (max-width: 1000px) {
   .columns {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
+    /* minmax(0, …): the swipeable chip row on phones must not widen the column. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .sub {
+    margin-top: 12px;
+  }
+
+  .chips {
+    margin-top: 22px;
+  }
+
+  .answer {
+    margin-top: 24px;
+    padding-top: 20px;
+  }
+
+  .links,
+  .where {
+    margin-top: 20px;
+  }
+
+  /* Room for three lines, so the box does not grow while the message types itself. */
+  .message {
+    min-height: calc(3lh + 48px);
+  }
+}
+
+/* Phones (Doop frame M7): chips in one swipeable row, short button labels, no extra lines. */
+@media (max-width: 600px) {
+  .columns {
+    gap: 28px;
+    margin-top: 0;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .sub {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+
+  .subNote,
+  .where,
+  .long {
+    display: none;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+    margin: 16px calc(-1 * var(--layout-gutter)) 0;
+    padding-inline: var(--layout-gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--layout-gutter);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chips > * {
+    flex: none;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+
+  .answer {
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  .answerText {
+    font-size: 19px;
+  }
+
+  .proof {
+    margin-top: 10px;
+  }
+
+  .message {
+    margin-top: 14px;
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 0.7fr;
+    gap: var(--space-2);
+    margin-top: 12px;
+  }
+
+  .actions > * {
+    padding-inline: 10px;
+  }
+
+  .links {
+    gap: 10px 20px;
+    margin-top: 16px;
+    font-size: 12px;
+  }
+}
+
+/* Short phones: the pitch and the message, without the extra captions. */
+@media (max-width: 600px) and (max-height: 760px) {
+  .title {
+    font-size: 30px;
+  }
+
+  .sub,
+  .proof {
+    display: none;
+  }
+
+  .columns {
+    gap: 20px;
+  }
+
+  .chips {
+    margin-top: 14px;
+  }
+
+  .answer {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+
+  .answerText {
+    font-size: 17px;
+  }
+
+  .message {
+    margin-top: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  .links {
+    margin-top: 12px;
   }
 }

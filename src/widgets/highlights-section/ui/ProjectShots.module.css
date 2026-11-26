@@ -80,3 +80,16 @@
     aspect-ratio: 2 / 1;
   }
 }
+
+@media (max-width: 600px) and (max-height: 760px) {
+  .image {
+    aspect-ratio: 5 / 2;
+  }
+}
+
+/* The shortest phones (SE): a letterbox strip of the screenshot; a tap opens it in full. */
+@media (max-width: 600px) and (max-height: 700px) {
+  .image {
+    aspect-ratio: 3 / 1;
+  }
+}

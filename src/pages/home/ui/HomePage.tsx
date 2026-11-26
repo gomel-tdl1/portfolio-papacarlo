@@ -20,17 +20,16 @@ export function HomePage() {
 
   return (
     <div ref={deckRef} className={styles.deck}>
-      {LANDING_SECTIONS.map(({ id, Component }, i) => (
-        <div key={id} className={styles.slide} {...{ [SLIDE_ATTR]: id }} {...ASSEMBLE_PROPS}>
-          {i === 0 ? <SiteHeader /> : null}
-          <Component
-            index={i + 1}
-            total={total}
-            nav={<SectionNav sections={LANDING_SECTIONS} current={i} />}
-          />
-          {i === total - 1 ? <SiteFooter /> : null}
-        </div>
-      ))}
+      {LANDING_SECTIONS.map(({ id, Component }, i) => {
+        const nav = <SectionNav sections={LANDING_SECTIONS} current={i} />
+        return (
+          <div key={id} className={styles.slide} {...{ [SLIDE_ATTR]: id }} {...ASSEMBLE_PROPS}>
+            {i === 0 ? <SiteHeader menu={nav} /> : null}
+            <Component index={i + 1} total={total} nav={nav} />
+            {i === total - 1 ? <SiteFooter /> : null}
+          </div>
+        )
+      })}
     </div>
   )
 }
